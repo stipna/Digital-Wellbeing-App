@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Splash-Theme. windowSplashScreenIconBackgroundColor bewusst gesetzt (Petrol,
+  wie der Adaptive-Icon-Background-Layer): der Ring ist in Off-White/Sage
+  gehalten und waere ohne eigene Hintergrundfarbe auf dem hellen
+  Splash-Fenster (#FAF9F6) kaum sichtbar. Siehe claude/design-system.md.
+-->
+<resources>
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_petrol_light</item>
+
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon_animated</item>
+        <item name="windowSplashScreenAnimationDuration">500</item>
+
+        <item name="postSplashScreenTheme">@style/Theme.ScreenLock</item>
+    </style>
+</resources>

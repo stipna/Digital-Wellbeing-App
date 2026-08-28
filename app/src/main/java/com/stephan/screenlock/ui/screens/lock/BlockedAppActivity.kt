@@ -3,20 +3,48 @@ package com.stephan.screenlock.ui.screens.lock
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.stephan.screenlock.ui.theme.WellbeingTheme
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import com.stephan.screenlock.data.repository.SettingsRepository
+import com.stephan.screenlock.ui.theme.ScreenLockPalette
+import com.stephan.screenlock.ui.theme.ScreenLockTheme
+
+/**
+ * Grund, aus dem der LockScreen gezeigt wird — steuert Text/Button-Logik:
+ * - BLOCKED: Sperrliste, Bypass ("Trotzdem öffnen") folgt der globalen
+ *   Einstellung.
+ * - LIMIT_REMINDER: Zeitlimit noch nicht erreicht, aber jedes Oeffnen soll
+ *   trotzdem bewusst gemacht werden — "Weiter zur App" ist hier kein
+ *   Bypass, sondern der normale Weg, und unabhaengig von der globalen
+ *   Bypass-Einstellung immer verfuegbar.
+ * - LIMIT_EXCEEDED: Tageslimit erreicht, kein Weiterkommen mehr moeglich.
+ */
+enum class LockReason { BLOCKED, LIMIT_REMINDER, LIMIT_EXCEEDED }
 
 class BlockedAppActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_PACKAGE_NAME = "extra_package_name"
+        const val EXTRA_REASON = "extra_reason"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME).orEmpty()
+        val reason = intent.getStringExtra(EXTRA_REASON)
+            ?.let { runCatching { LockReason.valueOf(it) }.getOrNull() }
+            ?: LockReason.BLOCKED
         setContent {
-            WellbeingTheme {
-                LockScreen(blockedPackageName = packageName, onFinish = { finish() })
+            val settingsRepository = remember { SettingsRepository(applicationContext) }
+            val palette by settingsRepository.palette.collectAsState(initial = ScreenLockPalette.Nocturne)
+
+            ScreenLockTheme(palette = palette) {
+                LockScreen(
+                    blockedPackageName = packageName,
+                    reason = reason,
+                    onFinish = { finish() }
+                )
             }
         }
     }

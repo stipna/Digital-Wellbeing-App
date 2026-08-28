@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Night-Override für den Splash-Hintergrund (Anthrazit statt warmes Off-White,
+  Background/Surface-Token dark laut Design-System). Einzelne Farb-Resource,
+  wird von der Konfigurations-Auflösung korrekt pro Theme gewählt — im
+  Gegensatz zu kompletten Style-Bags (s. Kommentar in
+  values/colors_launcher.xml und values/themes_splash.xml).
+-->
+<resources>
+    <color name="splash_background">#15171A</color>
+</resources>

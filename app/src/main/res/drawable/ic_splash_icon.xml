@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Statische Splash-Icon-Grafik: identische Ring-Geometrie wie
+  ic_launcher_foreground.xml, aber bewusst als eigene Datei geführt (kein
+  Background-Layer, kein Adaptive-Icon-Kontext) — Änderungen an der
+  Launcher-Safe-Zone sollen die Splash-Darstellung nicht ungewollt
+  mitbeeinflussen.
+  Wird MIT windowSplashScreenIconBackgroundColor (Petrol) eingebunden
+  (s. themes_splash.xml) -> Icon-Box 240x240dp, Safe-Zone-Kreis 160dp Ø.
+  Ring bleibt bei den hier verwendeten Maßen (Canvas 108dp, Ringradius 24dp)
+  deutlich innerhalb. Petrol-Unterlage sorgt für gleichbleibenden Kontrast
+  des Off-White/Sage-Rings unabhängig vom Splash-Fensterhintergrund
+  (Light #FAF9F6 / Dark #15171A).
+  Named group "ring_group" dient als Ziel für die Rotations-/Alpha-Animation
+  in ic_splash_icon_animated.xml.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:name="ring_group"
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-16">
+
+        <path
+            android:pathData="M68.11,34.58 A24,24 0 1 1 30.71,48.19"
+            android:strokeColor="@color/ic_launcher_ring_offwhite"
+            android:strokeWidth="10"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+
+        <path
+            android:pathData="M30.71,48.19 A24,24 0 0 1 39.89,34.58"
+            android:strokeColor="@color/ic_launcher_sage"
+            android:strokeWidth="10"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+    </group>
+</vector>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icon-/Splash-spezifische Farbwerte, 1:1 aus claude/design-system.md übernommen.
+  Bewusst als eigene XML-Farbressourcen geführt (nicht aus Color.kt importiert),
+  da Compose-Farbtokens nicht in klassische Android-Resource-XMLs (Vector-Drawables,
+  Themes) referenzierbar sind. Bei Änderung der Palette in Color.kt IMMER auch hier
+  synchron nachziehen.
+-->
+<resources>
+    <!-- Primary / Petrol-Blau -->
+    <color name="ic_launcher_petrol_light">#3D5A73</color>
+    <color name="ic_launcher_petrol_dark">#24384A</color><!-- abgeleitet, dunklere Stufe für Verlaufsende -->
+    <color name="ic_launcher_petrol_dark_theme">#A3C6DE</color>
+
+    <!-- Secondary/Akzent / Sage-Grün -->
+    <color name="ic_launcher_sage">#AECAB1</color><!-- Dark-Theme-Sage: höherer Kontrast auf Petrol-Hintergrund -->
+
+    <!-- Ring-Grundfarbe -->
+    <color name="ic_launcher_ring_offwhite">#FAF9F6</color>
+
+    <!-- Splash-Screen-Hintergrund = Background/Surface-Token.
+         Wichtig: Android merged Style-Bags (siehe themes_splash.xml) NICHT
+         über values/values-night hinweg — deshalb hier als eigener
+         Farb-Alias "splash_background" mit Night-Override geführt (einzelne
+         Value-Resources WERDEN pro Konfiguration korrekt aufgelöst), statt
+         zwei komplette Style-Definitionen zu pflegen. -->
+    <color name="splash_background">#FAF9F6</color>
+</resources>

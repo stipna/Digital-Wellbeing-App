@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Optionale Animation für windowSplashScreenAnimatedIcon: der Ring "setzt
+  sich" von einer leichten Drehung (-16°) auf 0° ein, 450ms,
+  Decelerate-Interpolator — ruhige, gedämpfte Bewegung statt Spielerei,
+  greift bewusst dieselbe Bewegungssprache wie der Countdown-Progress-Ring
+  im LockScreen auf (Animatable-Fade/-Progress).
+  windowSplashScreenAnimationDuration in themes.xml MUSS auf denselben Wert
+  (500ms, mit kleinem Puffer über die 450ms Animation) gesetzt sein, sonst
+  wird die Animation abgeschnitten.
+  Falls die Animation nicht gewünscht ist: in themes.xml stattdessen direkt
+  @drawable/ic_splash_icon referenzieren (siehe Kommentar dort) und diese
+  Datei weglassen.
+-->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:drawable="@drawable/ic_splash_icon">
+
+    <target android:name="ring_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="rotation"
+                android:valueFrom="-16"
+                android:valueTo="0"
+                android:duration="450"
+                android:interpolator="@android:interpolator/decelerate_cubic" />
+        </aapt:attr>
+    </target>
+</animated-vector>
