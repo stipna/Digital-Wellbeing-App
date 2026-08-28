@@ -85,7 +85,7 @@ fun FocusSessionScreen(onFinish: () -> Unit, onOpenBreathing: () -> Unit = {}, v
                     style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500),
                     modifier = Modifier.clickable(onClick = onFinish)
                 )
-                LivePill()
+                if (uiState.started) LivePill()
             }
 
             Spacer(Modifier.weight(1f))
@@ -115,13 +115,15 @@ fun FocusSessionScreen(onFinish: () -> Unit, onOpenBreathing: () -> Unit = {}, v
                     }
                 }
             }
-            Spacer(Modifier.height(GlasDimens.space4))
-            Text(
-                "Kurz durchatmen",
-                style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500),
-                modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenBreathing),
-                textAlign = TextAlign.Center
-            )
+            if (uiState.started) {
+                Spacer(Modifier.height(GlasDimens.space4))
+                Text(
+                    "Kurz durchatmen",
+                    style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500),
+                    modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenBreathing),
+                    textAlign = TextAlign.Center
+                )
+            }
 
             Spacer(Modifier.weight(1f))
 
@@ -145,18 +147,26 @@ fun FocusSessionScreen(onFinish: () -> Unit, onOpenBreathing: () -> Unit = {}, v
                 Spacer(Modifier.height(GlasDimens.space6))
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(GlasDimens.space3)) {
+            if (uiState.started) {
+                Row(horizontalArrangement = Arrangement.spacedBy(GlasDimens.space3)) {
+                    GlassOutlinedButton(
+                        text = if (uiState.paused) "Fortsetzen" else "Pause",
+                        onClick = { viewModel.onTogglePause() },
+                        modifier = Modifier.weight(1f),
+                        borderColor = colors.neutral700,
+                        labelColor = colors.neutral500
+                    )
+                    GlassOutlinedButton(
+                        text = "Beenden",
+                        onClick = { viewModel.onEndSession() },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            } else {
                 GlassOutlinedButton(
-                    text = if (uiState.paused) "Fortsetzen" else "Pause",
-                    onClick = { viewModel.onTogglePause() },
-                    modifier = Modifier.weight(1f),
-                    borderColor = colors.neutral700,
-                    labelColor = colors.neutral500
-                )
-                GlassOutlinedButton(
-                    text = "Beenden",
-                    onClick = { viewModel.onEndSession() },
-                    modifier = Modifier.weight(1f)
+                    text = "Start",
+                    onClick = { viewModel.onStart() },
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
         }

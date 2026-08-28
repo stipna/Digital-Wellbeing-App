@@ -23,6 +23,7 @@ data class FocusSessionUiState(
     val elapsedMs: Long = 0L,
     val round: Int = 1,
     val totalRounds: Int = TOTAL_ROUNDS,
+    val started: Boolean = false,
     val paused: Boolean = false,
     val finished: Boolean = false,
     val blockedApps: List<InstalledApp> = emptyList()
@@ -36,6 +37,11 @@ data class FocusSessionUiState(
  * sind ein statischer Pomodoro-Hinweis (README "Runde 2 von 4") — es gibt
  * keine Mehrrunden-Planung/-Persistenz in diesem Projekt, daher zaehlt eine
  * Session als eine Runde von vier, ohne automatischen Rundenwechsel.
+ *
+ * started ist bewusst false beim ersten Composen — sowohl die Home-Karte
+ * als auch der "Fokus"-Tab fuehren auf denselben Screen, und ein Timer, der
+ * beim blossen Oeffnen des Tabs sofort lostickt, ist ueberraschendes
+ * Verhalten (Nutzer-Feedback). Der Countdown startet erst nach onStart().
  */
 class FocusSessionViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -43,14 +49,16 @@ class FocusSessionViewModel(application: Application) : AndroidViewModel(applica
     private val installedApps = InstalledAppsRepository(application).getInstalledApps().associateBy { it.packageName }
 
     private val _elapsedMs = MutableStateFlow(0L)
+    private val _started = MutableStateFlow(false)
     private val _paused = MutableStateFlow(false)
     private val _finished = MutableStateFlow(false)
 
     val uiState: StateFlow<FocusSessionUiState> = combine(
-        _elapsedMs, _paused, _finished, blockedAppDao.getAllPackageNames()
-    ) { elapsedMs, paused, finished, blockedPackages ->
+        _elapsedMs, _started, _paused, _finished, blockedAppDao.getAllPackageNames()
+    ) { elapsedMs, started, paused, finished, blockedPackages ->
         FocusSessionUiState(
             elapsedMs = elapsedMs,
+            started = started,
             paused = paused,
             finished = finished,
             blockedApps = blockedPackages.mapNotNull { installedApps[it] }
@@ -61,11 +69,15 @@ class FocusSessionViewModel(application: Application) : AndroidViewModel(applica
         viewModelScope.launch {
             while (isActive && _elapsedMs.value < TOTAL_MS) {
                 delay(1000)
-                if (_paused.value) continue
+                if (!_started.value || _paused.value) continue
                 _elapsedMs.value = (_elapsedMs.value + 1000).coerceAtMost(TOTAL_MS)
             }
             _finished.value = true
         }
+    }
+
+    fun onStart() {
+        _started.value = true
     }
 
     fun onTogglePause() {
