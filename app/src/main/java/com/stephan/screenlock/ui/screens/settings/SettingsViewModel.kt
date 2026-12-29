@@ -7,7 +7,6 @@ import com.stephan.screenlock.data.local.AppDatabase
 import com.stephan.screenlock.data.local.entity.AppLimit
 import com.stephan.screenlock.data.local.entity.BlockedAppEntity
 import com.stephan.screenlock.data.repository.InstalledAppsRepository
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -21,9 +20,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     private val blockedAppDao = AppDatabase.getInstance(application).blockedAppDao()
     private val appLimitDao = AppDatabase.getInstance(application).appLimitDao()
-    private val installedAppsRepository = InstalledAppsRepository(application)
-
-    private val installedApps = MutableStateFlow(installedAppsRepository.getInstalledApps())
+    private val installedApps = InstalledAppsRepository(application).apps
 
     val uiState: StateFlow<SettingsUiState> = combine(
         installedApps,

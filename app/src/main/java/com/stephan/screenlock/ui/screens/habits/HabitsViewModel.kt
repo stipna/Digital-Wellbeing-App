@@ -25,7 +25,7 @@ class HabitsViewModel(application: Application) : AndroidViewModel(application) 
     private val database = AppDatabase.getInstance(application)
     private val statisticsRepository = StatisticsRepository(database.usageSessionDao(), database.appLimitDao(), database.bypassEventDao())
     private val settingsRepository = SettingsRepository(application)
-    private val installedApps = InstalledAppsRepository(application).getInstalledApps().associateBy { it.packageName }
+    private val installedApps = InstalledAppsRepository(application).appsByPackage
 
     val uiState: StateFlow<HabitsUiState> = combine(
         statisticsRepository.currentStreakDays(),
@@ -37,8 +37,9 @@ class HabitsViewModel(application: Application) : AndroidViewModel(application) 
             currentStreakDays = streak,
             bestStreakDays = bestStreak,
             weekMarks = (0..6).map { it !in weekAggregate.exceededDayIndices },
-            habits = habits,
-            installedAppsByPackage = installedApps
+            habits = habits
         )
+    }.combine(installedApps) { state, apps ->
+        state.copy(installedAppsByPackage = apps)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HabitsUiState())
 }

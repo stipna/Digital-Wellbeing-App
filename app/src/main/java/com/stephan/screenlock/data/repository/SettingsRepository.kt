@@ -23,6 +23,7 @@ class SettingsRepository(private val context: Context) {
 
     private object Keys {
         val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
+        val ACCESSIBILITY_CONSENT = booleanPreferencesKey("accessibility_consent")
         val COUNTDOWN_SECONDS = intPreferencesKey("countdown_seconds")
         val BYPASS_ALLOWED = booleanPreferencesKey("bypass_allowed")
         val BYPASS_GRACE_MINUTES = intPreferencesKey("bypass_grace_minutes")
@@ -40,6 +41,14 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setOnboardingCompleted(completed: Boolean) {
         context.dataStore.edit { it[Keys.ONBOARDING_COMPLETED] = completed }
+    }
+
+    /** Zustimmung zur Erklaerung der Bedienungshilfe. Ohne sie wertet der Dienst nichts aus. */
+    val accessibilityConsent: Flow<Boolean> =
+        context.dataStore.data.map { it[Keys.ACCESSIBILITY_CONSENT] ?: false }
+
+    suspend fun setAccessibilityConsent(consent: Boolean) {
+        context.dataStore.edit { it[Keys.ACCESSIBILITY_CONSENT] = consent }
     }
 
     val countdownSeconds: Flow<Int> =

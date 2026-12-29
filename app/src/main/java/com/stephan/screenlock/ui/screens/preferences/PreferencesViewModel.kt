@@ -19,9 +19,11 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
     val uiState: StateFlow<PreferencesUiState> = combine(
         settingsRepository.countdownSeconds,
         settingsRepository.bypassAllowed,
+        settingsRepository.bypassGraceMinutes,
+        settingsRepository.accessibilityConsent,
         settingsRepository.palette
-    ) { countdown, bypassAllowed, palette ->
-        PreferencesUiState(countdownSeconds = countdown, bypassAllowed = bypassAllowed, palette = palette)
+    ) { countdown, bypassAllowed, graceMinutes, consent, palette ->
+        PreferencesUiState(countdown, bypassAllowed, graceMinutes, consent, palette)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PreferencesUiState())
 
     fun onCountdownSecondsChanged(seconds: Int) {
@@ -30,6 +32,10 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
 
     fun onBypassAllowedChanged(allowed: Boolean) {
         viewModelScope.launch { settingsRepository.setBypassAllowed(allowed) }
+    }
+
+    fun onBypassGraceMinutesChanged(minutes: Int) {
+        viewModelScope.launch { settingsRepository.setBypassGraceMinutes(minutes) }
     }
 
     fun onPaletteSelected(palette: ScreenLockPalette) {

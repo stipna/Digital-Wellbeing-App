@@ -1,5 +1,9 @@
 package com.stephan.screenlock.ui.screens.onboarding
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -71,6 +75,24 @@ fun OnboardingScreen(
     val pagerState = rememberPagerState(pageCount = { 3 })
     val coroutineScope = rememberCoroutineScope()
 
+    val leave = {
+        viewModel.onOnboardingCompleted {
+            navController.navigate(Routes.HOME) {
+                popUpTo(Routes.ONBOARDING) { inclusive = true }
+            }
+            // Eigener Screen, getrennt von allen anderen Hinweisen (Play-Richtlinie).
+            navController.navigate(Routes.ACCESSIBILITY_CONSENT)
+        }
+    }
+    val notificationRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { leave() }
+    val finish: () -> Unit = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            notificationRequest.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            leave()
+        }
+    }
+
     LaunchedEffect(pagerState.currentPage) {
         viewModel.onPageChanged(pagerState.currentPage)
     }
@@ -100,12 +122,7 @@ fun OnboardingScreen(
             Text(
                 "Überspringen",
                 style = ScreenLockType.secondaryMeta.copy(color = colors.neutral600),
-                modifier = Modifier.clickable {
-                    viewModel.onOnboardingCompleted()
-                    navController.navigate(Routes.HOME) {
-                        popUpTo(Routes.ONBOARDING) { inclusive = true }
-                    }
-                }
+                modifier = Modifier.clickable(onClick = finish)
             )
         }
 
@@ -148,12 +165,7 @@ fun OnboardingScreen(
         } else {
             GlassOutlinedButton(
                 text = "Los geht's",
-                onClick = {
-                    viewModel.onOnboardingCompleted()
-                    navController.navigate(Routes.HOME) {
-                        popUpTo(Routes.ONBOARDING) { inclusive = true }
-                    }
-                },
+                onClick = finish,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -287,7 +299,7 @@ private fun AppSelectionPage(
         )
         Spacer(Modifier.height(GlasDimens.space4))
         LazyColumn(modifier = Modifier.fillMaxSize()) {
-            items(installedApps) { app ->
+            items(installedApps, key = { it.packageName }) { app ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

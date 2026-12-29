@@ -17,15 +17,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -33,26 +32,29 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.stephan.screenlock.data.repository.SettingsRepository
 import com.stephan.screenlock.data.usage.UsageStatsRepository
 import com.stephan.screenlock.ui.components.BatteryOptimizationCard
 import com.stephan.screenlock.ui.components.glass.GlassCard
-import com.stephan.screenlock.ui.components.glass.GlassOutlinedButton
 import com.stephan.screenlock.ui.components.glass.GlassPillToggle
+import com.stephan.screenlock.ui.components.glass.GlassSlider
 import com.stephan.screenlock.ui.navigation.Routes
 import com.stephan.screenlock.ui.theme.GlasDimens
 import com.stephan.screenlock.ui.theme.GlassLevel
 import com.stephan.screenlock.ui.theme.LocalScreenLockColors
 import com.stephan.screenlock.ui.theme.ScreenLockPalette
 import com.stephan.screenlock.ui.theme.ScreenLockType
-import kotlin.math.roundToInt
+import com.stephan.screenlock.util.AccessibilityUtils
 
 /**
  * 3j Einstellungen. "Über anderen Apps anzeigen" aus dem Design entfaellt —
@@ -65,12 +67,14 @@ fun PreferencesScreen(navController: NavHostController, viewModel: PreferencesVi
     val context = LocalContext.current
     val usageStatsRepository = remember { UsageStatsRepository(context) }
     var hasUsageAccess by remember { mutableStateOf(usageStatsRepository.hasUsageAccess()) }
+    var isServiceEnabled by remember { mutableStateOf(AccessibilityUtils.isAppLockServiceEnabled(context)) }
     var hasNotificationAccess by remember { mutableStateOf(hasNotificationPermission(context)) }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
+                isServiceEnabled = AccessibilityUtils.isAppLockServiceEnabled(context)
                 hasUsageAccess = usageStatsRepository.hasUsageAccess()
                 hasNotificationAccess = hasNotificationPermission(context)
             }
@@ -87,17 +91,18 @@ fun PreferencesScreen(navController: NavHostController, viewModel: PreferencesVi
         contentPadding = PaddingValues(vertical = GlasDimens.space6)
     ) {
         item {
+            Text(
+                "Zurück",
+                style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500),
+                modifier = Modifier.clickable { navController.popBackStack() }
+            )
+            Spacer(Modifier.height(GlasDimens.space4))
             Text("Einstellungen", style = ScreenLockType.screenTitle.copy(color = colors.text))
             Spacer(Modifier.height(GlasDimens.space6))
 
             SectionLabel("Reflexion")
             Spacer(Modifier.height(GlasDimens.space2))
-            ReflectionCard(
-                countdownSeconds = uiState.countdownSeconds,
-                bypassAllowed = uiState.bypassAllowed,
-                onCountdownSecondsChanged = viewModel::onCountdownSecondsChanged,
-                onBypassAllowedChanged = viewModel::onBypassAllowedChanged
-            )
+            ReflectionCard(uiState, viewModel)
 
             Spacer(Modifier.height(GlasDimens.space6))
             SectionLabel("Darstellung")
@@ -109,11 +114,17 @@ fun PreferencesScreen(navController: NavHostController, viewModel: PreferencesVi
             Spacer(Modifier.height(GlasDimens.space2))
             GlassCard(modifier = Modifier.fillMaxWidth(), level = GlassLevel.SecondaryCard) {
                 PermissionRow(
+                    label = "Bedienungshilfe",
+                    granted = isServiceEnabled && uiState.accessibilityConsent,
+                    onClick = { navController.navigate(Routes.ACCESSIBILITY_CONSENT) }
+                )
+                RowDivider()
+                PermissionRow(
                     label = "Nutzungszugriff",
                     granted = hasUsageAccess,
                     onClick = { context.startActivity(usageStatsRepository.usageAccessSettingsIntent()) }
                 )
-                Spacer(Modifier.height(1.dp).background(colors.neutral900).fillMaxWidth())
+                RowDivider()
                 PermissionRow(
                     label = "Benachrichtigungen",
                     granted = hasNotificationAccess,
@@ -139,50 +150,69 @@ private fun SectionLabel(title: String) {
 }
 
 @Composable
-private fun ReflectionCard(
-    countdownSeconds: Int,
-    bypassAllowed: Boolean,
-    onCountdownSecondsChanged: (Int) -> Unit,
-    onBypassAllowedChanged: (Boolean) -> Unit
-) {
+private fun ReflectionCard(uiState: PreferencesUiState, viewModel: PreferencesViewModel) {
     val colors = LocalScreenLockColors.current
-    var expanded by remember { mutableStateOf(false) }
-    var sliderValue by remember(countdownSeconds) { mutableFloatStateOf(countdownSeconds.toFloat()) }
-
     GlassCard(modifier = Modifier.fillMaxWidth(), level = GlassLevel.SecondaryCard) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Nachfragen beim Limit", style = ScreenLockType.body.copy(color = colors.text), modifier = Modifier.weight(1f))
-            GlassPillToggle(checked = bypassAllowed, onCheckedChange = onBypassAllowedChanged)
-        }
+        ExpandableSlider(
+            label = "Wartezeit vor dem Öffnen",
+            unit = "s",
+            value = uiState.countdownSeconds,
+            range = SettingsRepository.MIN_COUNTDOWN_SECONDS..SettingsRepository.MAX_COUNTDOWN_SECONDS,
+            onChanged = viewModel::onCountdownSecondsChanged
+        )
         Spacer(Modifier.height(GlasDimens.space3))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { expanded = !expanded },
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "Wartezeit vor dem Öffnen — ${sliderValue.roundToInt()} Sekunden",
+                "„Trotzdem öffnen“ bei gesperrten Apps",
                 style = ScreenLockType.body.copy(color = colors.text),
                 modifier = Modifier.weight(1f)
             )
-            Text("Ändern", style = ScreenLockType.secondaryMeta.copy(color = colors.accent300))
-        }
-        if (expanded) {
-            Spacer(Modifier.height(GlasDimens.space2))
-            Slider(
-                value = sliderValue,
-                onValueChange = { sliderValue = it },
-                onValueChangeFinished = { onCountdownSecondsChanged(sliderValue.roundToInt()) },
-                valueRange = SettingsRepository.MIN_COUNTDOWN_SECONDS.toFloat()..SettingsRepository.MAX_COUNTDOWN_SECONDS.toFloat(),
-                steps = SettingsRepository.MAX_COUNTDOWN_SECONDS - SettingsRepository.MIN_COUNTDOWN_SECONDS - 1,
-                colors = SliderDefaults.colors(
-                    thumbColor = colors.surface,
-                    activeTrackColor = colors.accent,
-                    inactiveTrackColor = colors.track
-                )
+            GlassPillToggle(
+                checked = uiState.bypassAllowed,
+                onCheckedChange = viewModel::onBypassAllowedChanged,
+                modifier = Modifier.semantics { contentDescription = "Trotzdem öffnen erlauben" }
             )
         }
+        Spacer(Modifier.height(GlasDimens.space3))
+        ExpandableSlider(
+            label = "Freigabe nach dem Öffnen",
+            unit = "min",
+            value = uiState.bypassGraceMinutes,
+            range = SettingsRepository.MIN_BYPASS_GRACE_MINUTES..SettingsRepository.MAX_BYPASS_GRACE_MINUTES,
+            onChanged = viewModel::onBypassGraceMinutesChanged
+        )
+    }
+}
+
+@Composable
+private fun ExpandableSlider(label: String, unit: String, value: Int, range: IntRange, onChanged: (Int) -> Unit) {
+    val colors = LocalScreenLockColors.current
+    var expanded by remember { mutableStateOf(false) }
+    var draft by remember(value) { mutableIntStateOf(value) }
+    val text = "$label: $draft $unit"
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { expanded = !expanded },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(text, style = ScreenLockType.body.copy(color = colors.text), modifier = Modifier.weight(1f))
+        Text(
+            if (expanded) "Fertig" else "Ändern",
+            style = ScreenLockType.secondaryMeta.copy(color = colors.accent300)
+        )
+    }
+    if (expanded) {
+        GlassSlider(
+            value = value,
+            range = range,
+            step = 1,
+            label = text,
+            valueText = { "$it $unit" },
+            onValueChange = { draft = it },
+            onValueChangeFinished = onChanged
+        )
     }
 }
 
@@ -208,11 +238,12 @@ private fun AppearanceCard(selected: ScreenLockPalette, onSelected: (ScreenLockP
                             .size(34.dp)
                             .clip(CircleShape)
                             .let {
-                                if (isSelected) it.border(3.5.dp, colors.accent, CircleShape).padding(2.dp) else it
+                                if (isSelected) it.border(1.5.dp, colors.accent, CircleShape).padding(3.5.dp) else it
                             }
                             .clip(CircleShape)
                             .background(palette.accent)
-                            .clickable { onSelected(palette) }
+                            .selectable(selected = isSelected, role = Role.RadioButton) { onSelected(palette) }
+                            .semantics { contentDescription = label }
                     ) {}
                     Spacer(Modifier.height(GlasDimens.space2))
                     Text(label, style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500))
@@ -225,6 +256,11 @@ private fun AppearanceCard(selected: ScreenLockPalette, onSelected: (ScreenLockP
             style = ScreenLockType.secondaryMeta.copy(color = colors.neutral600)
         )
     }
+}
+
+@Composable
+private fun RowDivider() {
+    Spacer(Modifier.fillMaxWidth().height(GlasDimens.edgeWidth).background(LocalScreenLockColors.current.neutral900))
 }
 
 @Composable

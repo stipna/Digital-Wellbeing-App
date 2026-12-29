@@ -1,7 +1,5 @@
 package com.stephan.screenlock.ui.screens.home
 
-import android.content.Intent
-import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -112,11 +109,11 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
             )
             Spacer(Modifier.height(GlasDimens.space4))
 
-            if (!isServiceEnabled) {
+            if (!isServiceEnabled || !uiState.accessibilityConsent) {
                 PermissionHintCard(
                     title = "App-Sperre aktivieren",
-                    text = "Bedienungshilfe noch nicht aktiv — antippen zum Aktivieren.",
-                    onClick = { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                    text = "Ohne Bedienungshilfe greifen Sperren und Limits nicht. Antippen für Details.",
+                    onClick = { navController.navigate(Routes.ACCESSIBILITY_CONSENT) }
                 )
                 Spacer(Modifier.height(GlasDimens.space3))
             }

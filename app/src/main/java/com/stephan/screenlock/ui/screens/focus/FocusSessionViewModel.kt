@@ -46,7 +46,10 @@ data class FocusSessionUiState(
 class FocusSessionViewModel(application: Application) : AndroidViewModel(application) {
 
     private val blockedAppDao = AppDatabase.getInstance(application).blockedAppDao()
-    private val installedApps = InstalledAppsRepository(application).getInstalledApps().associateBy { it.packageName }
+    private val blockedApps = combine(
+        blockedAppDao.getAllPackageNames(),
+        InstalledAppsRepository(application).appsByPackage
+    ) { packages, apps -> packages.mapNotNull { apps[it] } }
 
     private val _elapsedMs = MutableStateFlow(0L)
     private val _started = MutableStateFlow(false)
@@ -54,14 +57,14 @@ class FocusSessionViewModel(application: Application) : AndroidViewModel(applica
     private val _finished = MutableStateFlow(false)
 
     val uiState: StateFlow<FocusSessionUiState> = combine(
-        _elapsedMs, _started, _paused, _finished, blockedAppDao.getAllPackageNames()
-    ) { elapsedMs, started, paused, finished, blockedPackages ->
+        _elapsedMs, _started, _paused, _finished, blockedApps
+    ) { elapsedMs, started, paused, finished, blockedApps ->
         FocusSessionUiState(
             elapsedMs = elapsedMs,
             started = started,
             paused = paused,
             finished = finished,
-            blockedApps = blockedPackages.mapNotNull { installedApps[it] }
+            blockedApps = blockedApps
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), FocusSessionUiState())
 
