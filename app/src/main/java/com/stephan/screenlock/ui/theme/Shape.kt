@@ -4,7 +4,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 
 val ScreenLockShapes = Shapes(
-    small = RoundedCornerShape(Dimens.radiusSmall),
-    medium = RoundedCornerShape(Dimens.radiusStandard),
-    large = RoundedCornerShape(Dimens.radiusLarge)
+    small = RoundedCornerShape(GlasDimens.radiusButton),
+    medium = RoundedCornerShape(GlasDimens.radiusCard),
+    large = RoundedCornerShape(GlasDimens.radiusTabBar)
 )

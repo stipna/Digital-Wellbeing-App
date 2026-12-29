@@ -80,7 +80,7 @@ fun HabitsScreen(viewModel: HabitsViewModel = viewModel()) {
             }
 
             // Platz fuer die schwebende Tab-Leiste (GlassTabBar, siehe NavGraph.kt).
-            item { Spacer(Modifier.height(GlasDimens.space8 * 2)) }
+            item { Spacer(Modifier.height(GlasDimens.tabBarClearance)) }
         }
     }
 }
@@ -95,7 +95,7 @@ private fun StreakHeroCard(currentStreakDays: Int, bestStreakDays: Int, weekMark
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
             Text(
                 "$currentStreakDays",
-                style = ScreenLockType.streakNumber.copy(color = colors.accent300)
+                style = ScreenLockType.streakNumber.copy(color = colors.progress300)
             )
             Spacer(Modifier.height(GlasDimens.space2))
             Text("Tage in Folge unter Limit", style = ScreenLockType.body.copy(color = colors.neutral500))
@@ -118,13 +118,13 @@ private fun WeekSquare(done: Boolean, isToday: Boolean) {
     val shape = RoundedCornerShape(8.dp)
     Box(modifier = Modifier.size(26.dp), contentAlignment = Alignment.Center) {
         if (isToday) {
-            GlassGlow(color = colors.accent, opacity = 0.4f, diameter = 40.dp)
+            GlassGlow(color = colors.progress, opacity = 0.4f, diameter = 40.dp)
         }
         Box(
             modifier = Modifier
                 .size(26.dp)
                 .clip(shape)
-                .background(if (done) colors.accent.copy(alpha = 0.85f) else colors.track)
+                .background(if (done) colors.progress.copy(alpha = 0.85f) else colors.track)
         )
     }
 }
@@ -148,7 +148,7 @@ private fun HabitRowCard(habit: HabitRow, appLabel: String, appIcon: Bitmap?) {
             }
             Text(
                 subLine,
-                style = ScreenLockType.secondaryMeta.copy(color = if (habit.doneToday) colors.accent300 else colors.neutral600)
+                style = ScreenLockType.secondaryMeta.copy(color = if (habit.doneToday) colors.progress300 else colors.neutral600)
             )
         }
     }
@@ -162,12 +162,12 @@ private fun CheckCircle(done: Boolean) {
             .size(24.dp)
             .clip(CircleShape)
             .let {
-                if (done) it.border(1.5.dp, colors.accent, CircleShape) else it.border(1.dp, colors.neutral700, CircleShape)
+                if (done) it.border(1.5.dp, colors.progress, CircleShape) else it.border(1.dp, colors.neutral700, CircleShape)
             },
         contentAlignment = Alignment.Center
     ) {
         if (done) {
-            Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(colors.accent))
+            Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(colors.progress))
         }
     }
 }

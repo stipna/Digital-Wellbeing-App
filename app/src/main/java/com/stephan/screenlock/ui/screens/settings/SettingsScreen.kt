@@ -105,7 +105,7 @@ fun SettingsScreen(navController: NavHostController, viewModel: SettingsViewMode
         }
 
         // Platz fuer die schwebende Tab-Leiste (GlassTabBar, siehe NavGraph.kt).
-        item { Spacer(Modifier.height(GlasDimens.space8 * 2)) }
+        item { Spacer(Modifier.height(GlasDimens.tabBarClearance)) }
     }
 }
 

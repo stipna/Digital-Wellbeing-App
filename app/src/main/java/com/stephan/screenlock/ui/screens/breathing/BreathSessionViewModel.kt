@@ -24,7 +24,6 @@ data class BreathSessionUiState(
     val phaseSecond: Int = PHASE_SECONDS,
     val elapsedSeconds: Int = 0,
     val totalSeconds: Int = TOTAL_SECONDS,
-    val soundOn: Boolean = false,
     val paused: Boolean = false,
     val finished: Boolean = false
 )
@@ -32,9 +31,7 @@ data class BreathSessionUiState(
 /**
  * 3h Atem-Session — neuer Screen, keine Repo-Entsprechung (README). 4-4-4-4
  * Box-Breathing, rein clientseitig getaktet (kein persistierter State, keine
- * Historie), 5 Minuten Gesamtdauer. soundOn ist ein reiner UI-Schalter ohne
- * tatsaechliche Audioausgabe — es gibt in diesem Projekt keine Sound-Assets/
- * -Infrastruktur; TODO fuer eine spaetere Stufe.
+ * Historie), 5 Minuten Gesamtdauer.
  */
 class BreathSessionViewModel : ViewModel() {
 
@@ -68,9 +65,5 @@ class BreathSessionViewModel : ViewModel() {
 
     fun onTogglePause() {
         _uiState.value = _uiState.value.copy(paused = !_uiState.value.paused)
-    }
-
-    fun onToggleSound() {
-        _uiState.value = _uiState.value.copy(soundOn = !_uiState.value.soundOn)
     }
 }

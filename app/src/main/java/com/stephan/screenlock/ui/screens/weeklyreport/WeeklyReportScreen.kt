@@ -103,7 +103,7 @@ fun WeeklyReportScreen(navController: NavHostController? = null, viewModel: Week
                                 modifier = Modifier
                                     .size(6.dp)
                                     .clip(RoundedCornerShape(3.dp))
-                                    .background(if (withinLimit) colors.accent else colors.warn)
+                                    .background(if (withinLimit) colors.progress else colors.warn)
                             )
                         }
                     }

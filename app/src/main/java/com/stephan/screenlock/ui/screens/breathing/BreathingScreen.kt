@@ -1,6 +1,5 @@
 package com.stephan.screenlock.ui.screens.breathing
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,9 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,8 +28,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.stephan.screenlock.ui.components.glass.GlassGlow
+import com.stephan.screenlock.ui.components.glass.GlassProgressBar
 import com.stephan.screenlock.ui.components.glass.PhosphorIcons
 import com.stephan.screenlock.ui.theme.GlasDimens
+import com.stephan.screenlock.ui.theme.GlassLevel
 import com.stephan.screenlock.ui.theme.LocalScreenLockColors
 import com.stephan.screenlock.ui.theme.ScreenLockType
 import com.stephan.screenlock.ui.theme.glassBreathe
@@ -95,9 +94,9 @@ fun BreathingScreen(onFinish: () -> Unit, viewModel: BreathSessionViewModel = vi
                     modifier = Modifier
                         .size(150.dp)
                         .glassDrift(8000)
-                        .clip(RoundedCornerShape(28.dp))
-                        .background(colors.surface.copy(alpha = 0.72f))
-                        .border(1.dp, colors.accent.copy(alpha = 0.3f), RoundedCornerShape(28.dp))
+                        .clip(CircleShape)
+                        .background(colors.surface.copy(alpha = GlassLevel.PrimaryCard.alpha))
+                        .border(GlasDimens.edgeWidth, colors.accent.copy(alpha = 0.3f), CircleShape)
                 ) {
                     Text(uiState.phase.label, style = ScreenLockType.rowLabel.copy(color = colors.text))
                     Spacer(Modifier.height(GlasDimens.space2))
@@ -120,12 +119,7 @@ fun BreathingScreen(onFinish: () -> Unit, viewModel: BreathSessionViewModel = vi
             )
 
             Spacer(Modifier.height(GlasDimens.space6))
-            LinearProgressIndicator(
-                progress = { uiState.elapsedSeconds.toFloat() / uiState.totalSeconds },
-                modifier = Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)),
-                color = colors.accent,
-                trackColor = colors.track
-            )
+            GlassProgressBar(progress = uiState.elapsedSeconds.toFloat() / uiState.totalSeconds)
             Spacer(Modifier.height(GlasDimens.space2))
             Text(
                 "${formatMinSec(uiState.elapsedSeconds)} / ${formatMinSec(uiState.totalSeconds)}",
@@ -138,11 +132,8 @@ fun BreathingScreen(onFinish: () -> Unit, viewModel: BreathSessionViewModel = vi
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    if (uiState.soundOn) "Ton an" else "Ton aus",
-                    style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500),
-                    modifier = Modifier.clickable { viewModel.onToggleSound() }
-                )
+                // "Ton aus" aus 3h entfaellt: Es gibt keine Tondatei, der Schalter haette keine Wirkung.
+                Spacer(Modifier.weight(1f))
                 Box(
                     modifier = Modifier
                         .size(62.dp)
@@ -161,7 +152,8 @@ fun BreathingScreen(onFinish: () -> Unit, viewModel: BreathSessionViewModel = vi
                 Text(
                     "Beenden",
                     style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500),
-                    modifier = Modifier.clickable(onClick = onFinish)
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.weight(1f).clickable(onClick = onFinish)
                 )
             }
         }

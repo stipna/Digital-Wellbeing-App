@@ -1,6 +1,6 @@
 # Projekt-Setup ScreenLock
 
-Stand: 29.12.2026, Etappe 2 (Sperr-Kern). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
+Stand: 29.12.2026, Etappe 3 (UI-Komponenten). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
 
 Kostenlose Android-App gegen Mindless Scrolling und Prokrastination. Kein Trial, keine Paywall, keine Werbung, kein Tracking. Alle Daten bleiben auf dem Gerät.
 
@@ -12,7 +12,7 @@ Kostenlose Android-App gegen Mindless Scrolling und Prokrastination. Kein Trial,
 - Room, DataStore Preferences, Navigation Compose, core-splashscreen
 - Die AndroidX-Versionen sind die jüngsten Linien, die mit compileSdk 36 bauen. Neuere verlangen compileSdk 37.
 
-Build und Prüfung: `./gradlew assembleDebug lintDebug testDebugUnitTest`. Die CI (`.github/workflows/ci.yml`) führt das bei jedem Pull Request aus.
+Build und Prüfung: `./gradlew assembleDebug lintDebug testDebugUnitTest`. Die CI (`.github/workflows/ci.yml`) führt das bei jedem Pull Request aus. Komponententests laufen mit Robolectric auf der JVM und legen `app/build/reports/components/overview.png` ab.
 
 ## Design
 
@@ -22,16 +22,18 @@ Maßgeblich ist `design_handoff_screenlock_glas/README.md` (Richtung "Glas", Scr
 | --- | --- |
 | `ScreenLockPalette.kt` | Basiswerte, vier Presets, `Default` |
 | `ScreenLockColors.kt` | daraus berechnete Farbrampe |
-| `ScreenLockTheme.kt`, `MaterialScheme.kt` | Theme, Zuordnung zu Material 3, Kanten und Schatten |
-| `Dimens.kt`, `Shape.kt` | Abstände, Radien (`GlasDimens` für Glas-Screens) |
+| `ScreenLockTheme.kt`, `MaterialScheme.kt` | Theme, Zuordnung zu Material 3 |
+| `Dimens.kt`, `Shape.kt` | Abstände, Radien (`GlasDimens`) |
 | `GlassSurface.kt`, `GlassMotion.kt` | Glasflächen, die vier erlaubten Bewegungen |
 | `Type.kt` | Inter (Variable Font, OFL in `docs/Inter-OFL.txt`), Tabellenziffern |
 
 Festlegungen:
 
 - Standardpalette ist "Repo-Tokens" statt "Nocturne". Nur dieses Preset hat Terrakotta als Warnfarbe. Die übrigen Presets bleiben in den Einstellungen wählbar.
-- `progress` (Sage) ist in jeder Palette gleich und nur für Fortschritt und Erfolg gedacht. Die Screens nutzen dafür teils noch `accent`, das ändert Etappe 3.
+- `progress` (Sage) ist in jeder Palette gleich und nur für Fortschritt und Erfolg: Ringe, Fortschrittslinien, Serie, eingehaltene Limits. Aktionen, Links und Nutzungsbalken nutzen `accent`.
 - Die App ist immer dunkel. Dynamic Color ist nicht eingebaut.
+- Glasflächen haben keinen Weichzeichner, laut Handoff die vorgesehene erste Fassung.
+- "Ton aus" in der Atem-Session (3h) entfällt, es gibt keine Tondatei.
 - Icon und Splash folgen `icon-splash-concept.md`. Geändert: Verlauf über Koordinaten statt `android:angle` (wird in Vector Drawables ignoriert), Splash-Grund immer dunkel, Startdrehung nur ab API 31.
 
 ## Stand der Bereiche
@@ -42,9 +44,9 @@ Festlegungen:
 | Billing, PremiumGate, TrialStatus, Paywall | entfernt | |
 | AccessibilityService | fertig: Sperrliste und Limits aus Room, Limit-Prüfung alle 30 s, Hinweis bei fehlendem Nutzungszugriff | |
 | LockScreen, LockScreenViewModel | fertig: Countdown vor Freigabe der Aktionen | |
-| `ui/components/glass` | Card, List Row, Ring, Toggle, Button, Tab Bar, Glow, Segmented Control, Wochendiagramm | 3: Abgleich mit Handoff |
+| `ui/components/glass` | fertig: Card, List Row, Progress Ring, Progress Bar, Pill Toggle, Outlined Button, Tab Bar, Glow, Segmented Control, Wochendiagramm | |
 | Onboarding, ROOT-Gate, Limits, Einstellungen, BatteryOptimizationCard | vorhanden | 4: Erklärung mit aktiver Zustimmung vor den Bedienungshilfen-Einstellungen |
-| Fokus, Atem-Session, Gewohnheiten, Wochenbericht | vorhanden | 3 bis 5: Abgleich, Wochenziel-Schaltfläche ohne Funktion |
+| Fokus, Atem-Session, Gewohnheiten, Wochenbericht | vorhanden | 5: Wochenziel-Schaltfläche ohne Funktion |
 | Statistik | Sessions limitierter Apps, Wochenvergleich, Streak, Diagramm vorhanden | 5: Aufteilung über Mitternacht, Detail-Popup, Tests |
 | Room | Version 3 mit destruktiver Migration | 6 |
 | Foreground-Service-Typ, Akku-Ausnahme, AAB, Store-Texte | offen | 6 |

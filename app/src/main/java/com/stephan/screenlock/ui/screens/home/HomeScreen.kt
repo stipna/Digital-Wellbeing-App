@@ -4,6 +4,7 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -30,11 +33,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.stephan.screenlock.data.repository.TopAppUsage
@@ -42,6 +46,7 @@ import com.stephan.screenlock.data.usage.UsageStatsRepository
 import com.stephan.screenlock.ui.components.glass.GlassCard
 import com.stephan.screenlock.ui.components.glass.GlassGlow
 import com.stephan.screenlock.ui.components.glass.GlassOutlinedButton
+import com.stephan.screenlock.ui.components.glass.GlassProgressBar
 import com.stephan.screenlock.ui.components.glass.GlassProgressRing
 import com.stephan.screenlock.ui.navigation.Routes
 import com.stephan.screenlock.ui.theme.GlasDimens
@@ -62,8 +67,7 @@ import kotlin.math.roundToInt
  * 3b Home/Heute. Der Ring hat kein Vorbild in Form eines globalen
  * Tagesbudgets in diesem Projekt (nur Limits pro App) — er zeigt daher die
  * heutige Summe ueber alle limitierten Apps gegen die Summe ihrer
- * Einzellimits (siehe HomeViewModel-Kommentar). "Fokus starten" ist bewusst
- * inert — die Fokus-Session (3d) ist noch nicht gebaut (spaetere Stufe).
+ * Einzellimits (siehe HomeViewModel-Kommentar).
  */
 @Composable
 fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = viewModel()) {
@@ -99,6 +103,7 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(GlasDimens.space6)
         ) {
             Text(
@@ -134,7 +139,7 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
                     } else 0f
                     GlassProgressRing(
                         progress = ratio,
-                        color = colors.accent,
+                        color = colors.progress,
                         trackColor = colors.track,
                         size = 96.dp,
                         strokeWidth = 6.dp
@@ -150,7 +155,7 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
                         Spacer(Modifier.height(GlasDimens.space2))
                         Text(
                             "${uiState.currentStreakDays} Tage ohne Überschreitung",
-                            style = ScreenLockType.secondaryMeta.copy(color = colors.accent300)
+                            style = ScreenLockType.secondaryMeta.copy(color = colors.progress300)
                         )
                     }
                 }
@@ -188,7 +193,7 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
 
             // Platz fuer die schwebende Tab-Leiste (GlassTabBar), die jetzt
             // in NavGraph.kt ueber allen fuenf Hauptzielen liegt.
-            Spacer(Modifier.height(GlasDimens.space8 * 2))
+            Spacer(Modifier.height(GlasDimens.tabBarClearance))
         }
     }
 }
@@ -196,7 +201,7 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
 @Composable
 private fun LimitRow(usage: TopAppUsage, icon: android.graphics.Bitmap?, label: String?) {
     val colors = LocalScreenLockColors.current
-    val isOverLimit = usage.todayMinutes > usage.limitMinutes
+    val isOverLimit = usage.todayMinutes >= usage.limitMinutes
     val shape = RoundedCornerShape(GlasDimens.radiusCard)
 
     Row(
@@ -204,7 +209,7 @@ private fun LimitRow(usage: TopAppUsage, icon: android.graphics.Bitmap?, label: 
             .fillMaxWidth()
             .glassSurface(GlassLevel.ListRow, colors, shape)
             .let {
-                if (isOverLimit) it.background(colors.warn900, shape) else it
+                if (isOverLimit) it.background(colors.warn900, shape).border(GlasDimens.edgeWidth, colors.warn700, shape) else it
             }
             .padding(GlasDimens.space4),
         verticalAlignment = Alignment.CenterVertically
@@ -223,11 +228,15 @@ private fun LimitRow(usage: TopAppUsage, icon: android.graphics.Bitmap?, label: 
         Text(
             label ?: usage.packageName,
             style = ScreenLockType.rowLabel.copy(color = colors.text),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
         if (isOverLimit) {
             Text("Tageslimit erreicht", style = ScreenLockType.secondaryMeta.copy(color = colors.warn300))
         } else {
+            GlassProgressBar(progress = usage.todayMinutes / usage.limitMinutes, modifier = Modifier.weight(0.6f))
+            Spacer(Modifier.width(GlasDimens.space3))
             Text(
                 "${usage.todayMinutes.roundToInt()} / ${usage.limitMinutes} min",
                 style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500)
@@ -238,7 +247,7 @@ private fun LimitRow(usage: TopAppUsage, icon: android.graphics.Bitmap?, label: 
 
 private fun todayKicker(): String {
     val today = LocalDate.now()
-    val weekday = today.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.GERMAN)
+    val weekday = today.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.GERMAN).removeSuffix(".")
     val date = today.format(DateTimeFormatter.ofPattern("d. MMMM", Locale.GERMAN))
     return "$weekday, $date"
 }

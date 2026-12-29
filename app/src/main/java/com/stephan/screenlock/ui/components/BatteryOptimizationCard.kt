@@ -1,12 +1,9 @@
 package com.stephan.screenlock.ui.components
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -17,10 +14,15 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import com.stephan.screenlock.ui.theme.Dimens
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.stephan.screenlock.ui.components.glass.GlassCard
+import com.stephan.screenlock.ui.theme.GlasDimens
+import com.stephan.screenlock.ui.theme.GlassLevel
+import com.stephan.screenlock.ui.theme.LocalScreenLockColors
+import com.stephan.screenlock.ui.theme.ScreenLockType
 import com.stephan.screenlock.util.BatteryOptimizationUtils
 
 /**
@@ -51,22 +53,20 @@ fun BatteryOptimizationCard(modifier: Modifier = Modifier) {
 
     if (isExempted) return
 
-    Card(
+    val colors = LocalScreenLockColors.current
+    GlassCard(
         modifier = modifier
             .fillMaxWidth()
-            .clickable { context.startActivity(BatteryOptimizationUtils.buildDisableOptimizationIntent(context)) },
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+            .clickable(role = Role.Button) {
+                context.startActivity(BatteryOptimizationUtils.buildDisableOptimizationIntent(context))
+            },
+        level = GlassLevel.SecondaryCard
     ) {
-        Column(modifier = Modifier.padding(Dimens.spacingMd)) {
-            Text(
-                text = "Akku-Optimierung deaktivieren",
-                style = MaterialTheme.typography.titleLarge
-            )
-            Text(
-                text = "Damit die App-Sperre zuverlässig läuft, sollte das System diese App nicht in den Ruhezustand versetzen. Antippen zum Aktivieren.",
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(top = Dimens.spacingXs)
-            )
-        }
+        Text("Akku-Optimierung deaktivieren", style = ScreenLockType.cardTitle.copy(color = colors.text))
+        Spacer(Modifier.height(GlasDimens.space1))
+        Text(
+            "Damit die App-Sperre zuverlässig läuft, sollte das System diese App nicht in den Ruhezustand versetzen. Antippen zum Aktivieren.",
+            style = ScreenLockType.body.copy(color = colors.neutral500)
+        )
     }
 }

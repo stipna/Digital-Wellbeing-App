@@ -40,7 +40,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
 import com.stephan.screenlock.service.AppLockAccessibilityService
 import com.stephan.screenlock.ui.components.glass.GlassGlow
@@ -161,11 +160,12 @@ fun LockScreen(
                     trackColor = ringColor.copy(alpha = 0.15f),
                     strokeWidth = 5.dp,
                     strokeCap = StrokeCap.Round,
+                    gapSize = 0.dp,
                     modifier = Modifier.size(132.dp)
                 )
                 Text(
                     text = if (countdownFinished) "✓" else "0:${uiState.secondsRemaining.toString().padStart(2, '0')}",
-                    style = ScreenLockType.heroNumber.copy(color = colors.text, fontSize = 28.sp)
+                    style = ScreenLockType.countdownNumber.copy(color = colors.text)
                 )
             }
             Spacer(Modifier.height(GlasDimens.space6))

@@ -41,7 +41,8 @@ fun GlassProgressRing(
             color = color,
             trackColor = trackColor,
             strokeWidth = strokeWidth,
-            strokeCap = StrokeCap.Round
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp
         )
         content()
     }
