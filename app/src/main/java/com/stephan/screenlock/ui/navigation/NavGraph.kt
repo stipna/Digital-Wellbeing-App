@@ -1,16 +1,20 @@
 package com.stephan.screenlock.ui.navigation
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -20,6 +24,8 @@ import com.stephan.screenlock.ui.components.glass.GlassTabBar
 import com.stephan.screenlock.ui.components.glass.GlassTabItem
 import com.stephan.screenlock.ui.components.glass.PhosphorIcons
 import com.stephan.screenlock.ui.screens.breathing.BreathingScreen
+import com.stephan.screenlock.ui.screens.consent.AccessibilityConsentScreen
+import com.stephan.screenlock.ui.screens.consent.AccessibilityConsentViewModel
 import com.stephan.screenlock.ui.screens.focus.FocusSessionScreen
 import com.stephan.screenlock.ui.screens.habits.HabitsScreen
 import com.stephan.screenlock.ui.screens.home.HomeScreen
@@ -29,7 +35,6 @@ import com.stephan.screenlock.ui.screens.settings.SettingsScreen
 import com.stephan.screenlock.ui.screens.statistics.StatisticsScreen
 import com.stephan.screenlock.ui.screens.weeklyreport.WeeklyReportScreen
 import com.stephan.screenlock.ui.theme.GlasDimens
-import kotlinx.coroutines.flow.first
 
 object Routes {
     const val ROOT = "root"
@@ -38,6 +43,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val STATISTICS = "statistics"
     const val PREFERENCES = "preferences"
+    const val ACCESSIBILITY_CONSENT = "accessibility_consent"
     const val FOCUS_SESSION = "focus_session"
     const val HABITS = "habits"
     const val BREATHING = "breathing"
@@ -70,9 +76,14 @@ fun NavGraph() {
             composable(Routes.ROOT) {
                 val context = LocalContext.current
                 val settingsRepository = remember { SettingsRepository(context) }
-                LaunchedEffect(Unit) {
-                    val completed = settingsRepository.onboardingCompleted.first()
-                    val destination = if (completed) Routes.HOME else Routes.ONBOARDING
+                // Erst als State lesen, dann navigieren: der NavController verlangt den Main-Thread.
+                val completed by settingsRepository.onboardingCompleted.collectAsState(initial = null)
+                LaunchedEffect(completed) {
+                    val destination = when (completed) {
+                        null -> return@LaunchedEffect
+                        true -> Routes.HOME
+                        false -> Routes.ONBOARDING
+                    }
                     navController.navigate(destination) {
                         popUpTo(Routes.ROOT) { inclusive = true }
                     }
@@ -80,6 +91,19 @@ fun NavGraph() {
                 Box(modifier = Modifier.fillMaxSize())
             }
             composable(Routes.ONBOARDING) { OnboardingScreen(navController) }
+            composable(Routes.ACCESSIBILITY_CONSENT) {
+                val context = LocalContext.current
+                val viewModel: AccessibilityConsentViewModel = viewModel()
+                AccessibilityConsentScreen(
+                    onAgree = {
+                        viewModel.onAgree {
+                            navController.popBackStack()
+                            context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                        }
+                    },
+                    onDecline = { navController.popBackStack() }
+                )
+            }
             composable(Routes.HOME) { HomeScreen(navController) }
             composable(Routes.SETTINGS) { SettingsScreen(navController) }
             composable(Routes.STATISTICS) { StatisticsScreen(onOpenWeeklyReport = { navController.navigate(Routes.WEEKLY_REPORT) }) }

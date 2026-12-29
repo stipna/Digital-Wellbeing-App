@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import com.stephan.screenlock.MainActivity
 import com.stephan.screenlock.R
 
 object NotificationHelper {
@@ -36,8 +37,9 @@ object NotificationHelper {
         context,
         id = REENABLE_HINT_ID,
         title = "Bedienungshilfe deaktiviert",
-        text = "Bitte die App-Sperre in den Einstellungen wieder aktivieren.",
-        settings = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+        text = "Antippen, um die App-Sperre wieder zu aktivieren.",
+        // Ueber die App, damit die Erklaerung vor den Einstellungen steht.
+        target = Intent(context, MainActivity::class.java)
     )
 
     fun clearReenableHint(context: Context) = clear(context, REENABLE_HINT_ID)
@@ -47,17 +49,17 @@ object NotificationHelper {
         id = USAGE_ACCESS_HINT_ID,
         title = "Nutzungszugriff fehlt",
         text = "Ohne ihn greifen deine Zeitlimits nicht. Antippen zum Erteilen.",
-        settings = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
+        target = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
     )
 
     fun clearUsageAccessHint(context: Context) = clear(context, USAGE_ACCESS_HINT_ID)
 
-    private fun showHint(context: Context, id: Int, title: String, text: String, settings: Intent) {
+    private fun showHint(context: Context, id: Int, title: String, text: String, target: Intent) {
         ensureChannels(context)
         val contentIntent = PendingIntent.getActivity(
             context,
             id,
-            settings,
+            target,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = Notification.Builder(context, CHANNEL_ALERTS)

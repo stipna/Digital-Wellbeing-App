@@ -1,6 +1,6 @@
 # Projekt-Setup ScreenLock
 
-Stand: 29.12.2026, Etappe 3 (UI-Komponenten). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
+Stand: 29.12.2026, Etappe 4 (Onboarding und Einstellungen). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
 
 Kostenlose Android-App gegen Mindless Scrolling und Prokrastination. Kein Trial, keine Paywall, keine Werbung, kein Tracking. Alle Daten bleiben auf dem Gerät.
 
@@ -12,7 +12,7 @@ Kostenlose Android-App gegen Mindless Scrolling und Prokrastination. Kein Trial,
 - Room, DataStore Preferences, Navigation Compose, core-splashscreen
 - Die AndroidX-Versionen sind die jüngsten Linien, die mit compileSdk 36 bauen. Neuere verlangen compileSdk 37.
 
-Build und Prüfung: `./gradlew assembleDebug lintDebug testDebugUnitTest`. Die CI (`.github/workflows/ci.yml`) führt das bei jedem Pull Request aus. Komponententests laufen mit Robolectric auf der JVM und legen `app/build/reports/components/overview.png` ab.
+Build und Prüfung: `./gradlew assembleDebug lintDebug testDebugUnitTest`. Die CI (`.github/workflows/ci.yml`) führt das bei jedem Pull Request aus. Komponententests laufen mit Robolectric auf der JVM und legen Bilder unter `app/build/reports/components` und `app/build/reports/screens` ab.
 
 ## Design
 
@@ -44,8 +44,9 @@ Festlegungen:
 | Billing, PremiumGate, TrialStatus, Paywall | entfernt | |
 | AccessibilityService | fertig: Sperrliste und Limits aus Room, Limit-Prüfung alle 30 s, Hinweis bei fehlendem Nutzungszugriff | |
 | LockScreen, LockScreenViewModel | fertig: Countdown vor Freigabe der Aktionen | |
-| `ui/components/glass` | fertig: Card, List Row, Progress Ring, Progress Bar, Pill Toggle, Outlined Button, Tab Bar, Glow, Segmented Control, Wochendiagramm | |
-| Onboarding, ROOT-Gate, Limits, Einstellungen, BatteryOptimizationCard | vorhanden | 4: Erklärung mit aktiver Zustimmung vor den Bedienungshilfen-Einstellungen |
+| `ui/components/glass` | fertig: Card, List Row, Progress Ring, Progress Bar, Pill Toggle, Slider, Outlined Button, Tab Bar, Glow, Segmented Control, Wochendiagramm | |
+| Onboarding, ROOT-Gate, App-Auswahl, Limits, Einstellungen, BatteryOptimizationCard | fertig | |
+| Zustimmung zur Bedienungshilfe | fertig: eigener Screen vor jedem Weg in die Systemeinstellungen | |
 | Fokus, Atem-Session, Gewohnheiten, Wochenbericht | vorhanden | 5: Wochenziel-Schaltfläche ohne Funktion |
 | Statistik | Sessions limitierter Apps, Wochenvergleich, Streak, Diagramm vorhanden | 5: Aufteilung über Mitternacht, Detail-Popup, Tests |
 | Room | Version 3 mit destruktiver Migration | 6 |
@@ -54,7 +55,7 @@ Festlegungen:
 ## Datenhaltung
 
 - Room `screenlock.db`: `blocked_apps` (packageName), `app_limits` (packageName, dailyLimitMinutes; keine Zeile bedeutet kein Limit), `usage_sessions` (packageName, Start, Ende), `bypass_events` (packageName, Zeitpunkt).
-- DataStore `settings`: Onboarding, Countdown (Standard 8 s), Freigabe trotz Sperre und deren Dauer, Palette, beste Streak.
+- DataStore `settings`: Onboarding, Zustimmung zur Bedienungshilfe, Countdown (Standard 8 s), Freigabe trotz Sperre und deren Dauer, Palette, beste Streak.
 - Cloud-Backup und Geräte-Transfer sind ausgeschlossen (`allowBackup=false`, `data_extraction_rules.xml`). Folge: Nach Gerätewechsel oder Neuinstallation beginnt die App leer.
 
 ## Sperr-Regeln
@@ -68,6 +69,13 @@ Die Regeln stehen in `service/LockRules.kt` und sind dort ohne Android testbar.
 | Limit erreicht | Sperre ohne Freigabe bis Mitternacht, auch bei laufender Freigabezeit | Sperre |
 
 "Zurück" und die Zurück-Geste führen zum Startbildschirm. Ohne Nutzungszugriff erscheinen eine Benachrichtigung und eine Karte auf dem Startscreen der App.
+
+## Zustimmung und App-Auswahl
+
+- `AccessibilityConsentScreen` nennt Daten, Zweck und Speicherort. Startkarte, Einstellungen, Onboarding-Ende und die Benachrichtigung bei abgeschalteter Bedienungshilfe führen über die App dorthin. Nur "Zustimmen und Einstellungen öffnen" gilt als Zustimmung.
+- Ohne gespeicherte Zustimmung wertet der `AppLockAccessibilityService` keine Ereignisse aus, auch wenn er direkt im System eingeschaltet wurde.
+- Startbildschirm, Telefon-App, Systemeinstellungen und ScreenLock selbst stehen nicht zur Auswahl. Notrufe, Abschalten und Deinstallieren bleiben möglich.
+- Pro App ist entweder ein Zeitlimit (5 bis 180 min) oder die Sperre aktiv. Das globale Tageslimit aus 3e gibt es nicht, der Code kennt nur Limits pro App.
 
 ## Dienste
 

@@ -30,7 +30,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val database = AppDatabase.getInstance(application)
     private val statisticsRepository = StatisticsRepository(database.usageSessionDao(), database.appLimitDao(), database.bypassEventDao())
     private val settingsRepository = SettingsRepository(application)
-    private val installedApps = InstalledAppsRepository(application).getInstalledApps().associateBy { it.packageName }
+    private val installedApps = InstalledAppsRepository(application).appsByPackage
 
     val uiState: StateFlow<HomeUiState> = combine(
         statisticsRepository.todaySummary(),
@@ -41,9 +41,12 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             todayMinutes = summary.todayMinutes,
             limitMinutesSum = summary.limitMinutesSum,
             currentStreakDays = streak,
-            topApps = topApps,
-            installedAppsByPackage = installedApps
+            topApps = topApps
         )
+    }.combine(installedApps) { state, apps ->
+        state.copy(installedAppsByPackage = apps)
+    }.combine(settingsRepository.accessibilityConsent) { state, consent ->
+        state.copy(accessibilityConsent = consent)
     }.onEach { state ->
         settingsRepository.setBestStreakDaysIfHigher(state.currentStreakDays)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HomeUiState())

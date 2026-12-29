@@ -105,8 +105,7 @@ object ScreenLockType {
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 13.sp,
-        lineHeight = 21.sp,
-        fontFeatureSettings = "tnum"
+        lineHeight = 21.sp
     )
     val rowLabel = TextStyle(
         fontFamily = InterFontFamily,

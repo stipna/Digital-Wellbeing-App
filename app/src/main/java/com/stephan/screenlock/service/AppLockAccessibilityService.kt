@@ -11,6 +11,7 @@ import android.view.accessibility.AccessibilityEvent
 import androidx.core.content.ContextCompat
 import com.stephan.screenlock.data.local.AppDatabase
 import com.stephan.screenlock.data.local.entity.UsageSessionEntity
+import com.stephan.screenlock.data.repository.SettingsRepository
 import com.stephan.screenlock.data.usage.UsageStatsRepository
 import com.stephan.screenlock.ui.screens.lock.BlockedAppActivity
 import com.stephan.screenlock.ui.screens.lock.LockReason
@@ -42,6 +43,8 @@ class AppLockAccessibilityService : AccessibilityService() {
 
     private var blockedPackages: Set<String> = emptySet()
     private var limits: Map<String, Int> = emptyMap()
+    /** Der Dienst laesst sich auch direkt im System einschalten, ohne die Erklaerung zu sehen. */
+    private var hasConsent = false
     private var lastPackage: String? = null
     private var session: Session? = null
 
@@ -60,9 +63,18 @@ class AppLockAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         serviceScope.launch {
-            combine(db.blockedAppDao().getAllPackageNames(), db.appLimitDao().getAll()) { blocked, limits ->
-                blocked.toSet() to limits.associate { it.packageName to it.dailyLimitMinutes }
-            }.collect { (blocked, limits) ->
+            combine(
+                SettingsRepository(this@AppLockAccessibilityService).accessibilityConsent,
+                db.blockedAppDao().getAllPackageNames(),
+                db.appLimitDao().getAll()
+            ) { consent, blocked, limits ->
+                Triple(consent, blocked.toSet(), limits.associate { it.packageName to it.dailyLimitMinutes })
+            }.collect { (consent, blocked, limits) ->
+                hasConsent = consent
+                if (!consent) {
+                    lastPackage = null
+                    closeSession()
+                }
                 blockedPackages = blocked
                 this@AppLockAccessibilityService.limits = limits
                 reevaluate()
@@ -95,6 +107,7 @@ class AppLockAccessibilityService : AccessibilityService() {
     }
 
     private fun onForeground(packageName: String) {
+        if (!hasConsent) return
         lastPackage = packageName
         if (session?.packageName == packageName) return
         closeSession()

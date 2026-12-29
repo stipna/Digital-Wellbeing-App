@@ -20,7 +20,7 @@ class StatisticsViewModel(application: Application) : AndroidViewModel(applicati
 
     private val database = AppDatabase.getInstance(application)
     private val statisticsRepository = StatisticsRepository(database.usageSessionDao(), database.appLimitDao(), database.bypassEventDao())
-    private val installedApps = InstalledAppsRepository(application).getInstalledApps().associateBy { it.packageName }
+    private val installedApps = InstalledAppsRepository(application).appsByPackage
 
     val uiState: StateFlow<StatisticsUiState> = combine(
         statisticsRepository.weekAggregate(),
@@ -30,8 +30,9 @@ class StatisticsViewModel(application: Application) : AndroidViewModel(applicati
         StatisticsUiState(
             weekAggregate = weekAggregate,
             topWeeklyApps = weeklyUsage.sortedByDescending { it.totalMinutes },
-            monthlyUsage = monthlyUsage.sortedByDescending { it.avgMinutesPerDay },
-            installedAppsByPackage = installedApps
+            monthlyUsage = monthlyUsage.sortedByDescending { it.avgMinutesPerDay }
         )
+    }.combine(installedApps) { state, apps ->
+        state.copy(installedAppsByPackage = apps)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), StatisticsUiState())
 }
