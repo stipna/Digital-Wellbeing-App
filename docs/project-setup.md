@@ -1,6 +1,6 @@
 # Projekt-Setup ScreenLock
 
-Stand: 29.12.2026, Etappe 1 (Basis). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026, die Lieferungen außerhalb des Repos mitbeschrieb.
+Stand: 29.12.2026, Etappe 1 (Basis). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
 
 Kostenlose Android-App gegen Mindless Scrolling und Prokrastination. Kein Trial, keine Paywall, keine Werbung, kein Tracking. Alle Daten bleiben auf dem Gerät.
 
@@ -16,43 +16,43 @@ Build und Prüfung: `./gradlew assembleDebug lintDebug testDebugUnitTest`. Die C
 
 ## Design
 
-Maßgeblich ist `handoff/README.md` (Richtung "Glas", Screens 3a bis 3k). Tokens liegen nur in `ui/theme`:
+Maßgeblich ist `design_handoff_screenlock_glas/README.md` (Richtung "Glas", Screens 3a bis 3k). Der Screen 3k (Pro freischalten) entfällt. Tokens liegen nur in `ui/theme`:
 
 | Datei | Inhalt |
 | --- | --- |
-| `Palette.kt` | Basiswerte |
-| `Color.kt` | daraus berechnete Farbrampe (`mix` = `Color.lerp`) |
-| `Dimens.kt`, `Shape.kt` | Abstände, Radien |
-| `Elevation.kt` | Kante plus weicher Schatten in drei Stufen |
+| `ScreenLockPalette.kt` | Basiswerte, vier Presets, `Default` |
+| `ScreenLockColors.kt` | daraus berechnete Farbrampe |
+| `ScreenLockTheme.kt`, `MaterialScheme.kt` | Theme, Zuordnung zu Material 3, Kanten und Schatten |
+| `Dimens.kt`, `Shape.kt` | Abstände, Radien (`GlasDimens` für Glas-Screens) |
+| `GlassSurface.kt`, `GlassMotion.kt` | Glasflächen, die vier erlaubten Bewegungen |
 | `Type.kt` | Inter (Variable Font, OFL in `docs/Inter-OFL.txt`), Tabellenziffern |
-| `Theme.kt` | `ScreenLockTheme`, Zuordnung zu Material 3 |
 
 Festlegungen:
 
-- Palette "Repo-Tokens" statt der Handoff-Vorgabe "Nocturne". Nur sie erfüllt die Regel Sage für Fortschritt und Terrakotta für Fehler und Limit-Überschreitung. Der Handoff nennt genau diesen Weg.
-- `progress` (Sage) ist ein eigener Basiswert neben `accent` (Petrol-Hellblau für Aktionen, Links, aktive Tabs).
+- Standardpalette ist "Repo-Tokens" statt "Nocturne". Nur dieses Preset hat Terrakotta als Warnfarbe. Die übrigen Presets bleiben in den Einstellungen wählbar.
+- `progress` (Sage) ist in jeder Palette gleich und nur für Fortschritt und Erfolg gedacht. Die Screens nutzen dafür teils noch `accent`, das ändert Etappe 3.
 - Die App ist immer dunkel. Dynamic Color ist nicht eingebaut.
-- Icon und Splash folgen `icon-splash-concept.md`. Geändert gegenüber der Lieferung: Verlauf über Koordinaten statt `android:angle` (wird in Vector Drawables ignoriert), Splash-Grund immer dunkel, Startdrehung nur ab API 31.
+- Icon und Splash folgen `icon-splash-concept.md`. Geändert: Verlauf über Koordinaten statt `android:angle` (wird in Vector Drawables ignoriert), Splash-Grund immer dunkel, Startdrehung nur ab API 31.
 
 ## Stand der Bereiche
 
-| Bereich | Stand | Etappe |
+| Bereich | Stand | Offen in Etappe |
 | --- | --- | --- |
-| Gradle-Wrapper, SDK 36, CI, Theme, Icon, Splash | fertig | 1 |
-| Billing, PremiumGate, TrialStatus, Paywall | entfernt | 1 |
-| AccessibilityService | erkennt Vordergrund-App, Sperrliste und Limits noch nicht angebunden | 2 |
-| Zeitlimit-Prüfung (30 s), Hinweis bei fehlendem Nutzungszugriff | offen | 2 |
-| LockScreen | Platzhalter ohne ViewModel und Countdown | 2 |
-| `ui/components` | leer | 3 |
-| Onboarding, ROOT-Gate, Einstellungen, BatteryOptimizationCard | ViewModels vorhanden, Oberfläche Platzhalter | 4 |
-| Statistik | Entity, DAO und Trend-Funktionen vorhanden, kein Schreiber, keine Oberfläche | 5 |
-| Room | Version 2 mit destruktiver Migration | 6 |
+| Gradle-Wrapper, SDK 36, CI, Theme, Icon, Splash | fertig | |
+| Billing, PremiumGate, TrialStatus, Paywall | entfernt | |
+| AccessibilityService | Sperrliste und Limits aus Room angebunden, Limit-Prüfung alle 30 s | 2: Prüfung, Tests, Hinweis bei fehlendem Nutzungszugriff |
+| LockScreen, LockScreenViewModel | Countdown vor Freigabe vorhanden | 2: Prüfung, neuer Intent bei bereits offener Sperre |
+| `ui/components/glass` | Card, List Row, Ring, Toggle, Button, Tab Bar, Glow, Segmented Control, Wochendiagramm | 3: Abgleich mit Handoff |
+| Onboarding, ROOT-Gate, Limits, Einstellungen, BatteryOptimizationCard | vorhanden | 4: Erklärung mit aktiver Zustimmung vor den Bedienungshilfen-Einstellungen |
+| Fokus, Atem-Session, Gewohnheiten, Wochenbericht | vorhanden | 3 bis 5: Abgleich, Wochenziel-Schaltfläche ohne Funktion |
+| Statistik | Sessions limitierter Apps, Wochenvergleich, Streak, Diagramm vorhanden | 5: Aufteilung über Mitternacht, Detail-Popup, Tests |
+| Room | Version 3 mit destruktiver Migration | 6 |
 | Foreground-Service-Typ, Akku-Ausnahme, AAB, Store-Texte | offen | 6 |
 
 ## Datenhaltung
 
-- Room `screenlock.db`: `blocked_apps` (packageName), `app_limits` (packageName, dailyLimitMinutes; keine Zeile bedeutet kein Limit), `usage_sessions` (packageName, Start, Ende).
-- DataStore `settings`: `onboarding_completed`, `countdown_seconds` (Standard 8), `best_streak_days`.
+- Room `screenlock.db`: `blocked_apps` (packageName), `app_limits` (packageName, dailyLimitMinutes; keine Zeile bedeutet kein Limit), `usage_sessions` (packageName, Start, Ende), `bypass_events` (packageName, Zeitpunkt).
+- DataStore `settings`: Onboarding, Countdown (Standard 8 s), Freigabe trotz Sperre und deren Dauer, Palette, beste Streak.
 - Cloud-Backup und Geräte-Transfer sind ausgeschlossen (`allowBackup=false`, `data_extraction_rules.xml`). Folge: Nach Gerätewechsel oder Neuinstallation beginnt die App leer.
 
 ## Dienste

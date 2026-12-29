@@ -12,6 +12,6 @@ Benötigt JDK 17 oder neuer und das Android SDK 36.
 ./gradlew assembleDebug lintDebug testDebugUnitTest
 ```
 
-Stand und Architektur: [docs/project-setup.md](docs/project-setup.md). Design: [handoff/README.md](handoff/README.md).
+Stand und Architektur: [docs/project-setup.md](docs/project-setup.md). Design: [design_handoff_screenlock_glas/README.md](design_handoff_screenlock_glas/README.md).
 
 Keystores, Schlüssel und Passwörter gehören nicht ins Repo.

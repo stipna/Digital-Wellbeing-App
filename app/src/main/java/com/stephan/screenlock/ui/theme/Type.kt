@@ -7,72 +7,144 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.stephan.screenlock.R
 
+// Inter-Variable-Font + Typo-Skala aus design_handoff_screenlock_glas/README.md
+// ("Typography — Inter throughout").
+
 @OptIn(ExperimentalTextApi::class)
-private fun inter(weight: FontWeight) = Font(
-    resId = R.font.inter,
-    weight = weight,
-    variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight))
+private fun interFont(weight: Int) = Font(
+    resId = R.font.inter_variable,
+    weight = FontWeight(weight),
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight))
 )
 
-private val Inter = FontFamily(
-    inter(FontWeight.Light),
-    inter(FontWeight.Normal),
-    inter(FontWeight.Medium)
+val InterFontFamily = FontFamily(
+    interFont(300),
+    interFont(400),
+    interFont(500)
 )
 
-private fun style(
-    size: TextUnit,
-    weight: FontWeight = FontWeight.Normal,
-    lineHeight: TextUnit = 1.4.em,
-    letterSpacing: TextUnit = TextUnit.Unspecified,
-    tabular: Boolean = false
-) = TextStyle(
-    fontFamily = Inter,
-    fontSize = size,
-    fontWeight = weight,
-    lineHeight = lineHeight,
-    letterSpacing = letterSpacing,
-    fontFeatureSettings = if (tabular) TABULAR_FIGURES else null
-)
+// Jede Zahl, die sich aendern kann (Timer, Zaehler, Prozent), braucht
+// Tabellen-Ziffern, sonst "jittern" Ring-Labels und Listen bei jedem Update.
+// Laut README nicht optional — als eigene TextStyle zum Draufkopieren
+// (style.merge(TabularFigures)) statt in jede Deklaration unten dupliziert.
+val TabularFigures = TextStyle(fontFeatureSettings = "tnum")
 
-/** Veraenderliche Zahlen brauchen Tabellenziffern, sonst springen Ringe und Listen. */
-const val TABULAR_FIGURES = "tnum"
-
-/** Textstile laut handoff/README.md. */
+/**
+ * Eine TextStyle-Zeile pro Eintrag aus der README-Typotabelle. sectionLabel
+ * ist bewusst OHNE Grossschreibung definiert — das ist ein reiner
+ * Text-Transform am Aufrufer (text.uppercase()), keine TextStyle-Eigenschaft.
+ */
 object ScreenLockType {
-    val display = style(62.sp, FontWeight.Light, 1.em, (-0.03).em, tabular = true)
-    val hero = style(34.sp, FontWeight.Light, 1.em, tabular = true)
-    val headline = style(28.sp, lineHeight = 1.25.em)
-    val screenTitle = style(22.sp)
-    val cardTitle = style(14.sp, FontWeight.Medium)
-    val body = style(13.sp, lineHeight = 1.6.em)
-    val rowLabel = style(13.sp)
-    val rowValue = style(13.sp, tabular = true)
-    val secondary = style(12.sp, tabular = true)
-    val sectionLabel = style(11.sp, letterSpacing = 0.10.em)
-    val tabLabel = style(10.sp)
-    val tabLabelActive = style(10.sp, FontWeight.Medium)
+    val displayNumber = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Light,
+        fontSize = 62.sp,
+        lineHeight = 62.sp,
+        letterSpacing = (-0.03).em,
+        fontFeatureSettings = "tnum"
+    )
+    val heroNumber = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Light,
+        fontSize = 32.sp,
+        lineHeight = 32.sp,
+        fontFeatureSettings = "tnum"
+    )
+    val screenTitle = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 22.sp
+    )
+    val lockHeadline = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 24.sp,
+        lineHeight = 30.sp
+    )
+    val reportHeadline = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 26.sp,
+        lineHeight = 33.sp
+    )
+    val streakNumber = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Light,
+        fontSize = 56.sp,
+        lineHeight = 56.sp,
+        fontFeatureSettings = "tnum"
+    )
+    val insightTitle = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Medium,
+        fontSize = 13.sp
+    )
+    val insightBody = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 19.2.sp
+    )
+    val onboardingHeadline = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 28.sp,
+        lineHeight = 35.sp
+    )
+    val cardTitle = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Medium,
+        fontSize = 13.5.sp
+    )
+    val body = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 13.sp,
+        lineHeight = 21.sp
+    )
+    val rowLabel = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 13.sp
+    )
+    val secondaryMeta = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 11.5.sp
+    )
+    val sectionLabel = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 11.sp,
+        letterSpacing = 0.10.em
+    )
+    val tabLabel = TextStyle(
+        fontFamily = InterFontFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 10.sp
+    )
+    val tabLabelActive = tabLabel.copy(fontWeight = FontWeight.Medium)
 }
 
+/** Belegt die Material-Rollen, damit auch Material-Komponenten Inter verwenden. */
 val ScreenLockTypography = with(ScreenLockType) {
     Typography(
-        displayLarge = display,
-        displayMedium = hero,
-        displaySmall = hero,
-        headlineLarge = headline,
-        headlineMedium = headline,
+        displayLarge = displayNumber,
+        displayMedium = heroNumber,
+        displaySmall = heroNumber,
+        headlineLarge = onboardingHeadline,
+        headlineMedium = reportHeadline,
         headlineSmall = screenTitle,
         titleLarge = screenTitle,
         titleMedium = cardTitle,
         titleSmall = cardTitle,
         bodyLarge = body,
         bodyMedium = body,
-        bodySmall = secondary,
+        bodySmall = secondaryMeta,
         labelLarge = cardTitle,
         labelMedium = sectionLabel,
         labelSmall = tabLabel

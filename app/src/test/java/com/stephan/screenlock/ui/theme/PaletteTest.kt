@@ -9,18 +9,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PaletteTest {
-    private val palette = ScreenLockPalette.RepoTokens
-    private val colors = ScreenLockColors(palette)
-
-    @Test
-    fun `mix liefert an den Enden die Ausgangsfarben`() {
-        assertEquals(palette.accent.toArgb(), mix(palette.accent, 100, palette.ground).toArgb())
-        assertEquals(palette.ground.toArgb(), mix(palette.accent, 0, palette.ground).toArgb())
-    }
+    private val palette = ScreenLockPalette.Default
+    private val colors = palette.deriveColors()
 
     @Test
     fun `abgeleitete Farben folgen der Palette`() {
-        val changed = ScreenLockColors(palette.copy(accent = Color(0xFF9184D9)))
+        val changed = palette.copy(accent = Color(0xFF9184D9)).deriveColors()
         assertNotEquals(colors.accent700, changed.accent700)
         assertEquals(colors.track, changed.track)
     }
@@ -36,8 +30,13 @@ class PaletteTest {
     }
 
     @Test
+    fun `Sage bleibt in jeder Palette der Fortschrittston`() {
+        ScreenLockPalette.presets.forEach { assertEquals(colors.progress, it.deriveColors().progress) }
+    }
+
+    @Test
     fun `kein reines Schwarz und kein reines Weiss`() {
-        with(palette) { listOf(ground, surface, text, accent, warn, progress) }.forEach {
+        ScreenLockPalette.presets.flatMap { listOf(it.ground, it.surface, it.text, it.accent, it.warn) }.forEach {
             assertNotEquals(Color.Black, it)
             assertNotEquals(Color.White, it)
         }

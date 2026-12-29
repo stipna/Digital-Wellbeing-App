@@ -6,8 +6,8 @@ import org.junit.Test
 class TypeTest {
     @Test
     fun `Zahlenstile nutzen Tabellenziffern`() {
-        with(ScreenLockType) { listOf(display, hero, rowValue, secondary) }.forEach {
-            assertEquals(TABULAR_FIGURES, it.fontFeatureSettings)
+        with(ScreenLockType) { listOf(displayNumber, heroNumber, streakNumber) }.forEach {
+            assertEquals("tnum", it.fontFeatureSettings)
         }
     }
 }
