@@ -83,6 +83,7 @@ class AppFlowTest {
         waitFor("60 min pro Tag", substring = true)
         compose.onAllNodes(hasContentDescription("Sperren, Beispiel B") and isToggleable()).onFirst().performClick()
         waitFor("1 gesperrt · 1 mit Zeitlimit")
+        waitFor("2 Apps verwaltet")
         snapshot("limits")
         waitAndClick("Einstellungen")
         waitFor("Trotzdem", substring = true)

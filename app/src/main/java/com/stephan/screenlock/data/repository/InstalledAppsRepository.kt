@@ -7,6 +7,7 @@ import android.provider.Settings
 import android.telecom.TelecomManager
 import androidx.core.graphics.drawable.toBitmap
 import com.stephan.screenlock.domain.model.InstalledApp
+import java.text.Collator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -50,7 +51,7 @@ class InstalledAppsRepository(private val context: Context) {
                     icon = bitmap
                 )
             }
-            .sortedBy { it.label.lowercase() }
+            .sortedWith(compareBy(Collator.getInstance()) { it.label })
             .toList()
     }
 

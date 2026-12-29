@@ -1,9 +1,9 @@
 package com.stephan.screenlock.ui.screens.lock
 
 import android.graphics.drawable.BitmapDrawable
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -32,12 +32,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
@@ -214,41 +216,46 @@ fun LockScreen(
             )
 
             when (reason) {
-                LockReason.LIMIT_REMINDER -> {
-                    AnimatedVisibility(visible = countdownFinished, modifier = Modifier.fillMaxWidth()) {
-                        GlassOutlinedButton(
-                            text = "Weiter zur App",
-                            onClick = continueAction,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = GlasDimens.space2),
-                            borderColor = colors.accent,
-                            labelColor = colors.accent300
-                        )
-                    }
-                }
-                LockReason.BLOCKED -> {
-                    AnimatedVisibility(
-                        visible = countdownFinished && uiState.bypassAllowed,
-                        modifier = Modifier.fillMaxWidth()
+                LockReason.LIMIT_REMINDER -> GlassOutlinedButton(
+                    text = "Weiter zur App",
+                    onClick = continueAction,
+                    enabled = countdownFinished,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = GlasDimens.space2)
+                        .reservedUntil(countdownFinished),
+                    borderColor = colors.accent,
+                    labelColor = colors.accent300
+                )
+                LockReason.BLOCKED -> if (uiState.bypassAllowed) {
+                    TextButton(
+                        onClick = continueAction,
+                        enabled = countdownFinished,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = GlasDimens.space2)
+                            .reservedUntil(countdownFinished)
                     ) {
-                        TextButton(
-                            onClick = continueAction,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = GlasDimens.space2)
-                        ) {
-                            Text(
-                                "Trotzdem öffnen — ${uiState.bypassGraceMinutes} min",
-                                style = ScreenLockType.secondaryMeta.copy(color = colors.neutral600)
-                            )
-                        }
+                        Text(
+                            "Trotzdem öffnen — ${uiState.bypassGraceMinutes} min",
+                            style = ScreenLockType.secondaryMeta.copy(color = colors.neutral600)
+                        )
                     }
                 }
                 LockReason.LIMIT_EXCEEDED -> Unit // bewusst kein zweiter Button — siehe Klassenkommentar.
             }
         }
     }
+}
+
+/**
+ * Haelt den Platz von Anfang an frei. Sonst rutscht "Zurueck" beim Erscheinen
+ * nach oben, und ein Tipp darauf trifft den Knopf, der die App oeffnet.
+ */
+@Composable
+private fun Modifier.reservedUntil(visible: Boolean): Modifier {
+    val alpha by animateFloatAsState(if (visible) 1f else 0f, label = "continueAlpha")
+    return if (visible) alpha(alpha) else alpha(alpha).clearAndSetSemantics {}
 }
 
 @Composable

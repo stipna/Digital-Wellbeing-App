@@ -117,10 +117,10 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
                 )
                 Spacer(Modifier.height(GlasDimens.space3))
             }
-            if (!hasUsageAccess && uiState.limitMinutesSum > 0) {
+            if (!hasUsageAccess) {
                 PermissionHintCard(
                     title = "Nutzungszugriff fehlt",
-                    text = "Ohne ihn greifen deine Zeitlimits nicht — antippen zum Erteilen.",
+                    text = "Zeitlimits funktionieren nur mit ihm. Antippen zum Erteilen.",
                     onClick = { context.startActivity(usageStatsRepository.usageAccessSettingsIntent()) }
                 )
                 Spacer(Modifier.height(GlasDimens.space3))

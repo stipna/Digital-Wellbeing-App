@@ -1,6 +1,6 @@
 # Projekt-Setup ScreenLock
 
-Stand: 29.12.2026, Etappe 6 (Release). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
+Stand: 29.12.2026, Etappe 6 (Release) und Korrekturen aus dem ersten Gerätetest. Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
 
 Kostenlose Android-App gegen Mindless Scrolling und Prokrastination. Kein Trial, keine Paywall, keine Werbung, kein Tracking. Alle Daten bleiben auf dem Gerät.
 
@@ -34,7 +34,7 @@ Festlegungen:
 - Standardpalette ist "Repo-Tokens" statt "Nocturne". Nur dieses Preset hat Terrakotta als Warnfarbe. Die übrigen Presets bleiben in den Einstellungen wählbar.
 - `progress` (Sage) ist in jeder Palette gleich und nur für Fortschritt und Erfolg: Ringe, Fortschrittslinien, Serie, eingehaltene Limits. Aktionen, Links und Nutzungsbalken nutzen `accent`.
 - Die App ist immer dunkel. Dynamic Color ist nicht eingebaut.
-- Glasflächen haben keinen Weichzeichner, laut Handoff die vorgesehene erste Fassung.
+- Glasflächen haben keinen Weichzeichner, laut Handoff die vorgesehene erste Fassung. Die Tab-Leiste ist deshalb deckend, sonst scheint die Liste lesbar durch.
 - "Ton aus" in der Atem-Session (3h) entfällt, es gibt keine Tondatei.
 - Icon und Splash folgen `icon-splash-concept.md`. Geändert: Verlauf über Koordinaten statt `android:angle` (wird in Vector Drawables ignoriert), Splash-Grund immer dunkel, Startdrehung nur ab API 31.
 
@@ -72,7 +72,7 @@ Die Regeln stehen in `service/LockRules.kt` und sind dort ohne Android testbar.
 | App mit Zeitlimit, Limit nicht erreicht | Reflexionsbildschirm, nach dem Countdown "Weiter zur App" | Prüfung alle 30 s |
 | Limit erreicht | Sperre ohne Freigabe bis Mitternacht, auch bei laufender Freigabezeit | Sperre |
 
-"Zurück" und die Zurück-Geste führen zum Startbildschirm. Ohne Nutzungszugriff erscheinen eine Benachrichtigung und eine Karte auf dem Startscreen der App.
+"Zurück" und die Zurück-Geste führen zum Startbildschirm. Der Platz für den zweiten Button ist während des Countdowns reserviert, damit "Zurück" nicht verrutscht. Ohne Nutzungszugriff zeigt der Startscreen der App immer eine Karte. Beim Öffnen einer App mit Zeitlimit kommt eine Benachrichtigung dazu.
 
 ## Statistik-Regeln
 
