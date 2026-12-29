@@ -16,6 +16,7 @@ import com.stephan.screenlock.data.usage.UsageStatsRepository
 import com.stephan.screenlock.data.usage.splitAtMidnight
 import com.stephan.screenlock.ui.screens.lock.BlockedAppActivity
 import com.stephan.screenlock.ui.screens.lock.LockReason
+import com.stephan.screenlock.util.AccessibilityUtils
 import com.stephan.screenlock.util.NotificationHelper
 import java.time.ZoneId
 import java.util.concurrent.ConcurrentHashMap
@@ -92,7 +93,7 @@ class AppLockAccessibilityService : AccessibilityService() {
             },
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
-        WellbeingForegroundService.start(this)
+        NotificationHelper.clearReenableHint(this)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -180,6 +181,12 @@ class AppLockAccessibilityService : AccessibilityService() {
     }
 
     override fun onInterrupt() = Unit
+
+    /** Android loest den Dienst auch beim Benutzerwechsel, daher erst die Einstellung pruefen. */
+    override fun onUnbind(intent: Intent?): Boolean {
+        if (!AccessibilityUtils.isEnabledInSettings(this)) NotificationHelper.showReenableHint(this)
+        return super.onUnbind(intent)
+    }
 
     override fun onDestroy() {
         runCatching { unregisterReceiver(screenReceiver) }

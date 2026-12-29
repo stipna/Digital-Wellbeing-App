@@ -11,27 +11,9 @@ import com.stephan.screenlock.MainActivity
 import com.stephan.screenlock.R
 
 object NotificationHelper {
-    const val CHANNEL_FOREGROUND = "wellbeing_foreground"
-    const val CHANNEL_ALERTS = "wellbeing_alerts"
+    private const val CHANNEL_ALERTS = "wellbeing_alerts"
     private const val REENABLE_HINT_ID = 1001
     private const val USAGE_ACCESS_HINT_ID = 1002
-
-    fun ensureChannels(context: Context) {
-        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_FOREGROUND, "Wellbeing aktiv", NotificationManager.IMPORTANCE_LOW)
-        )
-        manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ALERTS, "Wellbeing Hinweise", NotificationManager.IMPORTANCE_HIGH)
-        )
-    }
-
-    fun buildForegroundNotification(context: Context): Notification =
-        Notification.Builder(context, CHANNEL_FOREGROUND)
-            .setContentTitle("Digital Wellbeing aktiv")
-            .setSmallIcon(R.drawable.ic_notification_shield)
-            .setOngoing(true)
-            .build()
 
     fun showReenableHint(context: Context) = showHint(
         context,
@@ -55,7 +37,9 @@ object NotificationHelper {
     fun clearUsageAccessHint(context: Context) = clear(context, USAGE_ACCESS_HINT_ID)
 
     private fun showHint(context: Context, id: Int, title: String, text: String, target: Intent) {
-        ensureChannels(context)
+        manager(context).createNotificationChannel(
+            NotificationChannel(CHANNEL_ALERTS, "Hinweise zur App-Sperre", NotificationManager.IMPORTANCE_HIGH)
+        )
         val contentIntent = PendingIntent.getActivity(
             context,
             id,

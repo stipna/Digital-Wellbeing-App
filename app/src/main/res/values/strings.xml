@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ScreenLock</string>
-    <string name="accessibility_service_label">Digital Wellbeing App-Sperre</string>
-    <string name="accessibility_service_description">Erkennt geöffnete Apps, um festgelegte Zeitlimits und Sperrlisten durchzusetzen.</string>
+    <string name="accessibility_service_label">ScreenLock App-Sperre</string>
+    <string name="accessibility_service_description">Erkennt, welche App du öffnest, um deine Sperren und Zeitlimits durchzusetzen. Liest keine Bildschirminhalte. Alle Daten bleiben auf dem Gerät.</string>
 </resources>

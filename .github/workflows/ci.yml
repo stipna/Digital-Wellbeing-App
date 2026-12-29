@@ -24,7 +24,7 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
       - name: Build, Lint, Unit-Tests
-        run: ./gradlew assembleDebug assembleRelease lintDebug testDebugUnitTest
+        run: ./gradlew assembleDebug bundleRelease lintDebug testDebugUnitTest
       - name: Berichte sichern
         if: failure()
         uses: actions/upload-artifact@v7

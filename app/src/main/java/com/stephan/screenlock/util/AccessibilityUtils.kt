@@ -19,6 +19,10 @@ object AccessibilityUtils {
         if (isEnabledLive) return true
 
         // Fallback: manche OEM-ROMs aktualisieren den Live-Zustand verzoegert.
+        return isEnabledInSettings(context)
+    }
+
+    fun isEnabledInSettings(context: Context): Boolean {
         val flatSetting = Settings.Secure.getString(
             context.contentResolver,
             Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES

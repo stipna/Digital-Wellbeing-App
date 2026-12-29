@@ -27,10 +27,7 @@ import com.stephan.screenlock.util.BatteryOptimizationUtils
 
 /**
  * Blendet sich selbst aus sobald die Battery-Optimization-Ausnahme erteilt
- * ist. Prueft den Status bei jedem ON_RESUME erneut, da
- * ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS immer RESULT_CANCELED liefert
- * und das Ergebnis nur ueber einen erneuten Check auswertbar ist. Siehe
- * docs/project-setup.md.
+ * ist. Die Systemeinstellung liefert kein Ergebnis, daher Pruefung bei jedem ON_RESUME.
  */
 @Composable
 fun BatteryOptimizationCard(modifier: Modifier = Modifier) {
@@ -58,14 +55,14 @@ fun BatteryOptimizationCard(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .clickable(role = Role.Button) {
-                context.startActivity(BatteryOptimizationUtils.buildDisableOptimizationIntent(context))
+                BatteryOptimizationUtils.openSettings(context)
             },
         level = GlassLevel.SecondaryCard
     ) {
         Text("Akku-Optimierung deaktivieren", style = ScreenLockType.cardTitle.copy(color = colors.text))
         Spacer(Modifier.height(GlasDimens.space1))
         Text(
-            "Damit die App-Sperre zuverlässig läuft, sollte das System diese App nicht in den Ruhezustand versetzen. Antippen zum Aktivieren.",
+            "Manche Geräte beenden Apps im Hintergrund, dann fällt die Sperre aus. Antippen, ScreenLock in der Liste suchen und die Optimierung ausschalten.",
             style = ScreenLockType.body.copy(color = colors.neutral500)
         )
     }
