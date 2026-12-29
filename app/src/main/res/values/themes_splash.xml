@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash nach icon-splash-concept.md. Der Petrol-Grund hinter dem Icon sichert
+     den Kontrast des Off-White-Rings; IconBackground ist dafuer der noetige Parent. -->
+<resources>
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@color/app_ground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_petrol_light</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon_animated</item>
+        <item name="windowSplashScreenAnimationDuration">500</item>
+        <item name="postSplashScreenTheme">@style/Theme.ScreenLock</item>
+    </style>
+</resources>

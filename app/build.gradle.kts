@@ -1,18 +1,17 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "com.stephan.screenlock"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.stephan.screenlock"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
     }
@@ -32,6 +31,10 @@ android {
     buildFeatures {
         compose = true
     }
+
+    lint {
+        abortOnError = true
+    }
 }
 
 dependencies {
@@ -50,10 +53,10 @@ dependencies {
     implementation(libs.navigation.compose)
 
     implementation(libs.room.runtime)
-    implementation(libs.room.ktx)
     ksp(libs.room.compiler)
 
     implementation(libs.datastore.preferences)
+    implementation(libs.core.splashscreen)
 
-    implementation(libs.billing.ktx)
+    testImplementation(libs.junit)
 }

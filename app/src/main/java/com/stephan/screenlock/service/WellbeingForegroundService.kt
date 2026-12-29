@@ -12,7 +12,7 @@ import com.stephan.screenlock.util.NotificationHelper
 /**
  * START_STICKY Foreground Service. Handler-Loop prueft, ob die
  * Bedienungshilfe noch aktiv ist, und feuert bei Uebergang aktiv->inaktiv
- * einmalig einen Hinweis. Siehe claude/project-setup.md.
+ * einmalig einen Hinweis. Siehe docs/project-setup.md.
  */
 class WellbeingForegroundService : Service() {
 

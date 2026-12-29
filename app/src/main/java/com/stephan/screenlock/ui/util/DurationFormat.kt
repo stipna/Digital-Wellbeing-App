@@ -7,6 +7,14 @@ fun formatMinutesShort(minutes: Float): String {
     return if (h > 0) "${h}h ${m}m" else "${m}m"
 }
 
+/** "Glas"-Direction Format, z.B. "2 h 14" (README, 3b/3c Hero-Zahlen). */
+fun formatHoursAndMinutes(totalMinutes: Float): String {
+    val total = totalMinutes.toInt().coerceAtLeast(0)
+    val h = total / 60
+    val m = total % 60
+    return "$h h ${m.toString().padStart(2, '0')}"
+}
+
 fun formatMinutesLong(minutes: Float): String {
     val total = minutes.toInt()
     val h = total / 60

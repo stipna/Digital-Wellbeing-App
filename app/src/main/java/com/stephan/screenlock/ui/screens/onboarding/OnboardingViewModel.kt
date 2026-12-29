@@ -15,8 +15,7 @@ import kotlinx.coroutines.launch
 /**
  * Laedt Apps lazy erst bei Erreichen von Screen 3. Schreibt ausgewaehlte
  * Packages beim Abschluss in BlockedAppDao, setzt onboardingCompleted = true.
- * Ruft NICHT mehr setTrialStartTimestampIfUnset auf — Trial-Start liegt
- * ausschliesslich in PremiumGate.kt. Siehe claude/project-setup.md.
+ * Siehe docs/project-setup.md.
  */
 class OnboardingViewModel(application: Application) : AndroidViewModel(application) {
 

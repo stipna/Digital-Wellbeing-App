@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive-Icon Foreground-Layer, 108x108dp Canvas, Motiv innerhalb der
+  66x66dp Safe-Zone (Mittelpunkt 54,54, Ring-Radius 24dp, Strichstärke 10dp
+  -> äußerer Rand bei 29dp, bleibt innerhalb des 33dp-Safe-Zone-Radius).
+
+  Symbolik "Fokus-Ring":
+  - Offener Kreis statt geschlossener Form = bewusst gelassene Lücke
+    (zurückgewonnene Aufmerksamkeit/Zeit), oben positioniert.
+  - Off-White-Bogen (248°) = ruhiger Grundzustand/Kontrolle.
+  - Sage-Grün-Bogen (40°), direkt an die Lücke anschließend, im Uhrzeigersinn
+    VOR der Lücke = der bewusste, bereits erreichte Fortschritt — visuell
+    identisches Vokabular wie der Sage-Grün-Countdown-Ring im LockScreen
+    (Animatable-Progress-Ring), damit Icon und In-App-Erlebnis erkennbar
+    zusammengehören.
+  - Runde Strichenden (strokeLineCap="round") statt scharfer Kanten, passend
+    zur "ruhig statt verspielt"-Prinzip des Design-Systems.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Hauptbogen: 248°, Off-White -->
+    <path
+        android:pathData="M68.11,34.58 A24,24 0 1 1 30.71,48.19"
+        android:strokeColor="@color/ic_launcher_ring_offwhite"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Akzentbogen: 40°, Sage-Grün, schließt direkt an die obere Lücke an -->
+    <path
+        android:pathData="M30.71,48.19 A24,24 0 0 1 39.89,34.58"
+        android:strokeColor="@color/ic_launcher_sage"
+        android:strokeWidth="10"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>

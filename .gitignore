@@ -12,3 +12,7 @@ local.properties
 *.aab
 /app/build
 /app/release
+*.jks
+*.keystore
+keystore.properties
+.kotlin/

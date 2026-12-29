@@ -16,3 +16,23 @@ object Dimens {
     val radiusStandard = 16.dp // Cards / Dialoge
     val radiusLarge = 24.dp  // BottomSheets / grosse Cards
 }
+
+/**
+ * "Glas"-Direction: eigene 0.7x-Dichte-Skala + Radien aus
+ * design_handoff_screenlock_glas/README.md ("Spacing", "Radii"). Bewusst
+ * getrennt von Dimens, da bestehende (noch nicht umgestellte) Screens weiter
+ * das 4dp-Grundraster aus Dimens verwenden.
+ */
+object GlasDimens {
+    val space2 = 8.dp
+    val space3 = 12.dp
+    val space4 = 14.dp
+    val space6 = 20.dp
+    val space8 = 28.dp
+
+    val radiusChip = 5.dp
+    val radiusButton = 8.dp
+    val radiusCard = 14.dp
+    val radiusTabBar = 18.dp
+    val radiusPill = 999.dp
+}
