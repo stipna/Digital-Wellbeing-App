@@ -54,6 +54,7 @@ object ScreenLockType {
         lineHeight = 32.sp,
         fontFeatureSettings = "tnum"
     )
+    val countdownNumber = heroNumber.copy(fontSize = 28.sp)
     val screenTitle = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
@@ -104,17 +105,20 @@ object ScreenLockType {
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 13.sp,
-        lineHeight = 21.sp
+        lineHeight = 21.sp,
+        fontFeatureSettings = "tnum"
     )
     val rowLabel = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
-        fontSize = 13.sp
+        fontSize = 13.sp,
+        fontFeatureSettings = "tnum"
     )
     val secondaryMeta = TextStyle(
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Normal,
-        fontSize = 11.5.sp
+        fontSize = 11.5.sp,
+        fontFeatureSettings = "tnum"
     )
     val sectionLabel = TextStyle(
         fontFamily = InterFontFamily,

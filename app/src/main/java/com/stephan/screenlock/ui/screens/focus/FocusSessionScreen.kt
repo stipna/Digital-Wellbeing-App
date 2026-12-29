@@ -73,7 +73,7 @@ fun FocusSessionScreen(onFinish: () -> Unit, onOpenBreathing: () -> Unit = {}, v
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = GlasDimens.space6, vertical = GlasDimens.space6)
-                .padding(bottom = GlasDimens.space8 * 2)
+                .padding(bottom = GlasDimens.tabBarClearance)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -100,7 +100,7 @@ fun FocusSessionScreen(onFinish: () -> Unit, onOpenBreathing: () -> Unit = {}, v
                 }
                 GlassProgressRing(
                     progress = uiState.elapsedMs.toFloat() / uiState.totalMs,
-                    color = colors.accent,
+                    color = colors.progress,
                     trackColor = colors.track,
                     size = 256.dp,
                     strokeWidth = 8.dp

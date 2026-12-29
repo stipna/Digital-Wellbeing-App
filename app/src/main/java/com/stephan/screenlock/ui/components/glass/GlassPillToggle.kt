@@ -7,17 +7,19 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ripple
-import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.stephan.screenlock.ui.theme.DISABLED_ALPHA
 import com.stephan.screenlock.ui.theme.GlasDimens
 import com.stephan.screenlock.ui.theme.LocalScreenLockColors
 
@@ -47,15 +49,17 @@ fun GlassPillToggle(
 
     Box(
         modifier = modifier
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .size(PILL_WIDTH, PILL_HEIGHT)
             .clip(RoundedCornerShape(GlasDimens.radiusPill))
             .background(trackColor)
-            .clickable(
+            .toggleable(
+                value = checked,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = ripple(),
                 enabled = enabled,
                 role = Role.Switch,
-                onClick = { onCheckedChange(!checked) }
+                onValueChange = onCheckedChange
             )
     ) {
         Box(

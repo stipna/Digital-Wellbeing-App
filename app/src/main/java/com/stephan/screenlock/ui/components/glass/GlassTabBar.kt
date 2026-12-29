@@ -1,13 +1,13 @@
 package com.stephan.screenlock.ui.components.glass
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.stephan.screenlock.ui.theme.GlasDimens
 import com.stephan.screenlock.ui.theme.GlassLevel
@@ -44,8 +45,9 @@ fun GlassTabBar(
         modifier = modifier
             .fillMaxWidth()
             .glassSurface(GlassLevel.TabBar, colors, shape)
+            .selectableGroup()
             .padding(horizontal = GlasDimens.space3, vertical = GlasDimens.space2),
-        horizontalArrangement = Arrangement.SpaceEvenly
+        verticalAlignment = Alignment.CenterVertically
     ) {
         items.forEach { item ->
             val active = item.route == currentRoute
@@ -54,7 +56,9 @@ fun GlassTabBar(
             val labelColor = if (active) colors.accent300 else colors.neutral600
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.clickable(
+                modifier = Modifier.weight(1f).selectable(
+                    selected = active,
+                    role = Role.Tab,
                     interactionSource = remember { MutableInteractionSource() },
                     indication = ripple(bounded = false),
                     onClick = { onItemClick(item) }
@@ -62,7 +66,7 @@ fun GlassTabBar(
             ) {
                 Icon(
                     painter = painterResource(item.iconRes),
-                    contentDescription = item.label,
+                    contentDescription = null,
                     tint = tint,
                     modifier = Modifier.padding(bottom = 2.dp).size(19.dp)
                 )

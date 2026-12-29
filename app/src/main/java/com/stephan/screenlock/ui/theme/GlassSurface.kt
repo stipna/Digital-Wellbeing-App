@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.dp
 
 /**
  * Glas-Flaechen-Level aus design_handoff_screenlock_glas/README.md
@@ -33,4 +32,4 @@ fun Modifier.glassSurface(level: GlassLevel, colors: ScreenLockColors, shape: Sh
     this
         .clip(shape)
         .background(colors.surface.copy(alpha = level.alpha), shape)
-        .border(1.dp, colors.neutral800, shape)
+        .border(GlasDimens.edgeWidth, if (level == GlassLevel.TabBar) colors.neutral700 else colors.neutral800, shape)
