@@ -20,13 +20,7 @@ class WeeklyReportViewModel(application: Application) : AndroidViewModel(applica
         WeeklyReportUiState(
             rangeLabel = WeeklyReportCopy.rangeLabel(),
             headline = WeeklyReportCopy.headline(report),
-            totalMinutes = report.totalMinutes,
-            deltaMinutes = report.deltaMinutes,
-            unlocks = report.unlocks,
-            deltaUnlocks = report.deltaUnlocks,
-            daysWithinLimit = report.daysWithinLimit,
-            dayMarks = report.dayMarks,
-            exceededDayIndices = report.exceededDayIndices,
+            report = report,
             insights = WeeklyReportCopy.insights(report)
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), WeeklyReportUiState())

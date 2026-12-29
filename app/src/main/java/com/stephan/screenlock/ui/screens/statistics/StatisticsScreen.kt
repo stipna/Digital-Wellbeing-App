@@ -31,6 +31,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.stephan.screenlock.data.repository.DayMark
+import com.stephan.screenlock.data.repository.percentChange
+import com.stephan.screenlock.ui.components.DayDetailEntry
+import com.stephan.screenlock.ui.components.DayDetailPopup
 import com.stephan.screenlock.ui.components.glass.GlassCard
 import com.stephan.screenlock.ui.components.glass.GlassSegmentedControl
 import com.stephan.screenlock.ui.components.glass.GlassWeekChart
@@ -40,8 +44,8 @@ import com.stephan.screenlock.ui.theme.LocalScreenLockColors
 import com.stephan.screenlock.ui.theme.ScreenLockType
 import com.stephan.screenlock.ui.util.formatHoursAndMinutes
 import com.stephan.screenlock.ui.util.formatMinutesShort
+import java.time.LocalDate
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
 /**
  * 3c Statistik. "Monat" nutzt echte 30-Tage-Aggregate
@@ -58,13 +62,28 @@ fun StatisticsScreen(onOpenWeeklyReport: () -> Unit = {}, viewModel: StatisticsV
     val colors = LocalScreenLockColors.current
     var period by remember { mutableStateOf(StatsPeriod.WEEK) }
 
-    val weekAvgPerDay = uiState.weekAggregate.totalMinutes / 7f
-    val weekTrendPercent = trendPercent(uiState.weekAggregate.totalMinutes, uiState.weekAggregate.previousWeekTotalMinutes)
-    val monthAvgPerDay = uiState.monthlyUsage.sumOf { it.avgMinutesPerDay.toDouble() }.toFloat()
-    val monthPreviousAvg = uiState.monthlyUsage.sumOf { it.previousAvgMinutesPerDay.toDouble() }.toFloat()
-    val monthTrendPercent = trendPercent(monthAvgPerDay, monthPreviousAvg)
+    var selectedDay by remember { mutableStateOf<Int?>(null) }
 
-    val (avgPerDay, trendPct) = if (period == StatsPeriod.WEEK) weekAvgPerDay to weekTrendPercent else monthAvgPerDay to monthTrendPercent
+    val week = uiState.weekAggregate
+    val month = uiState.monthAggregate
+    val isWeek = period == StatsPeriod.WEEK
+    val avgPerDay = if (isWeek) week.totalMinutes / 7 else month.totalMinutes / 30
+    val change = if (isWeek) percentChange(week.totalMinutes, week.previousTotalMinutes) else percentChange(month.totalMinutes, month.previousTotalMinutes)
+    val comparedTo = if (isWeek) "Vorwoche" else "30 Tage davor"
+
+    selectedDay?.let { index ->
+        DayDetailPopup(
+            date = LocalDate.now().minusDays(6L - index),
+            entries = uiState.weeklyUsage
+                .filter { it.dailyMinutes[index] > 0f }
+                .sortedByDescending { it.dailyMinutes[index] }
+                .map { usage ->
+                    val app = uiState.installedAppsByPackage[usage.packageName]
+                    DayDetailEntry(app?.label ?: usage.packageName, app?.icon, usage.dailyMinutes[index], usage.dailyLimitMinutes)
+                },
+            onDismiss = { selectedDay = null }
+        )
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -103,14 +122,15 @@ fun StatisticsScreen(onOpenWeeklyReport: () -> Unit = {}, viewModel: StatisticsV
                         Text("Ø pro Tag", style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500))
                     }
                     Text(
-                        "${if (trendPct >= 0) "+" else "−"}${abs(trendPct).roundToInt()}% vs. Vorwoche",
+                        change?.let { "${if (it >= 0) "+" else "−"}${abs(it)} % vs. $comparedTo" } ?: "Noch kein Vergleich",
                         style = ScreenLockType.secondaryMeta.copy(color = colors.accent300)
                     )
                 }
                 Spacer(Modifier.height(GlasDimens.space4))
                 GlassWeekChart(
                     dailyMinutes = uiState.weekAggregate.dailyTotals,
-                    exceededDayIndices = uiState.weekAggregate.exceededDayIndices
+                    exceededDayIndices = week.dayMarks.indices.filter { week.dayMarks[it] == DayMark.LIMIT_REACHED }.toSet(),
+                    onDayClick = { selectedDay = it }
                 )
             }
             Spacer(Modifier.height(GlasDimens.space6))
@@ -118,8 +138,16 @@ fun StatisticsScreen(onOpenWeeklyReport: () -> Unit = {}, viewModel: StatisticsV
             Spacer(Modifier.height(GlasDimens.space3))
         }
 
-        if (period == StatsPeriod.WEEK) {
-            items(uiState.topWeeklyApps.take(3), key = { it.packageName }) { usage ->
+        if (if (isWeek) uiState.weeklyUsage.isEmpty() else uiState.monthlyUsage.isEmpty()) {
+            item {
+                Text(
+                    "Noch keine Nutzung aufgezeichnet. ScreenLock misst nur Apps mit Zeitlimit.",
+                    style = ScreenLockType.body.copy(color = colors.neutral500)
+                )
+            }
+        }
+        if (isWeek) {
+            items(uiState.weeklyUsage.take(3), key = { it.packageName }) { usage ->
                 val app = uiState.installedAppsByPackage[usage.packageName]
                 AppTotalRow(
                     label = app?.label ?: usage.packageName,
@@ -172,6 +200,3 @@ private fun AppTotalRow(label: String, icon: android.graphics.Bitmap?, totalLabe
         Text(totalLabel, style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500))
     }
 }
-
-private fun trendPercent(current: Float, previous: Float): Float =
-    if (previous <= 0f) 0f else ((current - previous) / previous) * 100f

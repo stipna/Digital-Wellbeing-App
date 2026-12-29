@@ -11,9 +11,6 @@ interface BypassEventDao {
     @Insert
     suspend fun insert(event: BypassEventEntity)
 
-    @Query("SELECT COUNT(*) FROM bypass_events WHERE timestamp >= :sinceEpochMillis")
-    fun countSince(sinceEpochMillis: Long): Flow<Int>
-
     @Query("SELECT COUNT(*) FROM bypass_events WHERE timestamp >= :sinceEpochMillis AND timestamp < :beforeEpochMillis")
     fun countBetween(sinceEpochMillis: Long, beforeEpochMillis: Long): Flow<Int>
 }

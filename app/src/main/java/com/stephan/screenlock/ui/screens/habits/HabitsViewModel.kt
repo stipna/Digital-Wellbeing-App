@@ -15,10 +15,9 @@ import kotlinx.coroutines.flow.stateIn
 /**
  * 3g Gewohnheiten & Streak. Es gibt keine eigene Habit-Entitaet in diesem
  * Projekt — "Neue Gewohnheit" (README) entfaellt daher wie schon
- * "App hinzufuegen" in 3e (siehe SettingsScreen-Kommentar); die drei Zeilen
+ * "App hinzufuegen" in 3e (siehe SettingsScreen-Kommentar); die Zeilen
  * zeigen stattdessen die bestehenden App-Zeitlimits (StatisticsRepository.
- * habitRows). Die Wochen-Quadrate kommen aus derselben exceededDayIndices-
- * Logik wie 3c/3i (WeekAggregate).
+ * habitRows). Die Wochen-Quadrate kommen aus denselben dayMarks wie 3c/3i (WeekAggregate).
  */
 class HabitsViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -31,12 +30,12 @@ class HabitsViewModel(application: Application) : AndroidViewModel(application) 
         statisticsRepository.currentStreakDays(),
         settingsRepository.bestStreakDays,
         statisticsRepository.weekAggregate(),
-        statisticsRepository.habitRows(limit = 3)
+        statisticsRepository.habitRows()
     ) { streak, bestStreak, weekAggregate, habits ->
         HabitsUiState(
             currentStreakDays = streak,
-            bestStreakDays = bestStreak,
-            weekMarks = (0..6).map { it !in weekAggregate.exceededDayIndices },
+            bestStreakDays = maxOf(bestStreak, streak),
+            weekMarks = weekAggregate.dayMarks,
             habits = habits
         )
     }.combine(installedApps) { state, apps ->

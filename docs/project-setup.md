@@ -1,6 +1,6 @@
 # Projekt-Setup ScreenLock
 
-Stand: 29.12.2026, Etappe 4 (Onboarding und Einstellungen). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
+Stand: 29.12.2026, Etappe 5 (Statistik). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
 
 Kostenlose Android-App gegen Mindless Scrolling und Prokrastination. Kein Trial, keine Paywall, keine Werbung, kein Tracking. Alle Daten bleiben auf dem Gerät.
 
@@ -47,8 +47,8 @@ Festlegungen:
 | `ui/components/glass` | fertig: Card, List Row, Progress Ring, Progress Bar, Pill Toggle, Slider, Outlined Button, Tab Bar, Glow, Segmented Control, Wochendiagramm | |
 | Onboarding, ROOT-Gate, App-Auswahl, Limits, Einstellungen, BatteryOptimizationCard | fertig | |
 | Zustimmung zur Bedienungshilfe | fertig: eigener Screen vor jedem Weg in die Systemeinstellungen | |
-| Fokus, Atem-Session, Gewohnheiten, Wochenbericht | vorhanden | 5: Wochenziel-Schaltfläche ohne Funktion |
-| Statistik | Sessions limitierter Apps, Wochenvergleich, Streak, Diagramm vorhanden | 5: Aufteilung über Mitternacht, Detail-Popup, Tests |
+| Fokus, Atem-Session, Gewohnheiten, Wochenbericht | fertig | |
+| Statistik | fertig: Sitzungen, Woche und Monat mit Vergleich, Serie, Diagramm, Tagesdetail | |
 | Room | Version 3 mit destruktiver Migration | 6 |
 | Foreground-Service-Typ, Akku-Ausnahme, AAB, Store-Texte | offen | 6 |
 
@@ -69,6 +69,17 @@ Die Regeln stehen in `service/LockRules.kt` und sind dort ohne Android testbar.
 | Limit erreicht | Sperre ohne Freigabe bis Mitternacht, auch bei laufender Freigabezeit | Sperre |
 
 "Zurück" und die Zurück-Geste führen zum Startbildschirm. Ohne Nutzungszugriff erscheinen eine Benachrichtigung und eine Karte auf dem Startscreen der App.
+
+## Statistik-Regeln
+
+Die Auswertung steht in `data/repository/UsageHistory.kt` und ist ohne Android testbar.
+
+- Aufgezeichnet werden nur Apps mit Zeitlimit, aus den Ereignissen der Bedienungshilfe. Die Limit-Prüfung nutzt dagegen `UsageStatsManager`.
+- Sitzungen über Mitternacht werden beim Schreiben geteilt (`data/usage/SessionSplit.kt`). Bricht Android den Prozess hart ab, fehlt die laufende Sitzung.
+- Ein Limit gilt als erreicht, sobald die auf ganze Minuten gerundete Nutzung es erreicht. Dann greift auch die Sperre.
+- Die Serie zählt ab gestern rückwärts, frühestens ab dem ersten aufgezeichneten Tag. Ohne Limits ist sie 0. Frühere Limits sind nicht gespeichert, für vergangene Tage gilt das aktuelle.
+- Woche und Monat sind rollierend (7 und 30 Tage) und enthalten den laufenden Tag. Der Vergleich erscheint erst, wenn der Zeitraum davor aufgezeichnet ist.
+- Nicht enthalten: Wochenziele, eigene Gewohnheiten und die Sonntags-Benachrichtigung aus dem Handoff.
 
 ## Zustimmung und App-Auswahl
 
