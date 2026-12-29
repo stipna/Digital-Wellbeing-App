@@ -119,7 +119,7 @@ private fun SectionLabel(title: String) {
 private fun SummaryCard(totalManaged: Int, blockedCount: Int, limitedCount: Int) {
     val colors = LocalScreenLockColors.current
     GlassCard(modifier = Modifier.fillMaxWidth(), level = GlassLevel.PrimaryCard) {
-        Text("$totalManaged Apps verwaltet", style = ScreenLockType.heroNumber.copy(color = colors.text))
+        Text("$totalManaged ${if (totalManaged == 1) "App" else "Apps"} verwaltet", style = ScreenLockType.heroNumber.copy(color = colors.text))
         Spacer(Modifier.height(GlasDimens.space2))
         Text(
             "$blockedCount gesperrt · $limitedCount mit Zeitlimit",

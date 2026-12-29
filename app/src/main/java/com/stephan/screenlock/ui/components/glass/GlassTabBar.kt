@@ -1,5 +1,6 @@
 package com.stephan.screenlock.ui.components.glass
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,6 +45,8 @@ fun GlassTabBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            // Ohne Weichzeichner scheint sonst scrollender Text lesbar durch.
+            .background(colors.ground, shape)
             .glassSurface(GlassLevel.TabBar, colors, shape)
             .selectableGroup()
             .padding(horizontal = GlasDimens.space3, vertical = GlasDimens.space2),
