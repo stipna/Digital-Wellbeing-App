@@ -38,6 +38,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.stephan.screenlock.data.repository.TopAppUsage
+import com.stephan.screenlock.data.usage.UsageStatsRepository
 import com.stephan.screenlock.ui.components.glass.GlassCard
 import com.stephan.screenlock.ui.components.glass.GlassGlow
 import com.stephan.screenlock.ui.components.glass.GlassOutlinedButton
@@ -70,12 +71,15 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
     val colors = LocalScreenLockColors.current
     val context = LocalContext.current
     var isServiceEnabled by remember { mutableStateOf(AccessibilityUtils.isAppLockServiceEnabled(context)) }
+    val usageStatsRepository = remember { UsageStatsRepository(context) }
+    var hasUsageAccess by remember { mutableStateOf(usageStatsRepository.hasUsageAccess()) }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 isServiceEnabled = AccessibilityUtils.isAppLockServiceEnabled(context)
+                hasUsageAccess = usageStatsRepository.hasUsageAccess()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -104,18 +108,19 @@ fun HomeScreen(navController: NavHostController, viewModel: HomeViewModel = view
             Spacer(Modifier.height(GlasDimens.space4))
 
             if (!isServiceEnabled) {
-                GlassCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
-                    level = GlassLevel.SecondaryCard
-                ) {
-                    Text("App-Sperre aktivieren", style = ScreenLockType.cardTitle.copy(color = colors.warn300))
-                    Text(
-                        "Bedienungshilfe noch nicht aktiv — antippen zum Aktivieren.",
-                        style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500)
-                    )
-                }
+                PermissionHintCard(
+                    title = "App-Sperre aktivieren",
+                    text = "Bedienungshilfe noch nicht aktiv — antippen zum Aktivieren.",
+                    onClick = { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                )
+                Spacer(Modifier.height(GlasDimens.space3))
+            }
+            if (!hasUsageAccess && uiState.limitMinutesSum > 0) {
+                PermissionHintCard(
+                    title = "Nutzungszugriff fehlt",
+                    text = "Ohne ihn greifen deine Zeitlimits nicht — antippen zum Erteilen.",
+                    onClick = { context.startActivity(usageStatsRepository.usageAccessSettingsIntent()) }
+                )
                 Spacer(Modifier.height(GlasDimens.space3))
             }
 
@@ -236,4 +241,18 @@ private fun todayKicker(): String {
     val weekday = today.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.GERMAN)
     val date = today.format(DateTimeFormatter.ofPattern("d. MMMM", Locale.GERMAN))
     return "$weekday, $date"
+}
+
+@Composable
+private fun PermissionHintCard(title: String, text: String, onClick: () -> Unit) {
+    val colors = LocalScreenLockColors.current
+    GlassCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        level = GlassLevel.SecondaryCard
+    ) {
+        Text(title, style = ScreenLockType.cardTitle.copy(color = colors.warn300))
+        Text(text, style = ScreenLockType.secondaryMeta.copy(color = colors.neutral500))
+    }
 }

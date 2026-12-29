@@ -59,4 +59,5 @@ dependencies {
     implementation(libs.core.splashscreen)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

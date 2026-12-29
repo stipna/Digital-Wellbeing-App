@@ -1,201 +1,200 @@
 package com.stephan.screenlock.service
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.SystemClock
+import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
+import androidx.core.content.ContextCompat
 import com.stephan.screenlock.data.local.AppDatabase
-import com.stephan.screenlock.data.local.dao.AppLimitDao
-import com.stephan.screenlock.data.local.dao.BlockedAppDao
-import com.stephan.screenlock.data.local.dao.UsageSessionDao
 import com.stephan.screenlock.data.local.entity.UsageSessionEntity
 import com.stephan.screenlock.data.usage.UsageStatsRepository
 import com.stephan.screenlock.ui.screens.lock.BlockedAppActivity
 import com.stephan.screenlock.ui.screens.lock.LockReason
+import com.stephan.screenlock.util.NotificationHelper
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
- * Faengt TYPE_WINDOW_STATE_CHANGED ab und wertet zwei unabhaengige Regeln
- * aus: binaere Sperr-Liste (sofortige Sperre) und Zeitlimit (Sperre erst bei
- * Erreichen des Limits, 30s-Polling waehrend die App im Vordergrund bleibt).
- * Siehe docs/project-setup.md.
+ * Faengt TYPE_WINDOW_STATE_CHANGED ab und wertet Sperrliste und Zeitlimits aus
+ * Room aus. Die Regeln stehen in [LockRules]. Siehe docs/project-setup.md.
+ *
+ * Der gesamte Zustand wird nur auf [serviceScope] gelesen und geschrieben. Der
+ * Dispatcher arbeitet einen Auftrag nach dem anderen ab, daher ohne Locks.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class AppLockAccessibilityService : AccessibilityService() {
 
-    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private var limitWatchJob: Job? = null
-    private var foregroundLimitedPackage: String? = null
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
+    private val db by lazy { AppDatabase.getInstance(this) }
+    private val usageStats by lazy { UsageStatsRepository(this) }
 
-    @Volatile private var blockedPackages: Set<String> = emptySet()
-    @Volatile private var limitedPackages: Map<String, Int> = emptyMap()
+    private var blockedPackages: Set<String> = emptySet()
+    private var limits: Map<String, Int> = emptyMap()
+    private var lastPackage: String? = null
+    private var session: Session? = null
 
-    private lateinit var blockedAppDao: BlockedAppDao
-    private lateinit var appLimitDao: AppLimitDao
-    private lateinit var usageSessionDao: UsageSessionDao
-    private lateinit var usageStatsRepository: UsageStatsRepository
+    private class Session(val packageName: String, val start: Long, val watch: Job)
 
-    // Nur fuer limitierte Packages (Blocked-Packages werden sofort gebounced,
-    // haben also keine sinnvolle "Session"). Siehe project-setup.md.
-    private var currentForegroundPackage: String? = null
-    private var currentForegroundStart: Long = 0L
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            when (intent.action) {
+                Intent.ACTION_SCREEN_OFF -> serviceScope.launch { closeSession() }
+                // Nach dem Entsperren liefert Android nicht immer ein Fenster-Ereignis.
+                Intent.ACTION_USER_PRESENT -> serviceScope.launch { reevaluate() }
+            }
+        }
+    }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        val db = AppDatabase.getInstance(this)
-        blockedAppDao = db.blockedAppDao()
-        appLimitDao = db.appLimitDao()
-        usageSessionDao = db.usageSessionDao()
-        usageStatsRepository = UsageStatsRepository(this)
-
         serviceScope.launch {
-            blockedAppDao.getAllPackageNames().collect { blockedPackages = it.toSet() }
-        }
-        serviceScope.launch {
-            appLimitDao.getAll().collect { limits ->
-                limitedPackages = limits.associate { it.packageName to it.dailyLimitMinutes }
+            combine(db.blockedAppDao().getAllPackageNames(), db.appLimitDao().getAll()) { blocked, limits ->
+                blocked.toSet() to limits.associate { it.packageName to it.dailyLimitMinutes }
+            }.collect { (blocked, limits) ->
+                blockedPackages = blocked
+                this@AppLockAccessibilityService.limits = limits
+                reevaluate()
             }
         }
-
+        ContextCompat.registerReceiver(
+            this,
+            screenReceiver,
+            IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_USER_PRESENT)
+            },
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
         WellbeingForegroundService.start(this)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val packageName = event.packageName?.toString() ?: return
-        if (packageName == currentForegroundPackage) return
-
-        closeCurrentSessionIfLimited()
-
-        val limitMinutes = limitedPackages[packageName]
-
-        // Zeitfenster (bypassGraceMinutes) fuer GENAU dieses Package: schliesst/
-        // oeffnet man es innerhalb dieses Fensters erneut, wird nicht nochmal
-        // per Reflexionsbildschirm nachgefragt. Bei limitierten Apps laeuft die
-        // 30s-Ueberwachung trotzdem weiter, damit ein Ueberschreiten MITTEN in
-        // dieser fortlaufenden Session weiterhin erkannt wird.
-        if (isBypassed(packageName)) {
-            currentForegroundPackage = packageName
-            currentForegroundStart = System.currentTimeMillis()
-            if (limitMinutes != null) {
-                startLimitWatch(packageName, limitMinutes)
-            } else {
-                foregroundLimitedPackage = null
-                limitWatchJob?.cancel()
-                limitWatchJob = null
-            }
-            return
-        }
-
-        if (packageName in blockedPackages) {
-            foregroundLimitedPackage = null
-            limitWatchJob?.cancel()
-            limitWatchJob = null
-            launchBlockScreen(packageName, LockReason.BLOCKED)
-            return
-        }
-
-        if (limitMinutes != null) {
-            foregroundLimitedPackage = null
-            limitWatchJob?.cancel()
-            limitWatchJob = null
-            // Jedes Oeffnen einer limitierten App soll bewusst gemacht werden
-            // — auch wenn das Tageslimit noch nicht erreicht ist. Erst nach
-            // Bestaetigung ("Weiter zur App", markBypassed) startet die
-            // fortlaufende Ueberwachung oben im isBypassed-Zweig.
-            val reason = if (usageStatsRepository.getTodayUsageMinutes(packageName) >= limitMinutes) {
-                LockReason.LIMIT_EXCEEDED
-            } else {
-                LockReason.LIMIT_REMINDER
-            }
-            launchBlockScreen(packageName, reason)
-        } else {
-            currentForegroundPackage = null
-            foregroundLimitedPackage = null
-            limitWatchJob?.cancel()
-            limitWatchJob = null
-        }
+        // Benachrichtigungsleiste und Tastatur liegen ueber der App, sie verlassen sie nicht.
+        if (packageName == SYSTEM_UI || packageName == keyboardPackage()) return
+        // Der Sperrbildschirm liegt ebenfalls ueber der App, die er sperrt.
+        if (event.className == BlockedAppActivity::class.java.name) return
+        serviceScope.launch { onForeground(packageName) }
     }
 
-    private fun closeCurrentSessionIfLimited() {
-        val packageName = currentForegroundPackage ?: return
-        val start = currentForegroundStart
+    private fun reevaluate() {
+        lastPackage?.let { onForeground(it) }
+    }
+
+    private fun onForeground(packageName: String) {
+        lastPackage = packageName
+        if (session?.packageName == packageName) return
+        closeSession()
+
+        val limited = packageName in limits
+        if (!limited && packageName !in blockedPackages) return
+        if (limited) checkUsageAccess()
+
+        val reason = LockRules.onOpened(
+            blocked = packageName in blockedPackages,
+            limitMinutes = limits[packageName],
+            usedMillis = usedMillis(packageName, openSince = null),
+            bypassed = isBypassed(packageName)
+        )
+        if (reason != null) showLockScreen(packageName, reason) else startSession(packageName)
+    }
+
+    private fun startSession(packageName: String) {
+        val start = System.currentTimeMillis()
+        val watch = serviceScope.launch {
+            while (true) {
+                delay(nextCheckDelay(packageName))
+                val reason = LockRules.whileOpen(
+                    blocked = packageName in blockedPackages,
+                    limitMinutes = limits[packageName],
+                    usedMillis = usedMillis(packageName, openSince = start),
+                    bypassed = isBypassed(packageName)
+                ) ?: continue
+                showLockScreen(packageName, reason)
+                closeSession()
+                break
+            }
+        }
+        session = Session(packageName, start, watch)
+    }
+
+    /** Schreibt nur Sitzungen limitierter Apps, gesperrte Apps haben kein Limit zum Auswerten. */
+    private fun closeSession() {
+        val closed = session ?: return
+        session = null
+        closed.watch.cancel()
         val end = System.currentTimeMillis()
-        currentForegroundPackage = null
-        if (end <= start) return
+        if (closed.packageName !in limits || end <= closed.start) return
         serviceScope.launch {
-            usageSessionDao.insert(UsageSessionEntity(packageName = packageName, startTimestamp = start, endTimestamp = end))
+            db.usageSessionDao().insert(
+                UsageSessionEntity(packageName = closed.packageName, startTimestamp = closed.start, endTimestamp = end)
+            )
         }
     }
 
-    // Laeuft waehrend einer bereits bestaetigten (isBypassed) Session eines
-    // limitierten Packages, um ein Ueberschreiten MITTEN in dieser Session zu
-    // erkennen — der "schon über dem Limit"-Fall wird bereits vor dem Aufruf
-    // in onAccessibilityEvent behandelt (LIMIT_EXCEEDED-Reflexionsbildschirm).
-    private fun startLimitWatch(packageName: String, limitMinutes: Int) {
-        foregroundLimitedPackage = packageName
-        limitWatchJob?.cancel()
-        limitWatchJob = serviceScope.launch {
-            while (foregroundLimitedPackage == packageName) {
-                delay(LIMIT_POLL_INTERVAL_MS)
-                if (foregroundLimitedPackage != packageName) break
-                if (usageStatsRepository.getTodayUsageMinutes(packageName) >= limitMinutes) {
-                    foregroundLimitedPackage = null
-                    launchBlockScreen(packageName, LockReason.LIMIT_EXCEEDED)
-                    break
-                }
-            }
+    private fun usedMillis(packageName: String, openSince: Long?): Long =
+        if (packageName in limits) usageStats.getTodayUsageMillis(packageName, openSince) else 0L
+
+    /** Ohne Nutzungszugriff meldet Android null Minuten, das Limit wuerde stumm nie greifen. */
+    private fun checkUsageAccess() {
+        if (usageStats.hasUsageAccess()) {
+            NotificationHelper.clearUsageAccessHint(this)
+        } else {
+            NotificationHelper.showUsageAccessHint(this)
         }
     }
 
-    private fun launchBlockScreen(packageName: String, reason: LockReason) {
-        val intent = Intent(this, BlockedAppActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            putExtra(BlockedAppActivity.EXTRA_PACKAGE_NAME, packageName)
-            putExtra(BlockedAppActivity.EXTRA_REASON, reason.name)
-        }
-        startActivity(intent)
+    private fun keyboardPackage(): String? =
+        Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
+
+    private fun showLockScreen(packageName: String, reason: LockReason) {
+        startActivity(BlockedAppActivity.intent(this, packageName, reason))
     }
 
     override fun onInterrupt() = Unit
 
-    override fun onUnbind(intent: Intent?): Boolean {
-        serviceScope.cancel()
-        return super.onUnbind(intent)
-    }
-
     override fun onDestroy() {
+        runCatching { unregisterReceiver(screenReceiver) }
         serviceScope.cancel()
         super.onDestroy()
     }
 
     companion object {
         private const val LIMIT_POLL_INTERVAL_MS = 30_000L
+        private const val SYSTEM_UI = "com.android.systemui"
 
-        private val bypassedUntil = java.util.concurrent.ConcurrentHashMap<String, Long>()
+        // elapsedRealtime statt Uhrzeit: Umstellen der Uhr verlaengert keine Freigabe.
+        private val bypassedUntil = ConcurrentHashMap<String, Long>()
 
         /**
-         * Wird von "Trotzdem öffnen" (LockScreen) aufgerufen, BEVOR die App
-         * gestartet wird — muss dem TYPE_WINDOW_STATE_CHANGED-Event fuer diese
-         * App zuvorkommen, sonst blockt der Service sie sofort wieder.
-         * graceDurationMs kommt aus SettingsRepository.bypassGraceMinutes
-         * (Einstellungen -> Reflexion), ist also nutzerkonfigurierbar.
+         * Muss vor dem Start der App aufgerufen werden, sonst sperrt der Dienst
+         * sie sofort wieder. Die Dauer stammt aus SettingsRepository.bypassGraceMinutes.
          */
         fun markBypassed(packageName: String, graceDurationMs: Long) {
-            bypassedUntil[packageName] = System.currentTimeMillis() + graceDurationMs
+            bypassedUntil[packageName] = SystemClock.elapsedRealtime() + graceDurationMs
         }
 
-        private fun isBypassed(packageName: String): Boolean {
-            val expiry = bypassedUntil[packageName] ?: return false
-            if (System.currentTimeMillis() >= expiry) {
-                bypassedUntil.remove(packageName)
-                return false
-            }
-            return true
+        private fun remainingBypass(packageName: String): Long =
+            (bypassedUntil[packageName] ?: 0L) - SystemClock.elapsedRealtime()
+
+        private fun isBypassed(packageName: String): Boolean = remainingBypass(packageName) > 0
+
+        private fun nextCheckDelay(packageName: String): Long {
+            val remaining = remainingBypass(packageName)
+            return if (remaining in 1 until LIMIT_POLL_INTERVAL_MS) remaining else LIMIT_POLL_INTERVAL_MS
         }
     }
 }

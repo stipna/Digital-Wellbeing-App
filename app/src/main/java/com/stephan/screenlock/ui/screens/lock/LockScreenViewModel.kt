@@ -6,18 +6,24 @@ import androidx.lifecycle.viewModelScope
 import com.stephan.screenlock.data.local.AppDatabase
 import com.stephan.screenlock.data.local.entity.BypassEventEntity
 import com.stephan.screenlock.data.repository.SettingsRepository
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class LockScreenUiState(
     val countdownSeconds: Int = SettingsRepository.DEFAULT_COUNTDOWN_SECONDS,
     val bypassAllowed: Boolean = true,
     val bypassGraceMinutes: Int = SettingsRepository.DEFAULT_BYPASS_GRACE_MINUTES,
-    val isReady: Boolean = false
-)
+    val isReady: Boolean = false,
+    val secondsRemaining: Int = countdownSeconds
+) {
+    val countdownFinished: Boolean get() = isReady && secondsRemaining == 0
+}
 
 /**
  * Liest Countdown-Dauer + Bypass-Einstellungen aus SettingsRepository.
@@ -45,6 +51,9 @@ class LockScreenViewModel(application: Application) : AndroidViewModel(applicati
                 bypassGraceMinutes = bypassGraceMinutes,
                 isReady = true
             )
+            countdown(countdown).collect { remaining ->
+                _uiState.update { it.copy(secondsRemaining = remaining) }
+            }
         }
     }
 
@@ -56,7 +65,10 @@ class LockScreenViewModel(application: Application) : AndroidViewModel(applicati
      */
     fun onBypassed(packageName: String) {
         viewModelScope.launch {
-            bypassEventDao.insert(BypassEventEntity(packageName = packageName, timestamp = System.currentTimeMillis()))
+            // Der Sperrbildschirm schliesst sofort danach und wuerde das Schreiben abbrechen.
+            withContext(NonCancellable) {
+                bypassEventDao.insert(BypassEventEntity(packageName = packageName, timestamp = System.currentTimeMillis()))
+            }
         }
     }
 }

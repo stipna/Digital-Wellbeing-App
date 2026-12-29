@@ -44,6 +44,8 @@ class WellbeingForegroundService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForeground(FOREGROUND_NOTIFICATION_ID, NotificationHelper.buildForegroundNotification(this))
+        // Jeder erneute Start wuerde sonst eine weitere Schleife anlegen.
+        handler.removeCallbacks(watchdog)
         handler.post(watchdog)
         return START_STICKY
     }

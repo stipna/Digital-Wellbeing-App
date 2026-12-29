@@ -8,7 +8,8 @@ import android.content.Intent
 import android.os.Build
 import android.os.Process
 import android.provider.Settings
-import java.util.Calendar
+import java.time.LocalDate
+import java.time.ZoneId
 
 /**
  * Berechnet die kumulierte Vordergrund-Nutzungsdauer seit Mitternacht frisch
@@ -17,40 +18,27 @@ import java.util.Calendar
  */
 class UsageStatsRepository(private val context: Context) {
 
-    fun getTodayUsageMinutes(packageName: String): Long {
+    /** @param openSince siehe [foregroundMillis] */
+    fun getTodayUsageMillis(packageName: String, openSince: Long?): Long {
         val usageStatsManager =
             context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
-        val startOfDay = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }.timeInMillis
+        val startOfDay = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val now = System.currentTimeMillis()
 
         val events = usageStatsManager.queryEvents(startOfDay, now)
-        var totalMillis = 0L
-        var foregroundSince: Long? = null
+        val changes = mutableListOf<ForegroundChange>()
         val event = UsageEvents.Event()
-
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
             if (event.packageName != packageName) continue
+            // Werte identisch mit ACTIVITY_RESUMED und ACTIVITY_PAUSED (erst ab API 29 benannt).
+            @Suppress("DEPRECATION")
             when (event.eventType) {
-                UsageEvents.Event.MOVE_TO_FOREGROUND -> foregroundSince = event.timeStamp
-                UsageEvents.Event.MOVE_TO_BACKGROUND -> {
-                    val since = foregroundSince
-                    if (since != null) {
-                        totalMillis += event.timeStamp - since
-                        foregroundSince = null
-                    }
-                }
+                UsageEvents.Event.MOVE_TO_FOREGROUND -> changes += ForegroundChange(event.timeStamp, true)
+                UsageEvents.Event.MOVE_TO_BACKGROUND -> changes += ForegroundChange(event.timeStamp, false)
             }
         }
-        // App laeuft aktuell noch im Vordergrund: Spanne bis "jetzt" mitzaehlen.
-        foregroundSince?.let { totalMillis += now - it }
-
-        return totalMillis / 60000
+        return foregroundMillis(changes, startOfDay, now, openSince)
     }
 
     fun hasUsageAccess(): Boolean {
