@@ -1,6 +1,7 @@
 package com.stephan.screenlock.ui.components.glass
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,10 +23,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.stephan.screenlock.ui.theme.GlasDimens
 import com.stephan.screenlock.ui.theme.LocalScreenLockColors
 import com.stephan.screenlock.ui.theme.ScreenLockType
+import com.stephan.screenlock.ui.util.formatMinutesLong
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
@@ -33,6 +37,7 @@ import java.util.Locale
 /**
  * Sieben-Balken-Wochendiagramm (README 3c): vergangene Tage accent@45%,
  * heute solide accent + Glow, ueberschrittener Tag solide warn + Glow.
+ * Antippen meldet den Index des Tages.
  * "Future days" aus dem Original-Spec (Kalenderwoche) treten in unserem
  * rollierenden 7-Tage-Fenster (endet immer heute) nie auf.
  */
@@ -40,7 +45,8 @@ import java.util.Locale
 fun GlassWeekChart(
     dailyMinutes: List<Float>, // Laenge 7, 0=vor 6 Tagen...6=heute
     exceededDayIndices: Set<Int>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onDayClick: (Int) -> Unit = {}
 ) {
     val colors = LocalScreenLockColors.current
     val maxValue = (dailyMinutes.maxOrNull() ?: 0f).coerceAtLeast(1f)
@@ -68,7 +74,14 @@ fun GlassWeekChart(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Bottom,
-                modifier = Modifier.weight(1f).fillMaxHeight()
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    // Ohne clip und Ripple, sonst wird der Schein an der Spalte abgeschnitten.
+                    .clickable(interactionSource = null, indication = null, onClickLabel = "Tagesdetail") { onDayClick(index) }
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = formatMinutesLong(minutes) + if (isExceeded) ", Limit erreicht" else ""
+                    }
             ) {
                 Box(
                     contentAlignment = Alignment.BottomCenter,

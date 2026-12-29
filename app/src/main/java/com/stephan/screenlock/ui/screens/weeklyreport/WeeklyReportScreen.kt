@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,9 +25,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.stephan.screenlock.data.repository.DayMark
 import com.stephan.screenlock.ui.components.glass.GlassCard
 import com.stephan.screenlock.ui.components.glass.GlassGlow
-import com.stephan.screenlock.ui.components.glass.GlassOutlinedButton
 import com.stephan.screenlock.ui.theme.GlasDimens
 import com.stephan.screenlock.ui.theme.GlassLevel
 import com.stephan.screenlock.ui.theme.LocalScreenLockColors
@@ -38,14 +36,14 @@ import com.stephan.screenlock.ui.util.formatHoursAndMinutes
 import kotlin.math.abs
 
 /**
- * 3i Wochenbericht. Von Statistik gepusht (README "Navigation"). "Ziel für
- * nächste Woche setzen" ist bewusst inert — es gibt kein Wochenziel-Feature
- * in diesem Projekt (nur App-Zeitlimits), TODO fuer eine spaetere Stufe.
+ * 3i Wochenbericht. Von Statistik gepusht (README "Navigation"). Der Knopf
+ * "Ziel für nächste Woche setzen" fehlt: Es gibt keine Wochenziele, nur App-Zeitlimits.
  */
 @Composable
 fun WeeklyReportScreen(navController: NavHostController? = null, viewModel: WeeklyReportViewModel = viewModel()) {
     val uiState by viewModel.uiState.collectAsState()
     val colors = LocalScreenLockColors.current
+    val report = uiState.report
 
     Box(modifier = Modifier.fillMaxSize().background(colors.ground)) {
         GlassGlow(
@@ -79,31 +77,37 @@ fun WeeklyReportScreen(navController: NavHostController? = null, viewModel: Week
                     StatCard(
                         modifier = Modifier.weight(1f),
                         label = "Gesamt",
-                        value = formatHoursAndMinutes(uiState.totalMinutes),
-                        delta = signedHoursMinutes(uiState.deltaMinutes)
+                        value = formatHoursAndMinutes(report.totalMinutes),
+                        delta = report.deltaMinutes?.let(::signedHoursMinutes)
                     )
                     StatCard(
                         modifier = Modifier.weight(1f),
                         label = "Entsperrt",
-                        value = "${uiState.unlocks}×",
-                        delta = signedCount(uiState.deltaUnlocks)
+                        value = "${report.unlocks}×",
+                        delta = report.deltaUnlocks?.let(::signedCount)
                     )
                 }
 
                 Spacer(Modifier.height(GlasDimens.space3))
                 GlassCard(modifier = Modifier.fillMaxWidth(), level = GlassLevel.SecondaryCard) {
                     Text(
-                        "Limits eingehalten — ${uiState.daysWithinLimit} von 7 Tagen",
+                        "Limits eingehalten: ${report.dayMarks.count { it == DayMark.KEPT }} von ${report.dayMarks.count { it != DayMark.NOT_TRACKED }} Tagen",
                         style = ScreenLockType.rowLabel.copy(color = colors.text)
                     )
                     Spacer(Modifier.height(GlasDimens.space3))
                     Row(horizontalArrangement = Arrangement.spacedBy(GlasDimens.space2)) {
-                        uiState.dayMarks.forEach { withinLimit ->
+                        report.dayMarks.forEach { mark ->
                             Box(
                                 modifier = Modifier
                                     .size(6.dp)
                                     .clip(RoundedCornerShape(3.dp))
-                                    .background(if (withinLimit) colors.progress else colors.warn)
+                                    .background(
+                                        when (mark) {
+                                            DayMark.KEPT -> colors.progress
+                                            DayMark.LIMIT_REACHED -> colors.warn
+                                            DayMark.NOT_TRACKED -> colors.track
+                                        }
+                                    )
                             )
                         }
                     }
@@ -117,27 +121,19 @@ fun WeeklyReportScreen(navController: NavHostController? = null, viewModel: Week
                 InsightCard(insight)
                 Spacer(Modifier.height(GlasDimens.space2))
             }
-            item {
-                Spacer(Modifier.height(GlasDimens.space4))
-                GlassOutlinedButton(
-                    text = "Ziel für nächste Woche setzen",
-                    onClick = { /* TODO: Wochenziel-Feature existiert noch nicht */ },
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
         }
     }
 }
 
 @Composable
-private fun StatCard(modifier: Modifier = Modifier, label: String, value: String, delta: String) {
+private fun StatCard(modifier: Modifier = Modifier, label: String, value: String, delta: String?) {
     val colors = LocalScreenLockColors.current
     GlassCard(modifier = modifier, level = GlassLevel.SecondaryCard) {
         Text(label.uppercase(), style = ScreenLockType.sectionLabel.copy(color = colors.neutral600))
         Spacer(Modifier.height(GlasDimens.space2))
         Text(value, style = ScreenLockType.heroNumber.copy(color = colors.text))
         Spacer(Modifier.height(GlasDimens.space2))
-        Text(delta, style = ScreenLockType.secondaryMeta.copy(color = colors.accent300))
+        Text(delta ?: "Noch keine Vorwoche", style = ScreenLockType.secondaryMeta.copy(color = colors.accent300))
     }
 }
 

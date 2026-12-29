@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
 /**
- * 3c Statistik: Wochen-Aggregat (Hero + Balkendiagramm, ueber ALLE erfassten
- * Apps summiert) + Monats-Uebersicht pro App fuer den Woche/Monat-Umschalter.
+ * 3c Statistik: Wochen-Aggregat (Hero + Balkendiagramm, summiert ueber alle
+ * Apps mit aufgezeichneter Nutzung) + Monats-Uebersicht pro App fuer den Woche/Monat-Umschalter.
  * Siehe docs/project-setup.md und design_handoff_screenlock_glas/README.md.
  */
 class StatisticsViewModel(application: Application) : AndroidViewModel(application) {
@@ -25,12 +25,14 @@ class StatisticsViewModel(application: Application) : AndroidViewModel(applicati
     val uiState: StateFlow<StatisticsUiState> = combine(
         statisticsRepository.weekAggregate(),
         statisticsRepository.weeklyUsage(),
+        statisticsRepository.monthAggregate(),
         statisticsRepository.monthlyUsage()
-    ) { weekAggregate, weeklyUsage, monthlyUsage ->
+    ) { weekAggregate, weeklyUsage, monthAggregate, monthlyUsage ->
         StatisticsUiState(
             weekAggregate = weekAggregate,
-            topWeeklyApps = weeklyUsage.sortedByDescending { it.totalMinutes },
-            monthlyUsage = monthlyUsage.sortedByDescending { it.avgMinutesPerDay }
+            monthAggregate = monthAggregate,
+            weeklyUsage = weeklyUsage,
+            monthlyUsage = monthlyUsage
         )
     }.combine(installedApps) { state, apps ->
         state.copy(installedAppsByPackage = apps)

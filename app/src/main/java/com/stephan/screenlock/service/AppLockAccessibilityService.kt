@@ -13,9 +13,11 @@ import com.stephan.screenlock.data.local.AppDatabase
 import com.stephan.screenlock.data.local.entity.UsageSessionEntity
 import com.stephan.screenlock.data.repository.SettingsRepository
 import com.stephan.screenlock.data.usage.UsageStatsRepository
+import com.stephan.screenlock.data.usage.splitAtMidnight
 import com.stephan.screenlock.ui.screens.lock.BlockedAppActivity
 import com.stephan.screenlock.ui.screens.lock.LockReason
 import com.stephan.screenlock.util.NotificationHelper
+import java.time.ZoneId
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,6 +40,7 @@ import kotlinx.coroutines.launch
 class AppLockAccessibilityService : AccessibilityService() {
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
+    private val writeScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val db by lazy { AppDatabase.getInstance(this) }
     private val usageStats by lazy { UsageStatsRepository(this) }
 
@@ -151,11 +154,10 @@ class AppLockAccessibilityService : AccessibilityService() {
         closed.watch.cancel()
         val end = System.currentTimeMillis()
         if (closed.packageName !in limits || end <= closed.start) return
-        serviceScope.launch {
-            db.usageSessionDao().insert(
-                UsageSessionEntity(packageName = closed.packageName, startTimestamp = closed.start, endTimestamp = end)
-            )
-        }
+        val parts = splitAtMidnight(closed.start, end, ZoneId.systemDefault())
+            .map { UsageSessionEntity(packageName = closed.packageName, startTimestamp = it.first, endTimestamp = it.last) }
+        // Eigener Scope: Die letzte Sitzung soll auch das Ende des Dienstes ueberstehen.
+        writeScope.launch { db.usageSessionDao().insertAll(parts) }
     }
 
     private fun usedMillis(packageName: String, openSince: Long?): Long =
@@ -181,7 +183,7 @@ class AppLockAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         runCatching { unregisterReceiver(screenReceiver) }
-        serviceScope.cancel()
+        serviceScope.launch { closeSession() }.invokeOnCompletion { serviceScope.cancel() }
         super.onDestroy()
     }
 

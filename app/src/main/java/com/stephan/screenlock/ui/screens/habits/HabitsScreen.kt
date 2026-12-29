@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.stephan.screenlock.data.repository.DayMark
 import com.stephan.screenlock.data.repository.HabitRow
 import com.stephan.screenlock.ui.components.glass.GlassCard
 import com.stephan.screenlock.ui.components.glass.GlassGlow
@@ -73,6 +74,12 @@ fun HabitsScreen(viewModel: HabitsViewModel = viewModel()) {
                 Spacer(Modifier.height(GlasDimens.space6))
                 Text("HEUTE", style = ScreenLockType.sectionLabel.copy(color = colors.neutral600))
                 Spacer(Modifier.height(GlasDimens.space2))
+                if (uiState.habits.isEmpty()) {
+                    Text(
+                        "Noch keine Zeitlimits. Unter „Limits“ legst du sie pro App fest.",
+                        style = ScreenLockType.body.copy(color = colors.neutral500)
+                    )
+                }
             }
             items(uiState.habits, key = { it.packageName }) { habit ->
                 HabitRowCard(habit = habit, appLabel = uiState.installedAppsByPackage[habit.packageName]?.label ?: habit.packageName, appIcon = uiState.installedAppsByPackage[habit.packageName]?.icon)
@@ -86,7 +93,7 @@ fun HabitsScreen(viewModel: HabitsViewModel = viewModel()) {
 }
 
 @Composable
-private fun StreakHeroCard(currentStreakDays: Int, bestStreakDays: Int, weekMarks: List<Boolean>) {
+private fun StreakHeroCard(currentStreakDays: Int, bestStreakDays: Int, weekMarks: List<DayMark>) {
     val colors = LocalScreenLockColors.current
     GlassCard(
         modifier = Modifier.fillMaxWidth().glassDrift(11_000),
@@ -101,9 +108,9 @@ private fun StreakHeroCard(currentStreakDays: Int, bestStreakDays: Int, weekMark
             Text("Tage in Folge unter Limit", style = ScreenLockType.body.copy(color = colors.neutral500))
             Spacer(Modifier.height(GlasDimens.space6))
             Row(horizontalArrangement = Arrangement.spacedBy(GlasDimens.space2)) {
-                weekMarks.forEachIndexed { index, done ->
+                weekMarks.forEachIndexed { index, mark ->
                     val isToday = index == weekMarks.lastIndex
-                    WeekSquare(done = done, isToday = isToday)
+                    WeekSquare(mark = mark, isToday = isToday)
                 }
             }
             Spacer(Modifier.height(GlasDimens.space4))
@@ -113,18 +120,24 @@ private fun StreakHeroCard(currentStreakDays: Int, bestStreakDays: Int, weekMark
 }
 
 @Composable
-private fun WeekSquare(done: Boolean, isToday: Boolean) {
+private fun WeekSquare(mark: DayMark, isToday: Boolean) {
     val colors = LocalScreenLockColors.current
     val shape = RoundedCornerShape(8.dp)
     Box(modifier = Modifier.size(26.dp), contentAlignment = Alignment.Center) {
-        if (isToday) {
+        if (isToday && mark == DayMark.KEPT) {
             GlassGlow(color = colors.progress, opacity = 0.4f, diameter = 40.dp)
         }
         Box(
             modifier = Modifier
                 .size(26.dp)
                 .clip(shape)
-                .background(if (done) colors.progress.copy(alpha = 0.85f) else colors.track)
+                .background(when {
+                        mark == DayMark.KEPT && isToday -> colors.progress
+                        mark == DayMark.KEPT -> colors.progress.copy(alpha = 0.85f)
+                        mark == DayMark.LIMIT_REACHED -> colors.warn
+                        else -> colors.track
+                    }
+                )
         )
     }
 }
@@ -142,13 +155,13 @@ private fun HabitRowCard(habit: HabitRow, appLabel: String, appIcon: Bitmap?) {
         Column(modifier = Modifier.weight(1f)) {
             Text(appLabel, style = ScreenLockType.rowLabel.copy(color = colors.text))
             val subLine = if (habit.doneToday) {
-                "${habit.streakDays} Tage in Folge · unter ${formatHoursAndMinutes(habit.limitMinutes.toFloat())}"
+                "${habit.streakDays} ${if (habit.streakDays == 1) "Tag" else "Tage"} in Folge · unter ${formatHoursAndMinutes(habit.limitMinutes.toFloat())}"
             } else {
-                "Heute noch nicht erreicht"
+                "Limit von ${formatHoursAndMinutes(habit.limitMinutes.toFloat())} heute erreicht"
             }
             Text(
                 subLine,
-                style = ScreenLockType.secondaryMeta.copy(color = if (habit.doneToday) colors.progress300 else colors.neutral600)
+                style = ScreenLockType.secondaryMeta.copy(color = if (habit.doneToday) colors.progress300 else colors.warn300)
             )
         }
     }

@@ -1,16 +1,13 @@
 package com.stephan.screenlock.ui.screens.weeklyreport
 
+import com.stephan.screenlock.data.repository.DayMark
+import com.stephan.screenlock.data.repository.WeeklyReport
+
 data class Insight(val title: String, val body: String)
 
 data class WeeklyReportUiState(
     val rangeLabel: String = "",
     val headline: String = "",
-    val totalMinutes: Float = 0f,
-    val deltaMinutes: Float = 0f,
-    val unlocks: Int = 0,
-    val deltaUnlocks: Int = 0,
-    val daysWithinLimit: Int = 0,
-    val dayMarks: List<Boolean> = List(7) { false },
-    val exceededDayIndices: Set<Int> = emptySet(),
+    val report: WeeklyReport = WeeklyReport(0f, null, 0, null, List(7) { DayMark.NOT_TRACKED }),
     val insights: List<Insight> = emptyList()
 )

@@ -1,5 +1,6 @@
 package com.stephan.screenlock.ui.screens.weeklyreport
 
+import com.stephan.screenlock.data.repository.DayMark
 import com.stephan.screenlock.data.repository.WeeklyReport
 import com.stephan.screenlock.ui.util.formatHoursAndMinutes
 import java.time.LocalDate
@@ -27,13 +28,19 @@ object WeeklyReportCopy {
         }
     }
 
-    fun headline(report: WeeklyReport): String = when {
-        report.daysWithinLimit == 7 -> "Deine bisher konsequenteste Woche"
-        report.deltaMinutes <= -60f -> "Deine ruhigste Woche seit Langem"
-        report.deltaMinutes < 0f -> "Eine ruhigere Woche als sonst"
-        report.deltaMinutes > 60f -> "Eine unruhigere Woche als sonst"
-        report.daysWithinLimit <= 3 -> "Eine fordernde Woche"
-        else -> "Eine ausgeglichene Woche"
+    fun headline(report: WeeklyReport): String {
+        val tracked = report.dayMarks.count { it != DayMark.NOT_TRACKED }
+        val reached = report.dayMarks.count { it == DayMark.LIMIT_REACHED }
+        val delta = report.deltaMinutes ?: 0f
+        return when {
+            tracked == 0 -> "Noch keine Daten für diese Woche"
+            tracked == 7 && reached == 0 -> "Alle Limits eingehalten"
+            delta <= -60f -> "Eine deutlich ruhigere Woche"
+            delta < 0f -> "Eine ruhigere Woche als zuvor"
+            delta > 60f -> "Eine unruhigere Woche als zuvor"
+            reached >= 4 -> "Eine fordernde Woche"
+            else -> "Eine ausgeglichene Woche"
+        }
     }
 
     fun insights(report: WeeklyReport): List<Insight> {
@@ -48,32 +55,40 @@ object WeeklyReportCopy {
         return listOf(timeInsight, unlockInsight)
     }
 
-    private fun timeInsightTitle(report: WeeklyReport): String = when {
-        report.deltaMinutes < 0f -> "Weniger Bildschirmzeit"
-        report.deltaMinutes > 0f -> "Mehr Bildschirmzeit"
-        else -> "Gleichbleibende Bildschirmzeit"
+    private fun timeInsightTitle(report: WeeklyReport): String {
+        val delta = report.deltaMinutes ?: 0f
+        return when {
+            report.deltaMinutes == null -> "Deine Bildschirmzeit"
+            delta < 0f -> "Weniger Bildschirmzeit"
+            delta > 0f -> "Mehr Bildschirmzeit"
+            else -> "Gleichbleibende Bildschirmzeit"
+        }
     }
 
     private fun timeInsightBody(report: WeeklyReport): String {
         val total = formatHoursAndMinutes(report.totalMinutes)
-        val delta = formatSignedHoursAndMinutes(report.deltaMinutes)
-        return "$total insgesamt diese Woche, $delta im Vergleich zur Vorwoche."
+        val comparison = report.deltaMinutes?.let { "${formatSignedHoursAndMinutes(it)} im Vergleich zur Vorwoche" }
+            ?: "der Vergleich startet nächste Woche"
+        return "$total in Apps mit Zeitlimit, $comparison."
     }
 
-    private fun unlockInsightTitle(report: WeeklyReport): String = when {
-        report.deltaUnlocks < 0 -> "Seltener entsperrt"
-        report.deltaUnlocks > 0 -> "Häufiger entsperrt"
-        else -> "Gleich oft entsperrt"
+    private fun unlockInsightTitle(report: WeeklyReport): String {
+        val delta = report.deltaUnlocks ?: 0
+        return when {
+            report.deltaUnlocks == null -> "Bewusst geöffnet"
+            delta < 0 -> "Seltener trotzdem geöffnet"
+            delta > 0 -> "Häufiger trotzdem geöffnet"
+            else -> "Gleich oft trotzdem geöffnet"
+        }
     }
 
     private fun unlockInsightBody(report: WeeklyReport): String {
-        val deltaText = if (report.deltaUnlocks == 0) {
-            "genau wie in der Vorwoche"
-        } else {
-            val sign = if (report.deltaUnlocks > 0) "+" else "−"
-            "$sign${abs(report.deltaUnlocks)}× im Vergleich zur Vorwoche"
+        val comparison = when (val delta = report.deltaUnlocks) {
+            null -> "der Vergleich startet nächste Woche"
+            0 -> "genau wie in der Vorwoche"
+            else -> "${if (delta > 0) "+" else "−"}${abs(delta)}× im Vergleich zur Vorwoche"
         }
-        return "${report.unlocks}× diese Woche einen Reflexionsbildschirm bestätigt, $deltaText."
+        return "${report.unlocks}× den Reflexionsbildschirm bestätigt, $comparison."
     }
 
     private fun formatSignedHoursAndMinutes(deltaMinutes: Float): String {
