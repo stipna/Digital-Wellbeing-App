@@ -1,5 +1,6 @@
 package com.stephan.screenlock.util
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -13,12 +14,18 @@ object BatteryOptimizationUtils {
         return pm.isIgnoringBatteryOptimizations(context.packageName)
     }
 
-    fun buildDisableOptimizationIntent(context: Context): Intent =
-        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-            data = Uri.parse("package:${context.packageName}")
+    /**
+     * Oeffnet die Liste der Systemeinstellungen. Der direkte Dialog
+     * (ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS) ist laut Play-Richtlinie
+     * nur wenigen App-Arten erlaubt, App-Sperren gehoeren nicht dazu.
+     */
+    fun openSettings(context: Context) {
+        try {
+            context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        } catch (_: ActivityNotFoundException) {
+            context.startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+            )
         }
-
-    // OEM-Fallback, falls buildDisableOptimizationIntent nicht verfuegbar ist.
-    fun buildBatterySettingsIntent(): Intent =
-        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+    }
 }
