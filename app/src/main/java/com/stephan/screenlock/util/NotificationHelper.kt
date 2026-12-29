@@ -13,6 +13,7 @@ object NotificationHelper {
     const val CHANNEL_FOREGROUND = "wellbeing_foreground"
     const val CHANNEL_ALERTS = "wellbeing_alerts"
     private const val REENABLE_HINT_ID = 1001
+    private const val USAGE_ACCESS_HINT_ID = 1002
 
     fun ensureChannels(context: Context) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -31,26 +32,47 @@ object NotificationHelper {
             .setOngoing(true)
             .build()
 
-    fun showReenableHint(context: Context) {
-        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val accessibilitySettingsIntent = PendingIntent.getActivity(
+    fun showReenableHint(context: Context) = showHint(
+        context,
+        id = REENABLE_HINT_ID,
+        title = "Bedienungshilfe deaktiviert",
+        text = "Bitte die App-Sperre in den Einstellungen wieder aktivieren.",
+        settings = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+    )
+
+    fun clearReenableHint(context: Context) = clear(context, REENABLE_HINT_ID)
+
+    fun showUsageAccessHint(context: Context) = showHint(
+        context,
+        id = USAGE_ACCESS_HINT_ID,
+        title = "Nutzungszugriff fehlt",
+        text = "Ohne ihn greifen deine Zeitlimits nicht. Antippen zum Erteilen.",
+        settings = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
+    )
+
+    fun clearUsageAccessHint(context: Context) = clear(context, USAGE_ACCESS_HINT_ID)
+
+    private fun showHint(context: Context, id: Int, title: String, text: String, settings: Intent) {
+        ensureChannels(context)
+        val contentIntent = PendingIntent.getActivity(
             context,
-            REENABLE_HINT_ID,
-            Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS),
+            id,
+            settings,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = Notification.Builder(context, CHANNEL_ALERTS)
-            .setContentTitle("Bedienungshilfe deaktiviert")
-            .setContentText("Bitte die App-Sperre in den Einstellungen wieder aktivieren.")
+            .setContentTitle(title)
+            .setContentText(text)
             .setSmallIcon(R.drawable.ic_notification_shield)
-            .setContentIntent(accessibilitySettingsIntent)
+            .setContentIntent(contentIntent)
+            .setOnlyAlertOnce(true)
             .setAutoCancel(true)
             .build()
-        manager.notify(REENABLE_HINT_ID, notification)
+        manager(context).notify(id, notification)
     }
 
-    fun clearReenableHint(context: Context) {
-        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.cancel(REENABLE_HINT_ID)
-    }
+    private fun clear(context: Context, id: Int) = manager(context).cancel(id)
+
+    private fun manager(context: Context) =
+        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 }

@@ -18,8 +18,6 @@ private val Context.dataStore by preferencesDataStore(name = "settings")
 /**
  * DataStore-Wrapper fuer alle App-Einstellungen. Konsolidiert gemaess
  * docs/project-setup.md: Countdown/Motivation/Onboarding/Streak/Palette.
- *
- * TODO: Motivations-Text-Liste (editierbar) noch nicht implementiert.
  */
 class SettingsRepository(private val context: Context) {
 

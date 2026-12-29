@@ -1,6 +1,6 @@
 # Projekt-Setup ScreenLock
 
-Stand: 29.12.2026, Etappe 1 (Basis). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
+Stand: 29.12.2026, Etappe 2 (Sperr-Kern). Dieses Dokument beschreibt den Code im Repo. Es ersetzt die Fassung vom 27.08.2026.
 
 Kostenlose Android-App gegen Mindless Scrolling und Prokrastination. Kein Trial, keine Paywall, keine Werbung, kein Tracking. Alle Daten bleiben auf dem Gerät.
 
@@ -40,8 +40,8 @@ Festlegungen:
 | --- | --- | --- |
 | Gradle-Wrapper, SDK 36, CI, Theme, Icon, Splash | fertig | |
 | Billing, PremiumGate, TrialStatus, Paywall | entfernt | |
-| AccessibilityService | Sperrliste und Limits aus Room angebunden, Limit-Prüfung alle 30 s | 2: Prüfung, Tests, Hinweis bei fehlendem Nutzungszugriff |
-| LockScreen, LockScreenViewModel | Countdown vor Freigabe vorhanden | 2: Prüfung, neuer Intent bei bereits offener Sperre |
+| AccessibilityService | fertig: Sperrliste und Limits aus Room, Limit-Prüfung alle 30 s, Hinweis bei fehlendem Nutzungszugriff | |
+| LockScreen, LockScreenViewModel | fertig: Countdown vor Freigabe der Aktionen | |
 | `ui/components/glass` | Card, List Row, Ring, Toggle, Button, Tab Bar, Glow, Segmented Control, Wochendiagramm | 3: Abgleich mit Handoff |
 | Onboarding, ROOT-Gate, Limits, Einstellungen, BatteryOptimizationCard | vorhanden | 4: Erklärung mit aktiver Zustimmung vor den Bedienungshilfen-Einstellungen |
 | Fokus, Atem-Session, Gewohnheiten, Wochenbericht | vorhanden | 3 bis 5: Abgleich, Wochenziel-Schaltfläche ohne Funktion |
@@ -55,9 +55,21 @@ Festlegungen:
 - DataStore `settings`: Onboarding, Countdown (Standard 8 s), Freigabe trotz Sperre und deren Dauer, Palette, beste Streak.
 - Cloud-Backup und Geräte-Transfer sind ausgeschlossen (`allowBackup=false`, `data_extraction_rules.xml`). Folge: Nach Gerätewechsel oder Neuinstallation beginnt die App leer.
 
+## Sperr-Regeln
+
+Die Regeln stehen in `service/LockRules.kt` und sind dort ohne Android testbar.
+
+| Fall | Beim Öffnen | Während der Nutzung |
+| --- | --- | --- |
+| Gesperrte App | Reflexionsbildschirm, nach dem Countdown "Trotzdem öffnen" (abschaltbar) | erneute Sperre, wenn die Freigabezeit (Standard 5 min) endet |
+| App mit Zeitlimit, Limit nicht erreicht | Reflexionsbildschirm, nach dem Countdown "Weiter zur App" | Prüfung alle 30 s |
+| Limit erreicht | Sperre ohne Freigabe bis Mitternacht, auch bei laufender Freigabezeit | Sperre |
+
+"Zurück" und die Zurück-Geste führen zum Startbildschirm. Ohne Nutzungszugriff erscheinen eine Benachrichtigung und eine Karte auf dem Startscreen der App.
+
 ## Dienste
 
-- `AppLockAccessibilityService`: nur `typeWindowStateChanged`, `canRetrieveWindowContent=false`.
+- `AppLockAccessibilityService`: nur `typeWindowStateChanged`, `canRetrieveWindowContent=false`. Ereignisse von Benachrichtigungsleiste, Tastatur und eigenem Sperrbildschirm beenden keine Sitzung. Bildschirm aus beendet sie, nach dem Entsperren wird neu geprüft.
 - `WellbeingForegroundService`: Typ `specialUse`, prüft alle 15 s, ob die Bedienungshilfe aktiv ist, und meldet einmalig, wenn sie abgeschaltet wurde.
 - `BootCompletedReceiver`: startet den Dienst nach Neustart, sofern die Bedienungshilfe aktiv ist.
 - `UsageStatsRepository`: Tagesnutzung aus `UsageStatsManager.queryEvents` seit lokaler Mitternacht.

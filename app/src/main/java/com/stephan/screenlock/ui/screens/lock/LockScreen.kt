@@ -27,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -43,7 +42,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.stephan.screenlock.service.AppLockAccessibilityService
 import com.stephan.screenlock.ui.components.glass.GlassGlow
 import com.stephan.screenlock.ui.components.glass.GlassOutlinedButton
@@ -51,7 +49,6 @@ import com.stephan.screenlock.ui.theme.GlasDimens
 import com.stephan.screenlock.ui.theme.GlassLevel
 import com.stephan.screenlock.ui.theme.LocalScreenLockColors
 import com.stephan.screenlock.ui.theme.ScreenLockType
-import kotlinx.coroutines.delay
 
 private val REFLECTION_REASONS = listOf(
     "Ich langweile mich",
@@ -74,8 +71,9 @@ private val REFLECTION_REASONS = listOf(
 fun LockScreen(
     blockedPackageName: String,
     reason: LockReason = LockReason.BLOCKED,
-    onFinish: () -> Unit,
-    viewModel: LockScreenViewModel = viewModel()
+    onLeave: () -> Unit,
+    onContinue: () -> Unit,
+    viewModel: LockScreenViewModel
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -98,8 +96,7 @@ fun LockScreen(
 
     val fadeAnim = remember { Animatable(0f) }
     val progressAnim = remember { Animatable(1f) }
-    var secondsRemaining by remember { mutableIntStateOf(uiState.countdownSeconds) }
-    var countdownFinished by remember { mutableStateOf(false) }
+    val countdownFinished = uiState.countdownFinished
     var selectedReasonIndex by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(uiState.isReady) {
@@ -108,22 +105,12 @@ fun LockScreen(
     }
     LaunchedEffect(uiState.isReady) {
         if (!uiState.isReady) return@LaunchedEffect
-        progressAnim.snapTo(1f)
+        // Nach einer Drehung laeuft der Countdown im ViewModel weiter.
+        progressAnim.snapTo(uiState.secondsRemaining / uiState.countdownSeconds.toFloat())
         progressAnim.animateTo(
             0f,
-            animationSpec = tween(durationMillis = uiState.countdownSeconds * 1000, easing = LinearEasing)
+            animationSpec = tween(durationMillis = uiState.secondsRemaining * 1000, easing = LinearEasing)
         )
-    }
-    LaunchedEffect(uiState.isReady) {
-        if (!uiState.isReady) return@LaunchedEffect
-        var remaining = uiState.countdownSeconds
-        secondsRemaining = remaining
-        while (remaining > 0) {
-            delay(1000)
-            remaining -= 1
-            secondsRemaining = remaining
-        }
-        countdownFinished = true
     }
 
     val continueAction: () -> Unit = {
@@ -131,10 +118,7 @@ fun LockScreen(
         // AccessibilityService sie sofort wieder (Loop-Bug).
         AppLockAccessibilityService.markBypassed(blockedPackageName, uiState.bypassGraceMinutes * 60_000L)
         viewModel.onBypassed(blockedPackageName)
-        context.packageManager.getLaunchIntentForPackage(blockedPackageName)?.let {
-            context.startActivity(it)
-        }
-        onFinish()
+        onContinue()
     }
 
     Box(
@@ -180,7 +164,7 @@ fun LockScreen(
                     modifier = Modifier.size(132.dp)
                 )
                 Text(
-                    text = if (countdownFinished) "✓" else "0:${secondsRemaining.toString().padStart(2, '0')}",
+                    text = if (countdownFinished) "✓" else "0:${uiState.secondsRemaining.toString().padStart(2, '0')}",
                     style = ScreenLockType.heroNumber.copy(color = colors.text, fontSize = 28.sp)
                 )
             }
@@ -223,7 +207,7 @@ fun LockScreen(
 
             GlassOutlinedButton(
                 text = "Zurück zum Startbildschirm",
-                onClick = onFinish,
+                onClick = onLeave,
                 modifier = Modifier.fillMaxWidth(),
                 borderColor = colors.accent,
                 labelColor = colors.accent300
