@@ -11,32 +11,31 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.stephan.screenlock.ui.theme.Dimens
 
 /**
  * Kein reiner Blocker, sondern ein Reflexionsmoment. Progress-Ring +
  * Motivationstext, zwei Aktionen erst nach Ablauf des Countdowns.
  * TODO: Animatable-Countdown, Fade-in/out, SettingsRepository-Anbindung
- * (Countdown-Dauer + Motivations-Texte) gemaess claude/project-setup.md.
+ * (Countdown-Dauer + Motivations-Texte) gemaess docs/project-setup.md.
  */
 @Composable
 fun LockScreen(blockedPackageName: String, onFinish: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(Dimens.spacingLg),
+            .padding(Dimens.space8),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        CircularProgressIndicator(modifier = Modifier.padding(bottom = Dimens.spacingLg))
+        CircularProgressIndicator(modifier = Modifier.padding(bottom = Dimens.space8))
         Text(
             text = "Ist das gerade wirklich das, was du tun willst?",
             style = MaterialTheme.typography.titleLarge
         )
         Button(
             onClick = onFinish,
-            modifier = Modifier.padding(top = Dimens.spacingXl)
+            modifier = Modifier.padding(top = Dimens.space8)
         ) {
             Text("Zurueck zum Home-Bildschirm")
         }

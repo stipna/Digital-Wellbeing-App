@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 // TODO: Streak-Badge + Card pro App (WeeklyBarChart, DayDetailPopup,
-// WeekTrendArrow) gemaess claude/project-setup.md.
+// WeekTrendArrow) gemaess docs/project-setup.md.
 @Composable
 fun StatisticsScreen(viewModel: StatisticsViewModel = viewModel()) {
     Text("Statistik", modifier = Modifier.fillMaxSize())

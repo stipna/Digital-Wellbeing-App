@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 // TODO: kombiniert StatisticsRepository mit InstalledAppsRepository zu
-// StatisticsUiState, Streak-Rekord-Erkennung gemaess claude/project-setup.md.
+// StatisticsUiState, Streak-Rekord-Erkennung gemaess docs/project-setup.md.
 class StatisticsViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(StatisticsUiState())
     val uiState: StateFlow<StatisticsUiState> = _uiState.asStateFlow()

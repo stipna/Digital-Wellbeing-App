@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 // TODO: pro App-Card mit Switch + Slider (5-180 Min, 5er-Schritte) gemaess
-// claude/project-setup.md; hier nur Liste der installierten Apps als Basis.
+// docs/project-setup.md; hier nur Liste der installierten Apps als Basis.
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel = viewModel()) {
     val uiState by viewModel.uiState.collectAsState()

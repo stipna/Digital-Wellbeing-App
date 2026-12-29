@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="stylesheet" href="_ds/nocturne-ad683805-4edb-4935-937c-676bc01dacce/styles.css"><script src="_ds/nocturne-ad683805-4edb-4935-937c-676bc01dacce/_ds_bundle.js"></script><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"><style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--color-accent-300);text-decoration:none}a:hover{color:var(--color-text)}
+:root{--color-warn:oklch(0.734 0.125 68);--color-warn-300:oklch(0.855 0.095 68);--color-warn-700:oklch(0.470 0.100 68);--color-warn-900:oklch(0.280 0.060 68);--color-track:#292b31}
+@keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+@keyframes breathe{0%{opacity:.5}50%{opacity:.9}100%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style></helmet>
+
+<section id="t3" style="padding:40px 44px 36px;border-bottom:1px solid var(--color-neutral-900)">
+  <div style="display:flex;align-items:baseline;gap:10px;margin:0 0 6px">
+    <a href="#t3" style="font:600 10px var(--font-body);letter-spacing:.06em;padding:3px 7px;background:var(--color-text);color:var(--color-bg);border-radius:var(--radius-sm)">3</a>
+    <span style="font:500 13px var(--font-heading);color:var(--color-text)">Die App in der Glas-Sprache von <a href="#2b">2b</a> — zehn Screens</span>
+  </div>
+  <p style="max-width:780px;margin:0 0 28px;font:400 12px/1.7 var(--font-body);color:var(--color-neutral-500)">Ein System, überall gleich: Grund <code style="color:var(--color-accent-300)">--color-bg</code>, darüber Glas-Karten aus <code style="color:var(--color-accent-300)">--color-surface</code> bei 55–82 % mit <code style="color:var(--color-accent-300)">backdrop-filter</code>, zwei weiche Akzent-Glows pro Screen als Tiefe, Umriss-Buttons, Radien 8/14/18px, Abstände aus der 0.7×-Skala, tabellarische Ziffern für alle Zeiten. Der Akzent erscheint als Linie, Ring und Glow — nie als Fläche. Warnfarbe nur bei Überschreitung. Alle Farben hängen an den Tweaks, ein Preset färbt alle zehn Screens.</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+
+    <!-- 3a ONBOARDING -->
+    <div id="3a" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3a" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3a</a>Onboarding</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-40px;left:-70px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 22%, transparent),transparent 70%);filter:blur(26px)"></div>
+        <div style="position:absolute;bottom:40px;right:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb, var(--color-neutral-600) 18%, transparent),transparent 70%);filter:blur(30px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0;position:relative;display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:6px;align-items:center">
+            <span style="width:22px;height:3px;border-radius:2px;background:var(--color-accent)"></span>
+            <span style="width:10px;height:3px;border-radius:2px;background:var(--color-neutral-800)"></span>
+            <span style="width:10px;height:3px;border-radius:2px;background:var(--color-neutral-800)"></span>
+          </div>
+          <span style="font:400 12px var(--font-body);color:var(--color-neutral-600)">Überspringen</span>
+        </div>
+
+        <div style="padding:0 var(--space-8);position:relative;margin-top:var(--space-8);display:flex;flex-direction:column;align-items:center">
+          <div style="width:200px;height:200px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;animation:drift 10s ease-in-out infinite">
+            <div style="position:absolute;inset:0;border-radius:50%;border:1px solid color-mix(in oklab, var(--color-accent) 30%, transparent)"></div>
+            <div style="position:absolute;inset:26px;border-radius:50%;border:1px dashed color-mix(in oklab, var(--color-accent) 18%, transparent);animation:spin 60s linear infinite"></div>
+            <div style="width:96px;height:96px;border-radius:28px;background:color-mix(in srgb, var(--color-surface) 80%, transparent);backdrop-filter:blur(14px);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center">
+              <i class="ph ph-lock-simple" style="font-size:40px;color:var(--color-accent)"></i>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0;position:relative">
+          <div style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-accent-300)">Schritt 1 von 3</div>
+          <h2 style="font:400 28px/1.25 var(--font-heading);color:var(--color-text);margin:var(--space-4) 0 0;text-wrap:pretty">Weniger Bildschirm,<br>ohne Verbote</h2>
+          <p style="font:400 13.5px/1.7 var(--font-body);color:var(--color-neutral-500);margin:var(--space-4) 0 0;text-wrap:pretty">ScreenLock zählt deine Zeit, unterbricht dich an deinem Limit und fragt kurz nach, warum du weitermachen willst. Du entscheidest — nur nicht mehr aus Reflex.</p>
+        </div>
+
+        <div style="margin-top:auto;padding:0 var(--space-8) var(--space-8);position:relative;display:flex;flex-direction:column;gap:var(--space-3)">
+          <div style="padding:14px;border-radius:var(--radius-md);border:1px solid var(--color-accent);text-align:center;font:500 14px var(--font-body);color:var(--color-accent-300)">Weiter</div>
+          <div style="text-align:center;font:400 12px var(--font-body);color:var(--color-neutral-600)">Keine Anmeldung nötig</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3b HOME -->
+    <div id="3b" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3b" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3b</a>Home / Heute</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:60px;right:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 20%, transparent),transparent 68%);filter:blur(24px)"></div>
+        <div style="position:absolute;bottom:120px;left:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb, var(--color-neutral-600) 16%, transparent),transparent 70%);filter:blur(28px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative">
+          <div style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600);padding:0 4px">Fr, 28. August</div>
+
+          <div style="margin-top:var(--space-4);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 72%, transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow-md);display:flex;align-items:center;gap:var(--space-8);animation:drift 9s ease-in-out infinite">
+            <svg width="96" height="96" viewBox="0 0 96 96" style="transform:rotate(-90deg);flex:none">
+              <circle cx="48" cy="48" r="41" fill="none" style="stroke:var(--color-track)" stroke-width="6"></circle>
+              <circle cx="48" cy="48" r="41" fill="none" style="stroke:var(--color-accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="258" stroke-dashoffset="66"></circle>
+            </svg>
+            <div>
+              <div style="font:300 34px/1 var(--font-heading);color:var(--color-text);font-variant-numeric:tabular-nums">2 h 14</div>
+              <div style="font:400 12px var(--font-body);color:var(--color-neutral-500);margin-top:7px;font-variant-numeric:tabular-nums">von 3 h 00 · 46 min übrig</div>
+              <div style="font:500 11px var(--font-body);color:var(--color-accent-300);margin-top:9px">6 Tage ohne Überschreitung</div>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-4);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 60%, transparent);backdrop-filter:blur(14px);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font:500 14px var(--font-heading);color:var(--color-text)">Fokus starten</div>
+              <div style="font:400 11.5px var(--font-body);color:var(--color-neutral-500);margin-top:4px">25 min, gesperrte Apps bleiben zu</div>
+            </div>
+            <span style="padding:9px 16px;border:1px solid var(--color-accent);border-radius:var(--radius-md);font:500 12px var(--font-body);color:var(--color-accent-300)">Start</span>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:0 4px;display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Deine Limits</span>
+            <span style="font:400 11px var(--font-body);color:var(--color-accent-300)">Bearbeiten</span>
+          </div>
+
+          <div style="margin-top:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)">
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px var(--font-body);color:var(--color-text)">Instagram</div>
+                <div style="margin-top:7px;height:3px;border-radius:2px;background:var(--color-track);position:relative"><span style="position:absolute;inset:0 20% 0 0;background:var(--color-accent);border-radius:2px"></span></div>
+              </div>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums">48/60</span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:var(--color-warn-900);box-shadow:0 0 0 1px var(--color-warn-700);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-warn-700);flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px var(--font-body);color:var(--color-text)">TikTok</div>
+                <div style="font:500 11px var(--font-body);color:var(--color-warn-300);margin-top:3px">Tageslimit erreicht</div>
+              </div>
+              <span style="font:500 12px var(--font-body);color:var(--color-warn-300);font-variant-numeric:tabular-nums">32/30</span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px var(--font-body);color:var(--color-text)">YouTube</div>
+                <div style="margin-top:7px;height:3px;border-radius:2px;background:var(--color-track);position:relative"><span style="position:absolute;inset:0 55% 0 0;background:var(--color-accent-600);border-radius:2px"></span></div>
+              </div>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums">41/90</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin:auto var(--space-6) var(--space-8);padding:12px 8px;border-radius:18px;background:color-mix(in srgb, var(--color-surface) 82%, transparent);backdrop-filter:blur(20px);box-shadow:var(--shadow-md);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:relative">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-house" style="font-size:19px;color:var(--color-accent)"></i><span style="font:500 10px var(--font-body);color:var(--color-accent-300)">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-sliders-horizontal" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-target" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-repeat" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Serie</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-chart-bar" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3c STATS -->
+    <div id="3c" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3c" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3c</a>Statistik</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:120px;left:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 16%, transparent),transparent 70%);filter:blur(28px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative">
+          <h2 style="font:400 22px var(--font-heading);color:var(--color-text);margin:0 0 var(--space-4);padding:0 4px">Statistik</h2>
+          <div style="display:inline-flex;padding:3px;border-radius:10px;background:color-mix(in srgb, var(--color-surface) 70%, transparent);backdrop-filter:blur(12px);box-shadow:var(--shadow-sm);margin-left:4px">
+            <span style="padding:6px 14px;border-radius:7px;background:var(--color-accent-900);font:500 11.5px var(--font-body);color:var(--color-accent-300)">Woche</span>
+            <span style="padding:6px 14px;font:400 11.5px var(--font-body);color:var(--color-neutral-600)">Monat</span>
+          </div>
+
+          <div style="margin-top:var(--space-4);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 72%, transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow-md)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <div>
+                <div style="font:300 30px/1 var(--font-heading);color:var(--color-text);font-variant-numeric:tabular-nums">2 h 41</div>
+                <div style="font:400 11.5px var(--font-body);color:var(--color-neutral-500);margin-top:6px">Ø pro Tag</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font:400 18px var(--font-heading);color:var(--color-accent-300);font-variant-numeric:tabular-nums">−18 %</div>
+                <div style="font:400 11.5px var(--font-body);color:var(--color-neutral-600);margin-top:6px">vs. Vorwoche</div>
+              </div>
+            </div>
+            <div style="margin-top:var(--space-8);display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:120px">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:100%;height:62px;border-radius:5px;background:color-mix(in oklab, var(--color-accent) 45%, transparent)"></span><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Mo</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:100%;height:88px;border-radius:5px;background:color-mix(in oklab, var(--color-accent) 45%, transparent)"></span><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Di</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:100%;height:46px;border-radius:5px;background:color-mix(in oklab, var(--color-accent) 45%, transparent)"></span><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Mi</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:100%;height:104px;border-radius:5px;background:var(--color-warn);box-shadow:0 0 22px color-mix(in oklab, var(--color-warn) 30%, transparent)"></span><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Do</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:100%;height:70px;border-radius:5px;background:var(--color-accent);box-shadow:0 0 22px color-mix(in oklab, var(--color-accent) 30%, transparent)"></span><span style="font:500 10px var(--font-body);color:var(--color-accent-300)">Fr</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:100%;height:20px;border-radius:5px;background:var(--color-track)"></span><span style="font:400 10px var(--font-body);color:var(--color-neutral-700)">Sa</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:100%;height:20px;border-radius:5px;background:var(--color-track)"></span><span style="font:400 10px var(--font-body);color:var(--color-neutral-700)">So</span></div>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:0 4px;font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Meiste Zeit</div>
+          <div style="margin-top:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)">
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:28px;height:28px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <span style="flex:1;font:400 13px var(--font-body);color:var(--color-text)">TikTok</span>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums">4 h 12</span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:28px;height:28px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <span style="flex:1;font:400 13px var(--font-body);color:var(--color-text)">Instagram</span>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums">3 h 48</span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:28px;height:28px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <span style="flex:1;font:400 13px var(--font-body);color:var(--color-text)">YouTube</span>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums">2 h 05</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin:auto var(--space-6) var(--space-8);padding:12px 8px;border-radius:18px;background:color-mix(in srgb, var(--color-surface) 82%, transparent);backdrop-filter:blur(20px);box-shadow:var(--shadow-md);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:relative">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-house" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-sliders-horizontal" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-target" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-repeat" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Serie</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-chart-bar" style="font-size:19px;color:var(--color-accent)"></i><span style="font:500 10px var(--font-body);color:var(--color-accent-300)">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3d FOCUS ACTIVE -->
+    <div id="3d" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3d" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3d</a>Fokus läuft</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:180px;left:50%;transform:translateX(-50%);width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 20%, transparent),transparent 66%);filter:blur(32px);animation:breathe 6s ease-in-out infinite"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0;position:relative;display:flex;align-items:center;justify-content:space-between">
+          <span style="font:400 12px var(--font-body);color:var(--color-neutral-600)">Schließen</span>
+          <div style="display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:color-mix(in srgb, var(--color-surface) 70%, transparent);backdrop-filter:blur(12px);box-shadow:var(--shadow-sm)">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 8px color-mix(in oklab, var(--color-accent) 80%, transparent);animation:breathe 3.6s ease-in-out infinite"></span>
+            <span style="font:500 11px var(--font-body);color:var(--color-accent-300)">Fokus aktiv</span>
+          </div>
+        </div>
+
+        <div style="position:relative;height:340px;display:flex;align-items:center;justify-content:center;margin-top:var(--space-6)">
+          <div style="position:absolute;width:300px;height:300px;border-radius:50%;border:1px dashed color-mix(in oklab, var(--color-accent) 14%, transparent);animation:spin 120s linear infinite"></div>
+          <svg width="256" height="256" viewBox="0 0 256 256" style="position:relative;transform:rotate(-90deg)">
+            <circle cx="128" cy="128" r="112" fill="none" style="stroke:var(--color-track)" stroke-width="8"></circle>
+            <circle cx="128" cy="128" r="112" fill="none" style="stroke:var(--color-accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="704" stroke-dashoffset="494"></circle>
+          </svg>
+          <div style="position:absolute;text-align:center">
+            <div style="font:300 62px/1 var(--font-heading);color:var(--color-text);font-variant-numeric:tabular-nums;letter-spacing:-.03em">17:32</div>
+            <div style="font:400 12px var(--font-body);color:var(--color-neutral-500);margin-top:10px">von 25 min</div>
+            <div style="width:40px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--color-neutral-700),transparent)"></div>
+            <div style="font:500 11.5px var(--font-body);color:var(--color-accent-300);margin-top:12px">Runde 2 von 4</div>
+          </div>
+        </div>
+
+        <div style="padding:0 var(--space-6);position:relative">
+          <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 62%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm)">
+            <div style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Gesperrt während der Sitzung</div>
+            <div style="margin-top:var(--space-4);display:flex;gap:10px;align-items:center">
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--color-surface);box-shadow:var(--shadow-sm)"></span>
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--color-surface);box-shadow:var(--shadow-sm)"></span>
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--color-surface);box-shadow:var(--shadow-sm)"></span>
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--color-surface);box-shadow:var(--shadow-sm)"></span>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-600);margin-left:2px">+5</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:0 var(--space-6) var(--space-8);position:relative;display:flex;gap:var(--space-2)">
+          <div style="flex:1;padding:14px;border-radius:var(--radius-md);border:1px solid var(--color-neutral-700);text-align:center;font:500 13px var(--font-body);color:var(--color-neutral-500)">Pause</div>
+          <div style="flex:1;padding:14px;border-radius:var(--radius-md);border:1px solid var(--color-accent);text-align:center;font:500 13px var(--font-body);color:var(--color-accent-300)">Beenden</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3e LIMITS -->
+    <div id="3e" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3e" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3e</a>Limits &amp; Sperren</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-30px;right:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 18%, transparent),transparent 70%);filter:blur(26px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative;flex:1;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px">
+            <h2 style="font:400 22px var(--font-heading);color:var(--color-text);margin:0">Limits</h2>
+            <span style="padding:7px 13px;border:1px solid var(--color-accent);border-radius:var(--radius-md);font:500 11.5px var(--font-body);color:var(--color-accent-300)">App hinzufügen</span>
+          </div>
+
+          <div style="margin-top:var(--space-6);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 72%, transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow-md)">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font:500 14px var(--font-heading);color:var(--color-text)">Globales Tageslimit</div>
+                <div style="font:400 11.5px var(--font-body);color:var(--color-neutral-500);margin-top:4px">Gilt für alle überwachten Apps</div>
+              </div>
+              <div style="font:300 24px var(--font-heading);color:var(--color-accent-300);font-variant-numeric:tabular-nums">3 h 00</div>
+            </div>
+            <div style="margin-top:var(--space-6);height:3px;border-radius:2px;background:var(--color-track);position:relative">
+              <span style="position:absolute;inset:0 40% 0 0;background:var(--color-accent);border-radius:2px"></span>
+              <span style="position:absolute;left:60%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--color-surface);box-shadow:0 0 0 1.5px var(--color-accent), 0 2px 8px rgba(0,0,0,.6)"></span>
+            </div>
+            <div style="margin-top:var(--space-3);display:flex;justify-content:space-between;font:400 10.5px var(--font-body);color:var(--color-neutral-600);font-variant-numeric:tabular-nums"><span>5 min</span><span>180 min</span></div>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:0 4px;font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Pro App</div>
+          <div style="margin-top:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)">
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <div style="flex:1"><div style="font:400 13px var(--font-body);color:var(--color-text)">Instagram</div><div style="font:400 11px var(--font-body);color:var(--color-neutral-600);margin-top:3px;font-variant-numeric:tabular-nums">60 min / Tag</div></div>
+              <span style="width:38px;height:22px;border-radius:999px;background:var(--color-accent-700);position:relative;flex:none"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--color-text)"></span></span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <div style="flex:1"><div style="font:400 13px var(--font-body);color:var(--color-text)">TikTok</div><div style="font:400 11px var(--font-body);color:var(--color-warn-300);margin-top:3px;font-variant-numeric:tabular-nums">30 min / Tag · heute erreicht</div></div>
+              <span style="width:38px;height:22px;border-radius:999px;background:var(--color-accent-700);position:relative;flex:none"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--color-text)"></span></span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <div style="flex:1"><div style="font:400 13px var(--font-body);color:var(--color-text)">YouTube</div><div style="font:400 11px var(--font-body);color:var(--color-neutral-600);margin-top:3px;font-variant-numeric:tabular-nums">90 min / Tag</div></div>
+              <span style="width:38px;height:22px;border-radius:999px;background:var(--color-accent-700);position:relative;flex:none"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--color-text)"></span></span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 40%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px;opacity:.55">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <div style="flex:1"><div style="font:400 13px var(--font-body);color:var(--color-text)">Reddit</div><div style="font:400 11px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Kein Limit</div></div>
+              <span style="width:38px;height:22px;border-radius:999px;background:var(--color-track);position:relative;flex:none"><span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--color-neutral-700)"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin:0 var(--space-6) var(--space-8);padding:12px 8px;border-radius:18px;background:color-mix(in srgb, var(--color-surface) 82%, transparent);backdrop-filter:blur(20px);box-shadow:var(--shadow-md);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:relative">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-house" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-sliders-horizontal" style="font-size:19px;color:var(--color-accent)"></i><span style="font:500 10px var(--font-body);color:var(--color-accent-300)">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-target" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-repeat" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Serie</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-chart-bar" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3f LOCK / REFLEXION -->
+    <div id="3f" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3f" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3f</a>Sperre &amp; Reflexion</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:140px;left:50%;transform:translateX(-50%);width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-warn) 16%, transparent),transparent 68%);filter:blur(34px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center">
+          <svg width="132" height="132" viewBox="0 0 132 132" style="transform:rotate(-90deg)">
+            <circle cx="66" cy="66" r="58" fill="none" style="stroke:var(--color-track)" stroke-width="5"></circle>
+            <circle cx="66" cy="66" r="58" fill="none" style="stroke:var(--color-warn)" stroke-width="5" stroke-linecap="round" stroke-dasharray="364" stroke-dashoffset="120"></circle>
+          </svg>
+          <div style="margin-top:-92px;font:300 34px var(--font-heading);color:var(--color-text);font-variant-numeric:tabular-nums">0:12</div>
+          <div style="margin-top:64px;font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-warn-300)">Tageslimit erreicht</div>
+          <h2 style="font:400 24px/1.3 var(--font-heading);color:var(--color-text);margin:var(--space-4) var(--space-4) 0;text-wrap:pretty">Warum willst du TikTok jetzt öffnen?</h2>
+          <p style="font:400 12.5px/1.6 var(--font-body);color:var(--color-neutral-500);margin:var(--space-4) var(--space-6) 0">Wähle einen Grund. Die Antwort bleibt auf deinem Gerät.</p>
+        </div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative;display:flex;flex-direction:column;gap:var(--space-2)">
+          <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 62%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm);font:400 13.5px var(--font-body);color:var(--color-text)">Ich langweile mich</div>
+          <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 62%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm);font:400 13.5px var(--font-body);color:var(--color-text)">Ich brauche eine Pause</div>
+          <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 62%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm);font:400 13.5px var(--font-body);color:var(--color-text)">Ich suche etwas Bestimmtes</div>
+        </div>
+
+        <div style="margin-top:auto;padding:0 var(--space-6) var(--space-8);position:relative;display:flex;flex-direction:column;gap:var(--space-3)">
+          <div style="padding:14px;border-radius:var(--radius-md);border:1px solid var(--color-accent);text-align:center;font:500 14px var(--font-body);color:var(--color-accent-300)">Zurück zum Startbildschirm</div>
+          <div style="text-align:center;font:400 12px var(--font-body);color:var(--color-neutral-600)">Trotzdem öffnen — 5 min</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3g HABITS -->
+    <div id="3g" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3g" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3g</a>Gewohnheiten &amp; Streak</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:40px;right:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 20%, transparent),transparent 70%);filter:blur(28px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative">
+          <h2 style="font:400 22px var(--font-heading);color:var(--color-text);margin:0 0 var(--space-4);padding:0 4px">Gewohnheiten</h2>
+
+          <div style="padding:var(--space-8) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 72%, transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow-md);text-align:center;animation:drift 11s ease-in-out infinite">
+            <div style="font:300 56px/1 var(--font-heading);color:var(--color-accent-300);font-variant-numeric:tabular-nums">6</div>
+            <div style="font:400 12.5px var(--font-body);color:var(--color-neutral-500);margin-top:8px">Tage in Folge unter Limit</div>
+            <div style="margin-top:var(--space-8);display:flex;justify-content:center;gap:7px">
+              <span style="width:26px;height:26px;border-radius:8px;background:var(--color-accent);opacity:.85"></span>
+              <span style="width:26px;height:26px;border-radius:8px;background:var(--color-accent);opacity:.85"></span>
+              <span style="width:26px;height:26px;border-radius:8px;background:var(--color-accent);opacity:.85"></span>
+              <span style="width:26px;height:26px;border-radius:8px;background:var(--color-accent);opacity:.85"></span>
+              <span style="width:26px;height:26px;border-radius:8px;background:var(--color-accent);opacity:.85"></span>
+              <span style="width:26px;height:26px;border-radius:8px;background:var(--color-accent);box-shadow:0 0 14px color-mix(in oklab, var(--color-accent) 55%, transparent)"></span>
+              <span style="width:26px;height:26px;border-radius:8px;background:var(--color-track);box-shadow:inset 0 0 0 1px var(--color-neutral-800)"></span>
+            </div>
+            <div style="margin-top:var(--space-4);font:400 11px var(--font-body);color:var(--color-neutral-600)">Bester Lauf: 14 Tage</div>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:0 4px;display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Heute</span>
+            <span style="font:400 11px var(--font-body);color:var(--color-accent-300)">Neue Gewohnheit</span>
+          </div>
+
+          <div style="margin-top:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)">
+            <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px">
+              <span style="width:24px;height:24px;border-radius:50%;border:1.5px solid var(--color-accent);flex:none;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:var(--color-accent)"></span></span>
+              <div style="flex:1"><div style="font:400 13.5px var(--font-body);color:var(--color-text)">Kein Handy vor 9 Uhr</div><div style="font:400 11px var(--font-body);color:var(--color-accent-300);margin-top:3px">Erledigt · 6 Tage Serie</div></div>
+            </div>
+            <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px">
+              <span style="width:24px;height:24px;border-radius:50%;border:1.5px solid var(--color-neutral-700);flex:none"></span>
+              <div style="flex:1"><div style="font:400 13.5px var(--font-body);color:var(--color-text)">Eine Fokus-Sitzung</div><div style="font:400 11px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Noch offen · 4 Tage Serie</div></div>
+            </div>
+            <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:14px">
+              <span style="width:24px;height:24px;border-radius:50%;border:1.5px solid var(--color-neutral-700);flex:none"></span>
+              <div style="flex:1"><div style="font:400 13.5px var(--font-body);color:var(--color-text)">Handy weg ab 22 Uhr</div><div style="font:400 11px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Noch offen · 11 Tage Serie</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin:auto var(--space-6) var(--space-8);padding:12px 8px;border-radius:18px;background:color-mix(in srgb, var(--color-surface) 82%, transparent);backdrop-filter:blur(20px);box-shadow:var(--shadow-md);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:relative">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-house" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-sliders-horizontal" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-target" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-repeat" style="font-size:19px;color:var(--color-accent)"></i><span style="font:500 10px var(--font-body);color:var(--color-accent-300)">Serie</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-chart-bar" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3h PLAYER -->
+    <div id="3h" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3h" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3h</a>Atem-Session (neu)</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:200px;left:50%;transform:translateX(-50%);width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 24%, transparent),transparent 64%);filter:blur(36px);animation:breathe 8s ease-in-out infinite"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0;position:relative;display:flex;align-items:center;justify-content:space-between">
+          <span style="font:400 12px var(--font-body);color:var(--color-neutral-600)">Zurück</span>
+          <span style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Runterkommen</span>
+          <span style="width:34px"></span>
+        </div>
+
+        <div style="position:relative;height:360px;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;width:270px;height:270px;border-radius:50%;border:1px solid color-mix(in oklab, var(--color-accent) 20%, transparent);animation:breathe 8s ease-in-out infinite"></div>
+          <div style="position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid color-mix(in oklab, var(--color-accent) 30%, transparent)"></div>
+          <div style="width:150px;height:150px;border-radius:50%;background:color-mix(in srgb, var(--color-surface) 78%, transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow-md), 0 0 40px color-mix(in oklab, var(--color-accent) 25%, transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:drift 8s ease-in-out infinite">
+            <div style="font:400 15px var(--font-heading);color:var(--color-text)">Einatmen</div>
+            <div style="font:300 30px var(--font-heading);color:var(--color-accent-300);font-variant-numeric:tabular-nums;margin-top:4px">4</div>
+          </div>
+        </div>
+
+        <div style="padding:0 var(--space-8);position:relative;text-align:center">
+          <h2 style="font:400 22px var(--font-heading);color:var(--color-text);margin:0">Box Breathing</h2>
+          <p style="font:400 12.5px/1.7 var(--font-body);color:var(--color-neutral-500);margin:var(--space-4) var(--space-4) 0">Vier Sekunden ein, vier halten, vier aus, vier halten. Folge dem Ring.</p>
+        </div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0;position:relative">
+          <div style="height:3px;border-radius:2px;background:var(--color-track);position:relative">
+            <span style="position:absolute;inset:0 62% 0 0;background:var(--color-accent);border-radius:2px"></span>
+          </div>
+          <div style="margin-top:var(--space-3);display:flex;justify-content:space-between;font:400 11px var(--font-body);color:var(--color-neutral-600);font-variant-numeric:tabular-nums"><span>1:54</span><span>5:00</span></div>
+        </div>
+
+        <div style="margin-top:auto;padding:0 var(--space-8) var(--space-8);position:relative;display:flex;align-items:center;justify-content:center;gap:var(--space-8)">
+          <span style="font:400 12px var(--font-body);color:var(--color-neutral-600)">Ton aus</span>
+          <span style="width:62px;height:62px;border-radius:50%;border:1px solid var(--color-accent);display:flex;align-items:center;justify-content:center;flex:none"><i class="ph ph-pause" style="font-size:24px;color:var(--color-accent-300)"></i></span>
+          <span style="font:400 12px var(--font-body);color:var(--color-neutral-600)">Beenden</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3i WEEKLY REPORT -->
+    <div id="3i" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3i" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3i</a>Wochenbericht</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-50px;left:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 20%, transparent),transparent 70%);filter:blur(28px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative">
+          <div style="padding:0 4px">
+            <div style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-accent-300)">22.–28. August</div>
+            <h2 style="font:400 26px/1.25 var(--font-heading);color:var(--color-text);margin:var(--space-3) 0 0;text-wrap:pretty">Deine ruhigste Woche seit Juni</h2>
+          </div>
+
+          <div style="margin-top:var(--space-6);display:flex;gap:var(--space-2)">
+            <div style="flex:1;padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 68%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm)">
+              <div style="font:400 10.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600)">Gesamt</div>
+              <div style="font:300 26px var(--font-heading);color:var(--color-text);margin-top:8px;font-variant-numeric:tabular-nums">18 h 47</div>
+              <div style="font:400 11px var(--font-body);color:var(--color-accent-300);margin-top:6px">−4 h 08</div>
+            </div>
+            <div style="flex:1;padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 68%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm)">
+              <div style="font:400 10.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600)">Entsperrt</div>
+              <div style="font:300 26px var(--font-heading);color:var(--color-text);margin-top:8px;font-variant-numeric:tabular-nums">412×</div>
+              <div style="font:400 11px var(--font-body);color:var(--color-accent-300);margin-top:6px">−63×</div>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-2);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 68%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <div style="font:400 10.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600)">Limits eingehalten</div>
+              <div style="font:400 13px var(--font-body);color:var(--color-text);font-variant-numeric:tabular-nums">6 von 7 Tagen</div>
+            </div>
+            <div style="margin-top:var(--space-4);display:flex;gap:5px">
+              <span style="flex:1;height:6px;border-radius:3px;background:var(--color-accent)"></span>
+              <span style="flex:1;height:6px;border-radius:3px;background:var(--color-accent)"></span>
+              <span style="flex:1;height:6px;border-radius:3px;background:var(--color-accent)"></span>
+              <span style="flex:1;height:6px;border-radius:3px;background:var(--color-warn)"></span>
+              <span style="flex:1;height:6px;border-radius:3px;background:var(--color-accent)"></span>
+              <span style="flex:1;height:6px;border-radius:3px;background:var(--color-accent)"></span>
+              <span style="flex:1;height:6px;border-radius:3px;background:var(--color-accent)"></span>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:0 4px;font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Was aufgefallen ist</div>
+          <div style="margin-top:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)">
+            <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm)">
+              <div style="font:500 13px var(--font-heading);color:var(--color-text)">Donnerstag war der Ausreißer</div>
+              <div style="font:400 12px/1.6 var(--font-body);color:var(--color-neutral-500);margin-top:6px">4 h 21 Bildschirmzeit, fast alles zwischen 21 und 23 Uhr. An den anderen Abenden lagst du bei knapp einer Stunde.</div>
+            </div>
+            <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm)">
+              <div style="font:500 13px var(--font-heading);color:var(--color-text)">Fokus-Sitzungen wirken</div>
+              <div style="font:400 12px/1.6 var(--font-body);color:var(--color-neutral-500);margin-top:6px">An Tagen mit mindestens einer Sitzung lag deine Zeit im Schnitt 51 min niedriger.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:0 var(--space-6) var(--space-8);position:relative">
+          <div style="padding:14px;border-radius:var(--radius-md);border:1px solid var(--color-accent);text-align:center;font:500 14px var(--font-body);color:var(--color-accent-300)">Ziel für nächste Woche setzen</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3j SETTINGS -->
+    <div id="3j" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3j" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3j</a>Einstellungen</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:80px;right:-110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 14%, transparent),transparent 70%);filter:blur(28px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative">
+          <h2 style="font:400 22px var(--font-heading);color:var(--color-text);margin:0 0 var(--space-6);padding:0 4px">Einstellungen</h2>
+
+          <div style="padding:0 4px;font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Reflexion</div>
+          <div style="margin-top:var(--space-3);padding:var(--space-2);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 62%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm)">
+            <div style="padding:var(--space-4) var(--space-6);display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--color-neutral-900)">
+              <div style="flex:1"><div style="font:400 13.5px var(--font-body);color:var(--color-text)">Nachfragen beim Limit</div><div style="font:400 11px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Kurze Frage statt harter Sperre</div></div>
+              <span style="width:38px;height:22px;border-radius:999px;background:var(--color-accent-700);position:relative;flex:none"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--color-text)"></span></span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);display:flex;align-items:center;gap:12px">
+              <div style="flex:1"><div style="font:400 13.5px var(--font-body);color:var(--color-text)">Wartezeit vor dem Öffnen</div><div style="font:400 11px var(--font-body);color:var(--color-neutral-600);margin-top:3px;font-variant-numeric:tabular-nums">12 Sekunden</div></div>
+              <span style="font:400 12px var(--font-body);color:var(--color-accent-300)">Ändern</span>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:0 4px;font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Darstellung</div>
+          <div style="margin-top:var(--space-3);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 62%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm)">
+            <div style="font:400 13.5px var(--font-body);color:var(--color-text)">Farbthema</div>
+            <div style="margin-top:var(--space-4);display:flex;gap:10px">
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--color-accent);box-shadow:0 0 0 2px var(--color-bg), 0 0 0 3.5px var(--color-accent)"></span>
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--color-neutral-600)"></span>
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--color-warn)"></span>
+              <span style="width:34px;height:34px;border-radius:10px;background:var(--color-neutral-800);display:flex;align-items:center;justify-content:center;font:400 15px var(--font-body);color:var(--color-neutral-500)">+</span>
+            </div>
+            <div style="margin-top:var(--space-4);font:400 11px var(--font-body);color:var(--color-neutral-600)">Systemfarben werden nicht übernommen.</div>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:0 4px;font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">System &amp; Berechtigungen</div>
+          <div style="margin-top:var(--space-3);padding:var(--space-2);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 62%, transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow-sm)">
+            <div style="padding:var(--space-4) var(--space-6);display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--color-neutral-900)">
+              <div style="flex:1;font:400 13.5px var(--font-body);color:var(--color-text)">Nutzungszugriff</div>
+              <span style="font:500 11.5px var(--font-body);color:var(--color-accent-300)">Erteilt</span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--color-neutral-900)">
+              <div style="flex:1;font:400 13.5px var(--font-body);color:var(--color-text)">Über anderen Apps anzeigen</div>
+              <span style="font:500 11.5px var(--font-body);color:var(--color-accent-300)">Erteilt</span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);display:flex;align-items:center;gap:12px">
+              <div style="flex:1;font:400 13.5px var(--font-body);color:var(--color-text)">Benachrichtigungen</div>
+              <span style="font:500 11.5px var(--font-body);color:var(--color-warn-300)">Fehlt</span>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:space-between">
+            <div><div style="font:400 13.5px var(--font-body);color:var(--color-text)">ScreenLock Pro</div><div style="font:400 11px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Testphase — noch 4 Tage</div></div>
+            <span style="padding:8px 14px;border:1px solid var(--color-accent);border-radius:var(--radius-md);font:500 11.5px var(--font-body);color:var(--color-accent-300)">Freischalten</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3k PAYWALL -->
+    <div id="3k" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#3k" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">3k</a>Pro freischalten</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:420px;height:380px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 26%, transparent),transparent 68%);filter:blur(34px)"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-6) var(--space-8) 0;position:relative;display:flex;justify-content:flex-end"><span style="font:400 12px var(--font-body);color:var(--color-neutral-600)">Schließen</span></div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0;position:relative">
+          <div style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb, var(--color-surface) 70%, transparent);backdrop-filter:blur(12px);box-shadow:var(--shadow-sm)">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 8px color-mix(in oklab, var(--color-accent) 80%, transparent)"></span>
+            <span style="font:500 11px var(--font-body);color:var(--color-accent-300)">Testphase — noch 4 Tage</span>
+          </div>
+          <h2 style="font:400 30px/1.22 var(--font-heading);color:var(--color-text);margin:var(--space-6) 0 0;text-wrap:pretty">Einmal zahlen,<br>für immer behalten</h2>
+          <p style="font:400 13px/1.7 var(--font-body);color:var(--color-neutral-500);margin:var(--space-4) 0 0">Kein Abo, keine Verlängerung. ScreenLock Pro schaltet alle Limits, Fokus-Sitzungen und die vollständige Statistik dauerhaft frei.</p>
+        </div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0;position:relative;display:flex;flex-direction:column;gap:var(--space-4)">
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid var(--color-accent);flex:none;margin-top:2px"></span>
+            <div><div style="font:400 13.5px var(--font-body);color:var(--color-text)">Unbegrenzte App-Limits</div><div style="font:400 11.5px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Gratis sind es drei</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid var(--color-accent);flex:none;margin-top:2px"></span>
+            <div><div style="font:400 13.5px var(--font-body);color:var(--color-text)">Statistik über 12 Monate</div><div style="font:400 11.5px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Gratis: die letzten 7 Tage</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px">
+            <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid var(--color-accent);flex:none;margin-top:2px"></span>
+            <div><div style="font:400 13.5px var(--font-body);color:var(--color-text)">Zeitpläne &amp; Wochenbericht</div><div style="font:400 11.5px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Automatisch jeden Sonntag</div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:0 var(--space-6) var(--space-8);position:relative">
+          <div style="padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 78%, transparent);backdrop-filter:blur(20px);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font:500 13.5px var(--font-heading);color:var(--color-text)">Lifetime</div>
+              <div style="font:400 11.5px var(--font-body);color:var(--color-neutral-600);margin-top:3px">Einmalig, inkl. MwSt.</div>
+            </div>
+            <div style="font:300 26px var(--font-heading);color:var(--color-text);font-variant-numeric:tabular-nums">14,99 €</div>
+          </div>
+          <div style="margin-top:var(--space-3);padding:15px;border-radius:var(--radius-md);border:1px solid var(--color-accent);text-align:center;font:500 14px var(--font-body);color:var(--color-accent-300)">Jetzt freischalten</div>
+          <div style="margin-top:var(--space-4);text-align:center;font:400 11px var(--font-body);color:var(--color-neutral-600)">Käufe wiederherstellen</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="margin:26px 0 0;font:400 12px/1.6 var(--font-body);color:var(--color-neutral-600);max-width:780px">Weiter: einzelne Screens verfeinern (z. B. „<a href="#3i">3i</a> braucht einen Vergleich zum Monatsschnitt“) · Hell-Variante · Zustände (leer, erste Woche, alles im Limit) · Übergabe-Notizen für Claude Code.</p>
+</section>
+
+<section id="t2" style="padding:40px 44px 36px;border-bottom:1px solid var(--color-neutral-900)">
+  <div style="display:flex;align-items:baseline;gap:10px;margin:0 0 6px">
+    <a href="#t2" style="font:600 10px var(--font-body);letter-spacing:.06em;padding:3px 7px;background:var(--color-text);color:var(--color-bg);border-radius:var(--radius-sm)">2</a>
+    <span style="font:500 13px var(--font-heading);color:var(--color-text)">Dieselben drei Richtungen, jetzt auf Nocturne — und komplett umfärbbar</span>
+  </div>
+  <p style="max-width:760px;margin:0 0 28px;font:400 12px/1.7 var(--font-body);color:var(--color-neutral-500)">Alle Farben dieser drei Screens hängen an Tokens, nicht an Hexwerten: Grund, Fläche, Text, Akzent und Warnfarbe kommen aus den Tweaks („Farbgebung“), die Rampenstufen, Rasterlinien, Glas-Flächen, Glows und Schatten werden daraus in OKLCH abgeleitet. Presets: Nocturne, Repo-Tokens, Mint, Amber oder Custom. Nocturne kennt keine Fehlerfarbe, deshalb ist eine ergänzt: <code style="color:var(--color-warn-300)">--color-warn</code>, standardmäßig <code style="color:var(--color-warn-300)">oklch(0.734 0.125 68)</code> — exakt Helligkeit und Chroma des Akzents, nur der Farbton wandert auf 68°. Sie erscheint ausschließlich bei Überschreitung. Buttons bleiben Umriss, Radien 8px, Abstände aus der 0.7×-Skala.</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+    <!-- 2a -->
+    <div id="2a" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#2a" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">2a</a>Orbit — vgl. <a href="#1a">1a</a></div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-130px;left:-70px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 14%, transparent),transparent 70%);filter:blur(14px);pointer-events:none"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500)"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0;display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Freitag, 28. August</div>
+            <div style="font:500 22px var(--font-heading);color:var(--color-text);margin-top:6px">Heute</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--color-accent-700);border-radius:999px;background:var(--color-accent-900)">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 8px color-mix(in oklab, var(--color-accent) 80%, transparent);animation:breathe 3.6s ease-in-out infinite"></span>
+            <span style="font:500 11px var(--font-body);color:var(--color-accent-300);font-variant-numeric:tabular-nums">6 Tage Streak</span>
+          </div>
+        </div>
+
+        <div style="position:relative;height:268px;margin-top:var(--space-3);display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;width:284px;height:284px;border-radius:50%;border:1px dashed color-mix(in oklab, var(--color-accent) 14%, transparent);animation:spin 90s linear infinite"></div>
+          <svg width="236" height="236" viewBox="0 0 236 236" style="position:relative;transform:rotate(-90deg)">
+            <circle cx="118" cy="118" r="104" fill="none" style="stroke:var(--color-track)" stroke-width="10"></circle>
+            <circle cx="118" cy="118" r="104" fill="none" style="stroke:var(--color-accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="653" stroke-dashoffset="167"></circle>
+            <circle cx="118" cy="118" r="86" fill="none" style="stroke:var(--color-surface)" stroke-width="4"></circle>
+            <circle cx="118" cy="118" r="86" fill="none" style="stroke:var(--color-accent-400)" stroke-width="4" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="420"></circle>
+            <circle cx="118" cy="118" r="74" fill="none" style="stroke:var(--color-neutral-600)" stroke-width="3" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="395"></circle>
+            <circle cx="118" cy="118" r="64" fill="none" style="stroke:var(--color-accent-300)" stroke-width="3" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="360"></circle>
+          </svg>
+          <div style="position:absolute;text-align:center">
+            <div style="font:300 52px/1 var(--font-heading);color:var(--color-text);font-variant-numeric:tabular-nums;letter-spacing:-.02em">2:14</div>
+            <div style="font:400 12px var(--font-body);color:var(--color-neutral-500);margin-top:var(--space-3);font-variant-numeric:tabular-nums">von 3:00 Budget</div>
+            <div style="width:36px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--color-neutral-700),transparent)"></div>
+            <div style="font:500 11px var(--font-body);color:var(--color-accent-300);margin-top:10px">46 min übrig</div>
+          </div>
+        </div>
+
+        <div style="padding:0 var(--space-8);display:flex;flex-direction:column;gap:var(--space-3)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Bahnen</span>
+            <span style="font:400 11px var(--font-body);color:var(--color-accent-300)">Alle Limits</span>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--color-neutral-900)">
+              <span style="width:26px;height:26px;border-radius:var(--radius-md);background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <span style="flex:1;font:400 13px var(--font-body);color:var(--color-text)">Instagram</span>
+              <span style="width:64px;height:3px;border-radius:2px;background:var(--color-track);position:relative"><span style="position:absolute;inset:0 20% 0 0;background:var(--color-accent);border-radius:2px"></span></span>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums;width:74px;text-align:right;white-space:nowrap">48/60 min</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--color-neutral-900)">
+              <span style="width:26px;height:26px;border-radius:var(--radius-md);background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <span style="flex:1;font:400 13px var(--font-body);color:var(--color-text)">TikTok</span>
+              <span style="width:64px;height:3px;border-radius:2px;background:var(--color-warn);position:relative"></span>
+              <span style="font:500 12px var(--font-body);color:var(--color-warn-300);font-variant-numeric:tabular-nums;width:74px;text-align:right;white-space:nowrap">32/30 min</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0">
+              <span style="width:26px;height:26px;border-radius:var(--radius-md);background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <span style="flex:1;font:400 13px var(--font-body);color:var(--color-text)">YouTube</span>
+              <span style="width:64px;height:3px;border-radius:2px;background:var(--color-track);position:relative"><span style="position:absolute;inset:0 55% 0 0;background:var(--color-accent-600);border-radius:2px"></span></span>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums;width:74px;text-align:right;white-space:nowrap">41/90 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:var(--space-6) var(--space-8) var(--space-8);border-top:1px solid var(--color-neutral-900);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--color-surface)">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-house" style="font-size:19px;color:var(--color-accent)"></i><span style="font:500 10px var(--font-body);color:var(--color-accent-300)">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-sliders-horizontal" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-target" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-repeat" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Serie</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-chart-bar" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2b -->
+    <div id="2b" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#2b" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">2b</a>Glas — vgl. <a href="#1b">1b</a></div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:60px;right:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab, var(--color-accent) 20%, transparent),transparent 68%);filter:blur(24px)"></div>
+        <div style="position:absolute;bottom:120px;left:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb, var(--color-neutral-600) 16%, transparent),transparent 70%);filter:blur(28px)"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500);position:relative"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-6) 0;position:relative">
+          <div style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600);padding:0 4px">Fr, 28. August</div>
+
+          <div style="margin-top:var(--space-4);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 72%, transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow-md);display:flex;align-items:center;gap:var(--space-8);animation:drift 9s ease-in-out infinite">
+            <svg width="96" height="96" viewBox="0 0 96 96" style="transform:rotate(-90deg);flex:none">
+              <circle cx="48" cy="48" r="41" fill="none" style="stroke:var(--color-track)" stroke-width="6"></circle>
+              <circle cx="48" cy="48" r="41" fill="none" style="stroke:var(--color-accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="258" stroke-dashoffset="66"></circle>
+            </svg>
+            <div>
+              <div style="font:300 34px/1 var(--font-heading);color:var(--color-text);font-variant-numeric:tabular-nums">2 h 14</div>
+              <div style="font:400 12px var(--font-body);color:var(--color-neutral-500);margin-top:7px;font-variant-numeric:tabular-nums">von 3 h 00 · 46 min übrig</div>
+              <div style="font:500 11px var(--font-body);color:var(--color-accent-300);margin-top:9px">6 Tage ohne Überschreitung</div>
+            </div>
+          </div>
+
+          <div style="margin-top:var(--space-4);padding:var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 60%, transparent);backdrop-filter:blur(14px);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font:500 14px var(--font-heading);color:var(--color-text)">Fokus starten</div>
+              <div style="font:400 11.5px var(--font-body);color:var(--color-neutral-500);margin-top:4px">25 min, gesperrte Apps bleiben zu</div>
+            </div>
+            <span style="padding:9px 16px;border:1px solid var(--color-accent);border-radius:var(--radius-md);font:500 12px var(--font-body);color:var(--color-accent-300)">Start</span>
+          </div>
+
+          <div style="margin-top:var(--space-8);padding:0 4px;display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Deine Limits</span>
+            <span style="font:400 11px var(--font-body);color:var(--color-accent-300)">Bearbeiten</span>
+          </div>
+
+          <div style="margin-top:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)">
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px var(--font-body);color:var(--color-text)">Instagram</div>
+                <div style="margin-top:7px;height:3px;border-radius:2px;background:var(--color-track);position:relative"><span style="position:absolute;inset:0 20% 0 0;background:var(--color-accent);border-radius:2px"></span></div>
+              </div>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums">48/60</span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:var(--color-warn-900);box-shadow:0 0 0 1px var(--color-warn-700);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-warn-700);flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px var(--font-body);color:var(--color-text)">TikTok</div>
+                <div style="font:500 11px var(--font-body);color:var(--color-warn-300);margin-top:3px">Tageslimit erreicht</div>
+              </div>
+              <span style="font:500 12px var(--font-body);color:var(--color-warn-300);font-variant-numeric:tabular-nums">32/30</span>
+            </div>
+            <div style="padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg);background:color-mix(in srgb, var(--color-surface) 55%, transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:var(--color-surface);box-shadow:var(--shadow-sm);flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px var(--font-body);color:var(--color-text)">YouTube</div>
+                <div style="margin-top:7px;height:3px;border-radius:2px;background:var(--color-track);position:relative"><span style="position:absolute;inset:0 55% 0 0;background:var(--color-accent-600);border-radius:2px"></span></div>
+              </div>
+              <span style="font:400 12px var(--font-body);color:var(--color-neutral-500);font-variant-numeric:tabular-nums">41/90</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin:auto var(--space-6) var(--space-8);padding:12px 8px;border-radius:18px;background:color-mix(in srgb, var(--color-surface) 82%, transparent);backdrop-filter:blur(20px);box-shadow:var(--shadow-md);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:relative">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-house" style="font-size:19px;color:var(--color-accent)"></i><span style="font:500 10px var(--font-body);color:var(--color-accent-300)">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-sliders-horizontal" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-target" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-repeat" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Serie</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-chart-bar" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2c -->
+    <div id="2c" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px var(--font-body);color:var(--color-neutral-500)"><a href="#2c" style="font:600 10.5px var(--font-body);padding:3px 7px;background:var(--color-neutral-900);color:var(--color-text);border-radius:5px">2c</a>Horizont — vgl. <a href="#1c">1c</a></div>
+      <div style="width:390px;height:844px;border-radius:44px;background:var(--color-bg);box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-6) var(--space-8) 0;font:500 11px var(--font-body);color:var(--color-neutral-500)"><span>9:41</span><i class="ph ph-battery-high" style="font-size:15px;color:var(--color-neutral-600)"></i></div>
+
+        <div style="padding:var(--space-8) var(--space-8) 0">
+          <div style="display:inline-flex;padding:3px;border-radius:10px;background:var(--color-surface);box-shadow:var(--shadow-sm)">
+            <span style="padding:6px 14px;border-radius:7px;background:var(--color-accent-900);font:500 11.5px var(--font-body);color:var(--color-accent-300)">Heute</span>
+            <span style="padding:6px 14px;font:400 11.5px var(--font-body);color:var(--color-neutral-600)">Woche</span>
+          </div>
+          <div style="margin-top:var(--space-8);display:flex;align-items:flex-end;gap:10px">
+            <div style="font:300 60px/.9 var(--font-heading);color:var(--color-text);font-variant-numeric:tabular-nums;letter-spacing:-.03em">2:14</div>
+            <div style="font:400 12px/1.5 var(--font-body);color:var(--color-neutral-500);padding-bottom:6px;font-variant-numeric:tabular-nums">Bildschirmzeit<br>von 3:00</div>
+          </div>
+          <div style="margin-top:var(--space-6);height:2px;background:var(--color-track);position:relative;border-radius:2px">
+            <span style="position:absolute;inset:0 26% 0 0;background:linear-gradient(90deg,var(--color-accent-700),var(--color-accent));border-radius:2px"></span>
+            <span style="position:absolute;left:74%;top:-4px;width:1px;height:10px;background:var(--color-text)"></span>
+          </div>
+          <div style="margin-top:var(--space-3);display:flex;justify-content:space-between;font:400 10.5px var(--font-body);color:var(--color-neutral-600);font-variant-numeric:tabular-nums"><span>0:00</span><span style="color:var(--color-accent-300)">46 min übrig</span><span>3:00</span></div>
+        </div>
+
+        <div style="margin-top:var(--space-8);padding:0 0 0 var(--space-8);perspective:700px;height:238px;overflow:hidden">
+          <div style="transform:rotateX(46deg) rotateZ(-6deg);transform-origin:bottom left;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px var(--font-body);color:var(--color-neutral-600);width:34px;font-variant-numeric:tabular-nums">07</span>
+              <span style="height:22px;width:44px;border-radius:5px;background:color-mix(in oklab, var(--color-accent) 55%, transparent);box-shadow:0 0 20px color-mix(in oklab, var(--color-accent) 30%, transparent)"></span>
+              <span style="height:22px;width:16px;border-radius:5px;background:color-mix(in srgb, var(--color-neutral-600) 45%, transparent)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px var(--font-body);color:var(--color-neutral-600);width:34px;font-variant-numeric:tabular-nums">10</span>
+              <span style="height:22px;width:96px;border-radius:5px;background:color-mix(in srgb, var(--color-neutral-600) 50%, transparent)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px var(--font-body);color:var(--color-neutral-600);width:34px;font-variant-numeric:tabular-nums">13</span>
+              <span style="height:22px;width:150px;border-radius:5px;background:var(--color-warn);box-shadow:0 0 26px color-mix(in oklab, var(--color-warn) 35%, transparent)"></span>
+              <span style="height:22px;width:28px;border-radius:5px;background:color-mix(in oklab, var(--color-accent) 45%, transparent)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px var(--font-body);color:var(--color-neutral-600);width:34px;font-variant-numeric:tabular-nums">16</span>
+              <span style="height:22px;width:60px;border-radius:5px;background:color-mix(in oklab, var(--color-accent) 50%, transparent)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px var(--font-body);color:var(--color-neutral-600);width:34px;font-variant-numeric:tabular-nums">19</span>
+              <span style="height:22px;width:112px;border-radius:5px;background:color-mix(in srgb, var(--color-neutral-700) 60%, transparent)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px var(--font-body);color:var(--color-neutral-600);width:34px;font-variant-numeric:tabular-nums">22</span>
+              <span style="height:22px;width:34px;border-radius:5px;background:color-mix(in oklab, var(--color-accent) 35%, transparent)"></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:0 var(--space-8);margin-top:-14px;position:relative">
+          <div style="height:56px;background:linear-gradient(180deg,transparent,var(--color-bg));margin:0 calc(-1 * var(--space-8)) 6px"></div>
+          <div style="display:flex;gap:var(--space-2)">
+            <div style="flex:1;padding:var(--space-4) var(--space-6);border-radius:12px;background:var(--color-surface);box-shadow:var(--shadow-sm)">
+              <div style="font:400 10.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600)">Streak</div>
+              <div style="font:400 20px var(--font-heading);color:var(--color-accent-300);margin-top:6px;font-variant-numeric:tabular-nums">6 Tage</div>
+            </div>
+            <div style="flex:1;padding:var(--space-4) var(--space-6);border-radius:12px;background:var(--color-surface);box-shadow:var(--shadow-sm)">
+              <div style="font:400 10.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-neutral-600)">vs. letzte Woche</div>
+              <div style="font:400 20px var(--font-heading);color:var(--color-text);margin-top:6px;font-variant-numeric:tabular-nums">−18 %</div>
+            </div>
+          </div>
+          <div style="margin-top:var(--space-3);padding:var(--space-4) var(--space-6);border-radius:12px;background:var(--color-warn-900);box-shadow:0 0 0 1px var(--color-warn-700);display:flex;align-items:center;justify-content:space-between">
+            <span style="font:400 12.5px var(--font-body);color:var(--color-text)">TikTok über Limit — 2 min</span>
+            <span style="font:500 11.5px var(--font-body);color:var(--color-warn-300)">Ansehen</span>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:var(--space-6) var(--space-8) var(--space-8);border-top:1px solid var(--color-neutral-900);display:grid;grid-template-columns:repeat(5,1fr);gap:2px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-house" style="font-size:19px;color:var(--color-accent)"></i><span style="font:500 10px var(--font-body);color:var(--color-accent-300)">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-sliders-horizontal" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-target" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-repeat" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Serie</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px"><i class="ph ph-chart-bar" style="font-size:19px;color:var(--color-neutral-600)"></i><span style="font:400 10px var(--font-body);color:var(--color-neutral-600)">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="margin:26px 0 0;font:400 12px/1.6 var(--font-body);color:var(--color-neutral-600);max-width:760px">Weiter: „nimm <a href="#2a">2a</a> und baue alle 10 Screens aus“ · „<a href="#2b">2b</a> mit dem Ring von <a href="#2a">2a</a>“ · „Theme-Auswahl auch für Endnutzer in den Settings“</p>
+</section>
+
+<section id="t1" style="padding:40px 44px 36px;border-bottom:1px solid #22262b;background:#0e1012">
+  <div style="display:flex;align-items:baseline;gap:10px;margin:0 0 6px">
+    <a href="#t1" style="font:600 10px Inter,sans-serif;letter-spacing:.06em;padding:3px 7px;background:#EDEBE6;color:#15171A;border-radius:4px">1</a>
+    <span style="font:500 13px Inter,sans-serif;color:#EDEBE6">Home / Heute — drei Richtungen auf den Repo-Tokens</span>
+  </div>
+  <p style="max-width:720px;margin:0 0 28px;font:400 12px/1.7 Inter,sans-serif;color:#9DA3A8">Referenz mit festen Hexwerten aus <code style="color:#A3C6DE">claude/design-system.md</code> (bg #15171A, raised #1C1F23, Primary #A3C6DE, Sage #AECAB1 nur für Fortschritt, Terrakotta #C48178 für Überschreitung). Dieser Abschnitt bleibt absichtlich hart verdrahtet und ändert sich nicht mit den Tweaks — als Vergleichsanker.</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+    <div id="1a" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px Inter,sans-serif;color:#9DA3A8"><a href="#1a" style="font:600 10.5px Inter,sans-serif;padding:3px 7px;background:#22262b;color:#EDEBE6;border-radius:5px">1a</a>Orbit — das Tagesbudget als Instrument</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:#15171A;border:1px solid #2C3034;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-120px;left:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(163,198,222,.10),transparent 70%);filter:blur(10px);pointer-events:none"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px 0;font:500 11px Inter,sans-serif;color:#9DA3A8"><span>9:41</span><span style="width:16px;height:8px;border:1px solid #4a5055;border-radius:2px;display:inline-block"></span></div>
+
+        <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="font:400 11px Inter,sans-serif;letter-spacing:.10em;text-transform:uppercase;color:#6f767c">Freitag, 28. August</div>
+            <div style="font:500 22px Inter,sans-serif;color:#EDEBE6;margin-top:6px">Heute</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #2C3034;border-radius:999px;background:#1C1F23">
+            <span style="width:6px;height:6px;border-radius:50%;background:#AECAB1;box-shadow:0 0 8px rgba(174,202,177,.7);animation:breathe 3.6s ease-in-out infinite"></span>
+            <span style="font:500 11px Inter,sans-serif;color:#AECAB1;font-variant-numeric:tabular-nums">6 Tage Streak</span>
+          </div>
+        </div>
+
+        <div style="position:relative;height:268px;margin-top:8px;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;width:236px;height:236px;border-radius:50%;border:1px solid rgba(163,198,222,.10)"></div>
+          <div style="position:absolute;width:284px;height:284px;border-radius:50%;border:1px dashed rgba(163,198,222,.07);animation:spin 90s linear infinite"></div>
+          <svg width="236" height="236" viewBox="0 0 236 236" style="position:relative;transform:rotate(-90deg)">
+            <circle cx="118" cy="118" r="104" fill="none" stroke="#23282d" stroke-width="10"></circle>
+            <circle cx="118" cy="118" r="104" fill="none" stroke="#AECAB1" stroke-width="10" stroke-linecap="round" stroke-dasharray="653" stroke-dashoffset="167"></circle>
+            <circle cx="118" cy="118" r="86" fill="none" stroke="#1f2429" stroke-width="4"></circle>
+            <circle cx="118" cy="118" r="86" fill="none" stroke="#A3C6DE" stroke-width="4" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="420"></circle>
+            <circle cx="118" cy="118" r="74" fill="none" stroke="#D8C9A3" stroke-width="3" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="395" opacity=".8"></circle>
+            <circle cx="118" cy="118" r="64" fill="none" stroke="#C48178" stroke-width="3" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="360" opacity=".85"></circle>
+          </svg>
+          <div style="position:absolute;text-align:center">
+            <div style="font:300 52px/1 Inter,sans-serif;color:#EDEBE6;font-variant-numeric:tabular-nums;letter-spacing:-.02em">2:14</div>
+            <div style="font:400 12px Inter,sans-serif;color:#9DA3A8;margin-top:8px;font-variant-numeric:tabular-nums">von 3:00 Budget</div>
+            <div style="width:36px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#2C3034,transparent)"></div>
+            <div style="font:500 11px Inter,sans-serif;color:#AECAB1;margin-top:10px">46 min übrig</div>
+          </div>
+        </div>
+
+        <div style="padding:0 24px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:400 11px Inter,sans-serif;letter-spacing:.10em;text-transform:uppercase;color:#6f767c">Bahnen</span>
+            <span style="font:400 11px Inter,sans-serif;color:#A3C6DE">Alle Limits</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #22262b">
+              <span style="width:26px;height:26px;border-radius:8px;background:#2a3138;border:1px solid #343b42;flex:none"></span>
+              <span style="flex:1;font:400 13px Inter,sans-serif;color:#EDEBE6">Instagram</span>
+              <span style="width:64px;height:3px;border-radius:2px;background:#23282d;position:relative"><span style="position:absolute;inset:0 20% 0 0;background:#A3C6DE;border-radius:2px"></span></span>
+              <span style="font:400 12px Inter,sans-serif;color:#9DA3A8;font-variant-numeric:tabular-nums;width:74px;text-align:right;white-space:nowrap">48/60 min</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #22262b">
+              <span style="width:26px;height:26px;border-radius:8px;background:#2a3138;border:1px solid #343b42;flex:none"></span>
+              <span style="flex:1;font:400 13px Inter,sans-serif;color:#EDEBE6">TikTok</span>
+              <span style="width:64px;height:3px;border-radius:2px;background:#23282d;position:relative"><span style="position:absolute;inset:0;background:#C48178;border-radius:2px"></span></span>
+              <span style="font:400 12px Inter,sans-serif;color:#C48178;font-variant-numeric:tabular-nums;width:74px;text-align:right;white-space:nowrap">32/30 min</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 0">
+              <span style="width:26px;height:26px;border-radius:8px;background:#2a3138;border:1px solid #343b42;flex:none"></span>
+              <span style="flex:1;font:400 13px Inter,sans-serif;color:#EDEBE6">YouTube</span>
+              <span style="width:64px;height:3px;border-radius:2px;background:#23282d;position:relative"><span style="position:absolute;inset:0 55% 0 0;background:#D8C9A3;border-radius:2px"></span></span>
+              <span style="font:400 12px Inter,sans-serif;color:#9DA3A8;font-variant-numeric:tabular-nums;width:74px;text-align:right;white-space:nowrap">41/90 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:14px 24px 26px;border-top:1px solid #22262b;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(28,31,35,.6)">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid #A3C6DE"></span><span style="font:500 10px Inter,sans-serif;color:#A3C6DE">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;border:1.5px solid #6f767c"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:2px;border:1.5px solid #6f767c;transform:rotate(45deg)"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:16px;height:12px;border-left:1.5px solid #6f767c;border-bottom:1.5px solid #6f767c"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="1b" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px Inter,sans-serif;color:#9DA3A8"><a href="#1b" style="font:600 10.5px Inter,sans-serif;padding:3px 7px;background:#22262b;color:#EDEBE6;border-radius:5px">1b</a>Glas — schwebende Schichten, Handlung im Vordergrund</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:#15171A;border:1px solid #2C3034;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="position:absolute;top:60px;right:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(163,198,222,.16),transparent 68%);filter:blur(22px)"></div>
+        <div style="position:absolute;bottom:120px;left:-100px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(174,202,177,.11),transparent 70%);filter:blur(26px)"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px 0;font:500 11px Inter,sans-serif;color:#9DA3A8;position:relative"><span>9:41</span><span style="width:16px;height:8px;border:1px solid #4a5055;border-radius:2px"></span></div>
+
+        <div style="padding:26px 20px 0;position:relative">
+          <div style="font:400 11px Inter,sans-serif;letter-spacing:.10em;text-transform:uppercase;color:#6f767c;padding:0 4px">Fr, 28. August</div>
+
+          <div style="margin-top:14px;padding:20px;border-radius:16px;background:rgba(28,31,35,.72);backdrop-filter:blur(18px);border:1px solid rgba(163,198,222,.16);box-shadow:0 12px 32px rgba(0,0,0,.4);display:flex;align-items:center;gap:20px;animation:drift 9s ease-in-out infinite">
+            <svg width="96" height="96" viewBox="0 0 96 96" style="transform:rotate(-90deg);flex:none">
+              <circle cx="48" cy="48" r="41" fill="none" stroke="#23282d" stroke-width="6"></circle>
+              <circle cx="48" cy="48" r="41" fill="none" stroke="#AECAB1" stroke-width="6" stroke-linecap="round" stroke-dasharray="258" stroke-dashoffset="66"></circle>
+            </svg>
+            <div>
+              <div style="font:300 34px/1 Inter,sans-serif;color:#EDEBE6;font-variant-numeric:tabular-nums">2 h 14</div>
+              <div style="font:400 12px Inter,sans-serif;color:#9DA3A8;margin-top:7px;font-variant-numeric:tabular-nums">von 3 h 00 · 46 min übrig</div>
+              <div style="font:500 11px Inter,sans-serif;color:#AECAB1;margin-top:9px">6 Tage ohne Überschreitung</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;padding:18px 20px;border-radius:16px;background:rgba(28,31,35,.6);backdrop-filter:blur(14px);border:1px solid #2C3034;display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font:500 14px Inter,sans-serif;color:#EDEBE6">Fokus starten</div>
+              <div style="font:400 11.5px Inter,sans-serif;color:#9DA3A8;margin-top:4px">25 min, gesperrte Apps bleiben zu</div>
+            </div>
+            <span style="padding:9px 16px;border:1px solid #A3C6DE;border-radius:8px;font:500 12px Inter,sans-serif;color:#A3C6DE">Start</span>
+          </div>
+
+          <div style="margin-top:24px;padding:0 4px;display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:400 11px Inter,sans-serif;letter-spacing:.10em;text-transform:uppercase;color:#6f767c">Deine Limits</span>
+            <span style="font:400 11px Inter,sans-serif;color:#A3C6DE">Bearbeiten</span>
+          </div>
+
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+            <div style="padding:14px 16px;border-radius:14px;background:rgba(28,31,35,.55);border:1px solid #22262b;display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:#2a3138;border:1px solid #343b42;flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px Inter,sans-serif;color:#EDEBE6">Instagram</div>
+                <div style="margin-top:7px;height:3px;border-radius:2px;background:#23282d;position:relative"><span style="position:absolute;inset:0 20% 0 0;background:#A3C6DE;border-radius:2px"></span></div>
+              </div>
+              <span style="font:400 12px Inter,sans-serif;color:#9DA3A8;font-variant-numeric:tabular-nums">48/60</span>
+            </div>
+            <div style="padding:14px 16px;border-radius:14px;background:rgba(58,36,34,.45);border:1px solid rgba(196,129,120,.35);display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:#2a3138;border:1px solid #343b42;flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px Inter,sans-serif;color:#EDEBE6">TikTok</div>
+                <div style="font:400 11px Inter,sans-serif;color:#C48178;margin-top:3px">Tageslimit erreicht</div>
+              </div>
+              <span style="font:400 12px Inter,sans-serif;color:#C48178;font-variant-numeric:tabular-nums">32/30</span>
+            </div>
+            <div style="padding:14px 16px;border-radius:14px;background:rgba(28,31,35,.55);border:1px solid #22262b;display:flex;align-items:center;gap:12px">
+              <span style="width:30px;height:30px;border-radius:9px;background:#2a3138;border:1px solid #343b42;flex:none"></span>
+              <div style="flex:1">
+                <div style="font:400 13px Inter,sans-serif;color:#EDEBE6">YouTube</div>
+                <div style="margin-top:7px;height:3px;border-radius:2px;background:#23282d;position:relative"><span style="position:absolute;inset:0 55% 0 0;background:#D8C9A3;border-radius:2px"></span></div>
+              </div>
+              <span style="font:400 12px Inter,sans-serif;color:#9DA3A8;font-variant-numeric:tabular-nums">41/90</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin:auto 20px 26px;padding:12px 8px;border-radius:18px;background:rgba(28,31,35,.8);backdrop-filter:blur(20px);border:1px solid #2C3034;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:relative">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:15px;height:15px;border-radius:50%;border:1.5px solid #A3C6DE"></span><span style="font:500 10px Inter,sans-serif;color:#A3C6DE">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:15px;height:15px;border-radius:4px;border:1.5px solid #6f767c"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:14px;height:14px;border:1.5px solid #6f767c;transform:rotate(45deg)"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:15px;height:11px;border-left:1.5px solid #6f767c;border-bottom:1.5px solid #6f767c"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="1c" style="display:flex;flex-direction:column;gap:10px;flex:none">
+      <div style="display:flex;align-items:baseline;gap:8px;font:400 11px Inter,sans-serif;color:#9DA3A8"><a href="#1c" style="font:600 10.5px Inter,sans-serif;padding:3px 7px;background:#22262b;color:#EDEBE6;border-radius:5px">1c</a>Horizont — der Tag als Verlauf, Tiefe durch Perspektive</div>
+      <div style="width:390px;height:844px;border-radius:44px;background:#15171A;border:1px solid #2C3034;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;position:relative;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px 0;font:500 11px Inter,sans-serif;color:#9DA3A8"><span>9:41</span><span style="width:16px;height:8px;border:1px solid #4a5055;border-radius:2px"></span></div>
+
+        <div style="padding:24px 24px 0">
+          <div style="display:inline-flex;padding:3px;border-radius:10px;background:#1C1F23;border:1px solid #2C3034">
+            <span style="padding:6px 14px;border-radius:7px;background:#262c32;font:500 11.5px Inter,sans-serif;color:#EDEBE6">Heute</span>
+            <span style="padding:6px 14px;font:400 11.5px Inter,sans-serif;color:#6f767c">Woche</span>
+          </div>
+          <div style="margin-top:22px;display:flex;align-items:flex-end;gap:10px">
+            <div style="font:300 60px/.9 Inter,sans-serif;color:#EDEBE6;font-variant-numeric:tabular-nums;letter-spacing:-.03em">2:14</div>
+            <div style="font:400 12px/1.5 Inter,sans-serif;color:#9DA3A8;padding-bottom:6px;font-variant-numeric:tabular-nums">Bildschirmzeit<br>von 3:00</div>
+          </div>
+          <div style="margin-top:16px;height:2px;background:#23282d;position:relative;border-radius:2px">
+            <span style="position:absolute;inset:0 26% 0 0;background:linear-gradient(90deg,#A3C6DE,#AECAB1);border-radius:2px"></span>
+            <span style="position:absolute;left:74%;top:-4px;width:1px;height:10px;background:#EDEBE6"></span>
+          </div>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;font:400 10.5px Inter,sans-serif;color:#6f767c;font-variant-numeric:tabular-nums"><span>0:00</span><span style="color:#AECAB1">46 min übrig</span><span>3:00</span></div>
+        </div>
+
+        <div style="margin-top:26px;padding:0 0 0 24px;perspective:700px;height:238px;overflow:hidden">
+          <div style="transform:rotateX(46deg) rotateZ(-6deg);transform-origin:bottom left;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px Inter,sans-serif;color:#6f767c;width:34px;font-variant-numeric:tabular-nums">07</span>
+              <span style="height:22px;width:44px;border-radius:5px;background:rgba(163,198,222,.5);box-shadow:0 0 20px rgba(163,198,222,.25)"></span>
+              <span style="height:22px;width:16px;border-radius:5px;background:rgba(216,201,163,.35)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px Inter,sans-serif;color:#6f767c;width:34px;font-variant-numeric:tabular-nums">10</span>
+              <span style="height:22px;width:96px;border-radius:5px;background:rgba(216,201,163,.45)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px Inter,sans-serif;color:#6f767c;width:34px;font-variant-numeric:tabular-nums">13</span>
+              <span style="height:22px;width:150px;border-radius:5px;background:rgba(196,129,120,.55);box-shadow:0 0 24px rgba(196,129,120,.25)"></span>
+              <span style="height:22px;width:28px;border-radius:5px;background:rgba(163,198,222,.4)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px Inter,sans-serif;color:#6f767c;width:34px;font-variant-numeric:tabular-nums">16</span>
+              <span style="height:22px;width:60px;border-radius:5px;background:rgba(163,198,222,.45)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px Inter,sans-serif;color:#6f767c;width:34px;font-variant-numeric:tabular-nums">19</span>
+              <span style="height:22px;width:112px;border-radius:5px;background:rgba(174,202,177,.4)"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font:400 10px Inter,sans-serif;color:#6f767c;width:34px;font-variant-numeric:tabular-nums">22</span>
+              <span style="height:22px;width:34px;border-radius:5px;background:rgba(163,198,222,.3)"></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:0 24px;margin-top:-14px;position:relative">
+          <div style="height:56px;background:linear-gradient(180deg,rgba(21,23,26,0),#15171A);margin:0 -24px 6px;position:relative"></div>
+          <div style="display:flex;gap:8px">
+            <div style="flex:1;padding:14px 16px;border-radius:12px;background:#1C1F23;border:1px solid #22262b">
+              <div style="font:400 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6f767c">Streak</div>
+              <div style="font:400 20px Inter,sans-serif;color:#AECAB1;margin-top:6px;font-variant-numeric:tabular-nums">6 Tage</div>
+            </div>
+            <div style="flex:1;padding:14px 16px;border-radius:12px;background:#1C1F23;border:1px solid #22262b">
+              <div style="font:400 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6f767c">vs. letzte Woche</div>
+              <div style="font:400 20px Inter,sans-serif;color:#A3C6DE;margin-top:6px;font-variant-numeric:tabular-nums">−18 %</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;padding:14px 16px;border-radius:12px;border:1px solid rgba(196,129,120,.3);background:rgba(58,36,34,.35);display:flex;align-items:center;justify-content:space-between">
+            <span style="font:400 12.5px Inter,sans-serif;color:#EDEBE6">TikTok über Limit — 2 min</span>
+            <span style="font:500 11.5px Inter,sans-serif;color:#C48178">Ansehen</span>
+          </div>
+        </div>
+
+        <div style="margin-top:auto;padding:14px 24px 26px;border-top:1px solid #22262b;display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid #A3C6DE"></span><span style="font:500 10px Inter,sans-serif;color:#A3C6DE">Heute</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;border:1.5px solid #6f767c"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Limits</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:14px;height:14px;border:1.5px solid #6f767c;transform:rotate(45deg)"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Fokus</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:16px;height:12px;border-left:1.5px solid #6f767c;border-bottom:1.5px solid #6f767c"></span><span style="font:400 10px Inter,sans-serif;color:#6f767c">Statistik</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section style="padding:40px 44px 44px">
+  <div style="max-width:760px">
+    <div style="font:400 11px var(--font-body);letter-spacing:.10em;text-transform:uppercase;color:var(--color-neutral-600)">Kontext &amp; Annahmen</div>
+    <h1 style="font:400 26px/1.3 var(--font-heading);color:var(--color-text);margin:12px 0 20px">ScreenLock — Digital Wellbeing, Android + iOS</h1>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;font:400 12.5px/1.7 var(--font-body);color:var(--color-neutral-500)">
+      <div>
+        <div style="color:var(--color-text);font-weight:500;margin-bottom:6px">Quellen</div>
+        Repo <code style="color:var(--color-accent-300)">stipna/Digital-Wellbeing-App</code> + lokaler Ordner: Compose-Screens Onboarding (3 Seiten), Home, Statistics (Streak, Wochen-Balken, Tages-Popup), Settings (Reflexion, System &amp; Berechtigungen, Zeitlimit-Slider 5–180 min), LockScreen (Countdown-Ring, drei Gründe), Paywall (Lifetime, 7-Tage-Trial). Copy im Repo ist deutsch — bleibt deutsch.
+      </div>
+      <div>
+        <div style="color:var(--color-text);font-weight:500;margin-bottom:6px">Farbgebung ist jetzt eine Variable</div>
+        Turn 2 hängt vollständig an Tokens: <code style="color:var(--color-accent-300)">--color-bg</code>, <code style="color:var(--color-accent-300)">--color-surface</code>, <code style="color:var(--color-accent-300)">--color-text</code>, <code style="color:var(--color-accent-300)">--color-accent</code>, <code style="color:var(--color-warn-300)">--color-warn</code>. Rampen, Rasterlinien, Glas, Glows und Schatten werden per <code style="color:var(--color-accent-300)">color-mix()</code> in OKLCH daraus abgeleitet — ein Preset umzufärben ändert den kompletten Screen konsistent. Für Claude Code heißt das: fünf Werte im Theme, alles andere berechnet.
+      </div>
+      <div>
+        <div style="color:var(--color-text);font-weight:500;margin-bottom:6px">„Futuristisch“ ohne Neon</div>
+        Zukunft entsteht über Tiefe und Präzision: Glas-Ebenen mit echtem Blur, konzentrische Ring-Instrumente, Hairlines, tabellarische Ziffern, ein einzelner atmender Punkt als Live-Signal. Motion bleibt subtil (Fade/Scale 300–400 ms, langsame Drift).
+      </div>
+      <div>
+        <div style="color:var(--color-text);font-weight:500;margin-bottom:6px">Offene Punkte</div>
+        Mindfulness-Player ist im Repo nicht vorhanden — wird als neuer Screen entworfen. App-Icons sind Platzhalter (kommen zur Laufzeit vom PackageManager). Nach deiner Wahl baue ich Onboarding, Statistik, Fokus, Limits, Habits, Player, Wochenreport, Settings, Paywall und den Reflexions-/Lock-Screen aus — optional mit einer Theme-Auswahl für Endnutzer in den Settings.
+      </div>
+    </div>
+  </div>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;palette&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Nocturne&quot;, &quot;Repo-Tokens&quot;, &quot;Mint&quot;, &quot;Amber&quot;, &quot;Custom&quot;], &quot;default&quot;: &quot;Nocturne&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Farbgebung&quot; },
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#9184d9&quot;, &quot;options&quot;: [&quot;#9184d9&quot;, &quot;#A3C6DE&quot;, &quot;oklch(0.734 0.125 165)&quot;, &quot;oklch(0.780 0.120 85)&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nur bei Custom&quot; },
+  &quot;warnColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;oklch(0.734 0.125 68)&quot;, &quot;options&quot;: [&quot;oklch(0.734 0.125 68)&quot;, &quot;#C48178&quot;, &quot;oklch(0.700 0.150 25)&quot;, &quot;#d9c184&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nur bei Custom&quot; },
+  &quot;groundColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#161826&quot;, &quot;options&quot;: [&quot;#161826&quot;, &quot;#15171A&quot;, &quot;#131a19&quot;, &quot;#191712&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nur bei Custom&quot; },
+  &quot;textColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#e9e9ed&quot;, &quot;options&quot;: [&quot;#e9e9ed&quot;, &quot;#EDEBE6&quot;, &quot;#e6ecea&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nur bei Custom&quot; }
+}">
+const PRESETS = {
+  Nocturne:      { accent: '#9184d9', warn: 'oklch(0.734 0.125 68)', ground: '#161826', surface: '#232532', text: '#e9e9ed' },
+  'Repo-Tokens': { accent: '#A3C6DE', warn: '#C48178', ground: '#15171A', surface: '#1C1F23', text: '#EDEBE6' },
+  Mint:          { accent: 'oklch(0.734 0.125 165)', warn: 'oklch(0.734 0.125 40)', ground: '#131a19', surface: '#1e2726', text: '#e6ecea' },
+  Amber:         { accent: 'oklch(0.780 0.120 85)', warn: 'oklch(0.700 0.150 25)', ground: '#191712', surface: '#26231c', text: '#efeae1' }
+};
+
+class Component extends DCLogic {
+  applyGrading() {
+    const p = this.props || {};
+    const custom = p.palette === 'Custom';
+    const base = PRESETS[p.palette] || PRESETS.Nocturne;
+    const accent = (custom && p.accentColor) || base.accent;
+    const warn = (custom && p.warnColor) || base.warn;
+    const ground = (custom && p.groundColor) || base.ground;
+    const text = (custom && p.textColor) || base.text;
+    const mix = (a, pct, b) => `color-mix(in oklab, ${a} ${pct}%, ${b})`;
+    const surface = custom ? mix(text, 9, ground) : base.surface;
+
+    const vars = {
+      '--color-bg': ground,
+      '--color-surface': surface,
+      '--color-text': text,
+      '--color-divider': mix(text, 16, 'transparent'),
+      '--color-track': mix(text, 10, ground),
+      '--color-accent': accent,
+      '--color-accent-300': mix(accent, 42, text),
+      '--color-accent-400': mix(accent, 68, text),
+      '--color-accent-500': accent,
+      '--color-accent-600': mix(accent, 72, ground),
+      '--color-accent-700': mix(accent, 50, ground),
+      '--color-accent-800': mix(accent, 30, ground),
+      '--color-accent-900': mix(accent, 16, ground),
+      '--color-neutral-500': mix(text, 56, ground),
+      '--color-neutral-600': mix(text, 42, ground),
+      '--color-neutral-700': mix(text, 30, ground),
+      '--color-neutral-800': mix(text, 20, ground),
+      '--color-neutral-900': mix(text, 12, ground),
+      '--color-warn': warn,
+      '--color-warn-300': mix(warn, 42, text),
+      '--color-warn-700': mix(warn, 50, ground),
+      '--color-warn-900': mix(warn, 16, ground),
+      '--shadow-sm': `0 0 0 1px ${mix(text, 20, ground)}`,
+      '--shadow-md': `0 0 0 1px ${mix(text, 30, ground)}, 0 6px 18px rgba(0,0,0,.55)`,
+      '--shadow-lg': `0 0 0 1px ${mix(text, 40, ground)}, 0 16px 40px rgba(0,0,0,.65)`
+    };
+    const root = document.documentElement;
+    Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    const page = mix(ground, 82, '#000');
+    document.body.style.background = page;
+    root.style.background = page;
+  }
+  componentDidMount() { this.applyGrading(); }
+  componentDidUpdate() { this.applyGrading(); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

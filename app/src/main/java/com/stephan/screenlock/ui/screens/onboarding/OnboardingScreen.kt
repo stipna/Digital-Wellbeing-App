@@ -10,7 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 
 // TODO: 3-Screen-Flow (Problem-Framing / Funktionsprinzip / App-Auswahl),
-// animierte Uebergaenge + Indikator-Dots gemaess claude/project-setup.md.
+// animierte Uebergaenge + Indikator-Dots gemaess docs/project-setup.md.
 @Composable
 fun OnboardingScreen(
     navController: NavHostController,

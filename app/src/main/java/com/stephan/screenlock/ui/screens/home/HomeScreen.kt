@@ -14,7 +14,7 @@ import com.stephan.screenlock.ui.theme.Dimens
 // TODO: eigentlicher Home-Screen-Inhalt (Uebersicht, Einstieg zu Settings/Statistics).
 @Composable
 fun HomeScreen(navController: NavHostController) {
-    Column(modifier = Modifier.fillMaxSize().padding(Dimens.spacingMd)) {
+    Column(modifier = Modifier.fillMaxSize().padding(Dimens.space6)) {
         Text("Digital Wellbeing")
         Button(onClick = { navController.navigate(Routes.SETTINGS) }) {
             Text("Einstellungen")

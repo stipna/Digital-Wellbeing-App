@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startwinkel der Einsatz-Animation in ic_splash_icon_animated.xml. -->
+    <item name="splash_ring_rotation" type="dimen" format="float">-16</item>
+</resources>

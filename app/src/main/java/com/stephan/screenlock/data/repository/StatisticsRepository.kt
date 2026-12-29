@@ -29,7 +29,7 @@ fun AppWeeklyUsage.trendPercent(): Float =
 /**
  * Rollierendes 7-Tage-Fenster + Vorwoche + Streak.
  * TODO: DAO-gestuetzte Aggregation (getDailyUsageSince, HISTORY_WINDOW_DAYS)
- * gemaess claude/project-setup.md einbauen — hier nur die Signaturen/Helper.
+ * gemaess docs/project-setup.md einbauen — hier nur die Signaturen/Helper.
  */
 class StatisticsRepository(
     private val usageSessionDao: UsageSessionDao,

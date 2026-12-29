@@ -34,8 +34,8 @@ abstract class AppDatabase : RoomDatabase() {
                 )
                     // TODO: fallbackToDestructiveMigration() ist nur fuer die
                     // Dev-Phase gedacht — vor Release durch echte
-                    // Migration(1, 2) ersetzen (siehe claude/project-setup.md).
-                    .fallbackToDestructiveMigration()
+                    // Migration(1, 2) ersetzen (siehe docs/project-setup.md).
+                    .fallbackToDestructiveMigration(dropAllTables = true)
                     .build()
                     .also { INSTANCE = it }
             }

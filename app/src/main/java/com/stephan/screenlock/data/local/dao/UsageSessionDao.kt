@@ -19,7 +19,7 @@ interface UsageSessionDao {
 
     // Aggregiert Tagessummen pro App, lokale Mitternacht.
     // Bekannte Einschraenkung: Sessions ueber Mitternacht werden komplett dem
-    // Starttag zugerechnet (siehe claude/project-setup.md).
+    // Starttag zugerechnet (siehe docs/project-setup.md).
     @Query(
         """
         SELECT packageName,

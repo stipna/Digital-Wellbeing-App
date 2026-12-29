@@ -4,7 +4,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import android.os.Build
+import com.stephan.screenlock.R
 
 object NotificationHelper {
     const val CHANNEL_FOREGROUND = "wellbeing_foreground"
@@ -12,7 +12,6 @@ object NotificationHelper {
     private const val REENABLE_HINT_ID = 1001
 
     fun ensureChannels(context: Context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_FOREGROUND, "Wellbeing aktiv", NotificationManager.IMPORTANCE_LOW)
@@ -22,9 +21,10 @@ object NotificationHelper {
         )
     }
 
-    // TODO: echtes Icon statt Platzhalter ic_notification_shield (siehe claude/project-setup.md).
+    // Ohne Small Icon lehnt Android die Foreground-Notification ab und der Dienst stuerzt ab.
     fun buildForegroundNotification(context: Context): Notification =
         Notification.Builder(context, CHANNEL_FOREGROUND)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setContentTitle("Digital Wellbeing aktiv")
             .setOngoing(true)
             .build()
@@ -32,6 +32,7 @@ object NotificationHelper {
     fun showReenableHint(context: Context) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val notification = Notification.Builder(context, CHANNEL_ALERTS)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setContentTitle("Bedienungshilfe deaktiviert")
             .setContentText("Bitte die App-Sperre in den Einstellungen wieder aktivieren.")
             .build()

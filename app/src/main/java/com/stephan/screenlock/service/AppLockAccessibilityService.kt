@@ -12,11 +12,10 @@ import kotlinx.coroutines.SupervisorJob
  * Faengt TYPE_WINDOW_STATE_CHANGED ab und wertet zwei unabhaengige Regeln
  * aus: binaere Sperr-Liste (sofortige Sperre) und Zeitlimit (Sperre erst bei
  * Erreichen des Limits, 30s-Polling waehrend die App im Vordergrund bleibt).
- * Siehe claude/project-setup.md.
+ * Siehe docs/project-setup.md.
  *
- * TODO: Flow-Abos auf BlockedAppDao/AppLimitDao + Volatile-Caches gemaess
- * project-setup.md einbauen; onServiceConnected()/onUnbind() Overrides fuer
- * den Foreground-Service-Watchdog noch einzubauen.
+ * TODO (Etappe 2): Flow-Abos auf BlockedAppDao/AppLimitDao + Volatile-Caches
+ * gemaess project-setup.md einbauen.
  */
 class AppLockAccessibilityService : AccessibilityService() {
 

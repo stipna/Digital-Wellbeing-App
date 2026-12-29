@@ -2,17 +2,16 @@ package com.stephan.screenlock.ui.theme
 
 import androidx.compose.ui.unit.dp
 
-// 4dp-Grundraster gemaess claude/design-system.md.
+/** Abstaende und Radien laut handoff/README.md (0,7-fache Dichte). */
 object Dimens {
-    val spacingXs = 4.dp
-    val spacingSm = 8.dp
-    val spacingMd = 16.dp
-    val spacingLg = 24.dp
-    val spacingXl = 32.dp
-    val spacingXxl = 48.dp
-    val spacingXxxl = 64.dp
+    val space2 = 8.dp
+    val space3 = 12.dp
+    val space4 = 14.dp
+    val space6 = 20.dp // Seitenrand auf Card-Screens
+    val space8 = 28.dp // Seitenrand auf Text-Screens
 
-    val radiusSmall = 8.dp   // Chips / kleine Buttons
-    val radiusStandard = 16.dp // Cards / Dialoge
-    val radiusLarge = 24.dp  // BottomSheets / grosse Cards
+    val radiusSm = 5.dp // kleine Chips
+    val radiusMd = 8.dp // Buttons, App-Kacheln
+    val radiusLg = 14.dp // Cards
+    val radiusTabBar = 18.dp
 }

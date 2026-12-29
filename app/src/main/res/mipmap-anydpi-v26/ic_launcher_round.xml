@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive Icon (API 26+, Min-SDK dieses Projekts = 26 -> keine Legacy-PNG-
+  Mipmaps nötig, adaptive Icons werden auf jedem unterstützten Gerät gerendert).
+  monochrome-Element = Themed-Icon-Support ab Android 13 (API 33). Auf
+  API 26–32 wird dieses Element ignoriert, kein Fallback nötig.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>
