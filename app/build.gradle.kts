@@ -1,7 +1,21 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+}
+
+// Upload-Schluessel fuer das Release. Quelle ist keystore.properties (in .gitignore)
+// oder die Umgebung. Fehlt beides, entsteht ein unsigniertes Bundle.
+val keystoreProperties = Properties().apply {
+    rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
+}
+fun signingValue(key: String, env: String): String? =
+    keystoreProperties.getProperty(key) ?: providers.environmentVariable(env).orNull
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 android {
@@ -16,8 +30,19 @@ android {
         versionName = "1.0"
     }
 
+    val uploadStore = signingValue("storeFile", "SCREENLOCK_STORE_FILE")
+    if (uploadStore != null) {
+        signingConfigs.create("upload") {
+            storeFile = rootProject.file(uploadStore)
+            storePassword = signingValue("storePassword", "SCREENLOCK_STORE_PASSWORD")
+            keyAlias = signingValue("keyAlias", "SCREENLOCK_KEY_ALIAS")
+            keyPassword = signingValue("keyPassword", "SCREENLOCK_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("upload")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

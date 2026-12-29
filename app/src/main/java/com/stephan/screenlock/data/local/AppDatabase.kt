@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.stephan.screenlock.data.local.dao.AppLimitDao
 import com.stephan.screenlock.data.local.dao.BlockedAppDao
 import com.stephan.screenlock.data.local.dao.BypassEventDao
@@ -16,7 +18,7 @@ import com.stephan.screenlock.data.local.entity.UsageSessionEntity
 @Database(
     entities = [BlockedAppEntity::class, AppLimit::class, UsageSessionEntity::class, BypassEventEntity::class],
     version = 3,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun blockedAppDao(): BlockedAppDao
@@ -25,6 +27,17 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun bypassEventDao(): BypassEventDao
 
     companion object {
+        /** Schemas liegen in app/schemas. Version 1 gab es nur vor dem ersten Commit. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `bypass_events` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`packageName` TEXT NOT NULL, `timestamp` INTEGER NOT NULL)"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_bypass_events_timestamp` ON `bypass_events` (`timestamp`)")
+            }
+        }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -35,10 +48,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "screenlock.db"
                 )
-                    // TODO: fallbackToDestructiveMigration() ist nur fuer die
-                    // Dev-Phase gedacht — vor Release durch echte
-                    // Migration(1, 2) ersetzen (siehe docs/project-setup.md).
-                    .fallbackToDestructiveMigration(dropAllTables = true)
+                    .addMigrations(MIGRATION_2_3)
                     .build()
                     .also { INSTANCE = it }
             }
